@@ -74,6 +74,7 @@
     out += esc(code.slice(last));
     return out.split("\n").map(l => `<span class="ln">${l}</span>`).join("");
   }
+  window.PyHL = highlight;
   const codeBlock = code => code && code.trim() ? `<pre class="code" aria-label="程式碼">${highlight(code.replace(/\s+$/, ""))}</pre>` : "";
   const isMono = s => /[()[\]{}=_'"]|\n|^\s*[\d\-.,\s]+$|^[A-Za-z]+Error/.test(s) && !/[一-鿿]{4,}/.test(s);
 
@@ -367,24 +368,50 @@
   function noteBody(c) {
     return `${c.points && c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${codeBlock(c.code || "")}${c.tip ? `<div class="tip">${esc(c.tip)}</div>` : ""}`;
   }
-  function viewNotes(filter = "all", query = "") {
-    const list = BANK.concepts.filter(c => (filter === "all" || c.topic === filter) &&
-      (!query || (c.title + c.points.join("") + (c.code || "") + (c.tip || "")).toLowerCase().includes(query.toLowerCase())));
-    const order = BANK.topics.map(t => t.id);
-    list.sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic));
+  const shortName = t => t.name.split("：")[0].split("・").slice(0, 2).join("・");
+  function viewNotes(topic, query = "") {
+    try { topic = topic || localStorage.getItem(KEY + ":topic"); } catch { }
+    if (!topicById[topic]) topic = BANK.topics[0].id;
+    try { localStorage.setItem(KEY + ":topic", topic); } catch { }
+    const q = query.trim().toLowerCase();
+    const card = c => `<article class="card note">
+        ${q ? `<div class="qhead"><span class="chip">${esc(topicById[c.topic].name)}</span></div>` : ""}
+        <h3>${esc(c.title)}</h3>
+        <div class="tip">${esc(c.tip || c.points[0] || "")}</div>
+        <details><summary>展開重點與範例</summary>${noteBody({ ...c, tip: "" })}</details></article>`;
+    if (q) {
+      const hits = BANK.concepts.filter(c => (c.title + c.points.join("") + (c.code || "") + (c.tip || "")).toLowerCase().includes(q));
+      render(`<h1>觀念</h1>${searchBox(query)}<p class="sub">找到 ${hits.length} 張重點卡</p>${hits.map(card).join("") || `<div class="empty">找不到符合的重點卡</div>`}`, "notes");
+      bindSearch(topic);
+      return;
+    }
+    const t = topicById[topic], demos = (BANK.demos || []).filter(d => d.topic === topic), labs = (window.Viz && Viz.labs[topic]) || [];
+    const cards = BANK.concepts.filter(c => c.topic === topic);
     render(`
-      <h1>觀念卡</h1>
-      <p class="sub">考前掃一遍用。每張卡最後一行是口訣。</p>
-      <input class="search" id="q" type="search" placeholder="搜尋：super、select_one、預設參數…" value="${esc(query)}" aria-label="搜尋觀念卡">
-      <div class="filterbar" role="group" aria-label="篩選主題">
-        <button data-f="all" aria-pressed="${filter === "all"}">全部</button>
-        ${BANK.topics.map(t => `<button data-f="${t.id}" aria-pressed="${filter === t.id}">${esc(t.name.split("：")[0].split("・")[0])}</button>`).join("")}
+      <h1>觀念</h1>
+      ${searchBox("")}
+      <div class="filterbar" role="group" aria-label="選擇主題">
+        ${BANK.topics.map(x => `<button data-f="${x.id}" aria-pressed="${x.id === topic}"><span class="wk">${x.scope}</span>${esc(shortName(x))}</button>`).join("")}
       </div>
-      ${list.length ? list.map(c => `<article class="card note"><div class="qhead"><span class="chip">${esc(topicById[c.topic].name)}</span></div><h3>${esc(c.title)}</h3>${noteBody(c)}</article>`).join("") : `<div class="empty">找不到符合的觀念卡</div>`}
+      <h2 class="sec">${esc(t.name)} <span class="muted small">${t.scope}</span></h2>
+      ${demos.length ? `<div class="sec-h">看它怎麼跑 <span class="muted small">按「播放」或用 ← → 一步步看，程式真的執行過</span></div>
+        <div class="chips demo-tabs" role="tablist">${demos.map((d, k) => `<button role="tab" data-d="${d.id}" aria-selected="${k === 0}">${esc(d.title)}</button>`).join("")}</div>
+        <div id="player"></div>` : ""}
+      ${labs.length ? `<div class="sec-h">自己動手玩</div><div id="labs"></div>` : ""}
+      ${cards.length ? `<div class="sec-h">重點卡 <span class="muted small">先看口訣，不懂再展開</span></div>${cards.map(card).join("")}` : ""}
+      <div class="actions"><a class="btn primary" href="#/study/${topic}">練這個主題的題目</a></div>
     `, "notes");
+    bindSearch(topic);
+    $app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => viewNotes(b.dataset.f)));
+    const holder = document.getElementById("player");
+    const show = id => { holder.replaceChildren(Viz.player(demos.find(d => d.id === id))); $app.querySelectorAll("[data-d]").forEach(b => b.setAttribute("aria-selected", b.dataset.d === id)); };
+    if (demos.length) { show(demos[0].id); $app.querySelectorAll("[data-d]").forEach(b => b.addEventListener("click", () => show(b.dataset.d))); }
+    if (labs.length) document.getElementById("labs").append(...labs.map(f => f()));
+  }
+  const searchBox = v => `<input class="search" id="q" type="search" placeholder="搜尋重點卡：super、select_one、預設參數…" value="${esc(v)}" aria-label="搜尋重點卡">`;
+  function bindSearch(topic) {
     const input = document.getElementById("q");
-    input.addEventListener("input", () => { const pos = input.selectionStart; viewNotes(filter, input.value); const i2 = document.getElementById("q"); i2.focus(); i2.setSelectionRange(pos, pos); });
-    $app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => viewNotes(b.dataset.f, input.value)));
+    input.addEventListener("input", () => { const pos = input.selectionStart; viewNotes(topic, input.value); const i2 = document.getElementById("q"); i2.focus(); i2.setSelectionRange(pos, pos); });
   }
 
   // ---------- mistakes ----------
