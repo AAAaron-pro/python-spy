@@ -1,0 +1,1284 @@
+{
+ "questions": [
+  {
+   "id": "http_01",
+   "topic": "http",
+   "level": 1,
+   "q": "網址 `https://pydex.kevinwei.workers.dev/pokemon?type=water&page=3` 中，「路徑」是哪一段？",
+   "code": "",
+   "opts": [
+    "/pokemon",
+    "pydex.kevinwei.workers.dev",
+    "type=water&page=3",
+    "/pokemon?type=water"
+   ],
+   "ans": 0,
+   "exp": "網址依序是協定 https://、網域 pydex.kevinwei.workers.dev（哪一台伺服器）、路徑 /pokemon（哪一頁），? 之後才是查詢參數。路徑不包含 ? 後面的參數，所以 /pokemon?type=water 是把參數混進來的陷阱。",
+   "verify": "none"
+  },
+  {
+   "id": "http_02",
+   "topic": "http",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from urllib.parse import urlparse, parse_qs\nu = urlparse(\"https://pydex.kevinwei.workers.dev/pokemon?type=water&page=3\")\nprint(u.path, len(parse_qs(u.query)))",
+   "opts": [
+    "/pokemon?type=water&page=3 2",
+    "/pokemon 3",
+    "/pokemon 2",
+    "pydex.kevinwei.workers.dev 2"
+   ],
+   "ans": 2,
+   "exp": "urlparse 把網址拆開：path 是 /pokemon，query 是 type=water&page=3。parse_qs 依 & 切成 {'type': [...], 'page': [...]}，共 2 個參數。網域在 u.netloc，不是 path；參數個數看 & 連起來的 名字=值 有幾組（練習 11-4）。",
+   "verify": "output"
+  },
+  {
+   "id": "http_03",
+   "topic": "http",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from urllib.parse import parse_qs\nq = parse_qs(\"type=fire&page=2\")\nprint(q[\"page\"], q[\"page\"][0] + \"1\")",
+   "opts": [
+    "2 3",
+    "['2'] 3",
+    "2 21",
+    "['2'] 21"
+   ],
+   "ans": 3,
+   "exp": "parse_qs 的每個值都是 list（同名參數可能出現多次），所以 q[\"page\"] 印出 ['2']。網址裡的東西一律是字串，'2' + '1' 是字串串接得到 '21'，不是 3。想算翻頁要先 int()。",
+   "verify": "output"
+  },
+  {
+   "id": "http_04",
+   "topic": "http",
+   "level": 1,
+   "q": "網址的查詢參數用什麼符號開頭？多個參數之間用什麼連起來？",
+   "code": "",
+   "opts": [
+    "用 & 開頭，參數之間用 ? 連接",
+    "用 ? 開頭，參數之間用 & 連接，每個都是 名字=值",
+    "用 # 開頭，參數之間用 , 連接",
+    "用 / 開頭，參數之間用 ; 連接"
+   ],
+   "ans": 1,
+   "exp": "投影片「網址的組成」：查詢參數以 ? 開頭，多個參數用 & 連起來，例如 ?type=fire&page=2。換一個參數就是換一個請求，爬蟲翻頁、篩選常常就是改網址。",
+   "verify": "none"
+  },
+  {
+   "id": "http_05",
+   "topic": "http",
+   "level": 1,
+   "q": "瀏覽器或 requests 要連到 pydex.kevinwei.workers.dev 之前，網域會先被換成什麼，才找得到那台伺服器？",
+   "code": "",
+   "opts": [
+    "網址的路徑 /pokemon，由伺服器自動完成",
+    "一張 cookie 識別證，需要先登入",
+    "一串數字地址（IP），由瀏覽器或 requests 自動完成",
+    "一串數字地址（IP），必須在程式裡自己先查好再填進去"
+   ],
+   "ans": 2,
+   "exp": "網域是給人記的名字，實際連線要用 IP 數字地址；這一步瀏覽器和 requests 都會自動做，不需要自己寫程式查。最後一個選項前半對，但「必須自己查」是錯的。",
+   "verify": "none"
+  },
+  {
+   "id": "http_06",
+   "topic": "http",
+   "level": 1,
+   "q": "下列哪一項是「回應（response）」才會有的東西？",
+   "code": "",
+   "opts": [
+    "請求方法，例如 GET",
+    "狀態碼，例如 200",
+    "User-Agent 標頭，說明「我是誰」",
+    "要求的路徑，例如 /pokemon/pikachu"
+   ],
+   "ans": 1,
+   "exp": "請求包含方法、網址（路徑）、標頭（User-Agent、Cookie）與內容；回應包含狀態碼、標頭（Content-Type）與內容。狀態碼是伺服器的回覆，只出現在回應。",
+   "verify": "none"
+  },
+  {
+   "id": "http_07",
+   "topic": "http",
+   "level": 1,
+   "q": "下面是實際送出去的 HTTP 回應文字。標頭和內容之間用什麼分開？",
+   "code": "HTTP/1.1 200 OK\nContent-Type: text/html; charset=utf-8\n\n<!DOCTYPE html>\n<html>...",
+   "opts": [
+    "空一行之後才是內容",
+    "用一行 --- 分開",
+    "內容寫在第一行，緊接在 200 OK 後面",
+    "用冒號 : 分開"
+   ],
+   "ans": 0,
+   "exp": "請求、回應都是照格式寫的文字：第一行是方法＋路徑（請求）或狀態碼（回應），接著一行一個標頭（名字: 值），空一行之後才是內容。冒號是分隔「標頭名稱」和「值」，不是分隔標頭與內容。",
+   "verify": "none"
+  },
+  {
+   "id": "http_08",
+   "topic": "http",
+   "level": 1,
+   "q": "登入網站時要送出帳號密碼，用 GET 還是 POST 比較適合？（練習 11-6）",
+   "code": "",
+   "opts": [
+    "GET，因為 GET 比較快，登入要快",
+    "GET，因為 POST 只能用來上傳檔案",
+    "POST，因為 POST 會自動把密碼加密",
+    "POST，資料放在請求內容裡，不會寫在網址上"
+   ],
+   "ans": 3,
+   "exp": "GET 像明信片，資料寫在網址上誰都看得到；POST 像信封，資料放在內容裡、網址不變，適合登入、送出表單、上傳。POST 本身不會加密，加密靠的是 https，所以最後一個選項理由錯。",
+   "verify": "none"
+  },
+  {
+   "id": "http_09",
+   "topic": "http",
+   "level": 1,
+   "q": "爬蟲印出狀態碼 404，最可能是哪裡出問題？（練習 11-5）",
+   "code": "",
+   "opts": [
+    "伺服器程式出錯了，等它修好",
+    "請求送太快，被限制了",
+    "找不到這頁，通常是你這邊的網址打錯",
+    "網站認出你是程式，不給你看"
+   ],
+   "ans": 2,
+   "exp": "4xx 是「你這邊的問題」：404 找不到這頁（網址錯）、403 不給你看、429 太快了。伺服器出錯是 500，忙不過來是 503。",
+   "verify": "none"
+  },
+  {
+   "id": "http_10",
+   "topic": "http",
+   "level": 1,
+   "q": "爬蟲一直收到狀態碼 429，下列哪個做法正確？（練習 11-14）",
+   "code": "",
+   "opts": [
+    "多開幾個程式同時跑，總會有幾個成功",
+    "每次請求之間 time.sleep 停一下，放慢速度",
+    "把 GET 改成 POST 就不會被限制",
+    "429 代表網址錯了，換一個網址"
+   ],
+   "ans": 1,
+   "exp": "429 是「太快了」，伺服器在限制你的請求頻率。多開幾個程式同時跑只會送得更快、對伺服器造成更大負擔，正是練習 11-14 要你挑出的錯誤建議。正確做法是每次請求停一秒。",
+   "verify": "none"
+  },
+  {
+   "id": "http_11",
+   "topic": "http",
+   "level": 2,
+   "q": "下列狀態碼與意義的配對，哪一個是「錯誤」的？",
+   "code": "",
+   "opts": [
+    "503：你這邊的問題，網址打錯了",
+    "301：換地方了（搬家）",
+    "403：不給你看",
+    "500：伺服器出錯"
+   ],
+   "ans": 0,
+   "exp": "5xx 是伺服器的問題，503 是「忙不過來」，不是你打錯網址（那是 404）。其餘三個配對都對：3xx 換地方、4xx 你這邊、5xx 伺服器。",
+   "verify": "none"
+  },
+  {
+   "id": "http_12",
+   "topic": "http",
+   "level": 2,
+   "q": "requests.get() 一個會回 301（搬家了）的網址，通常 r.status_code 印出什麼？",
+   "code": "",
+   "opts": [
+    "301，requests 停在第一個回應",
+    "None，轉址時沒有狀態碼",
+    "程式直接拋出例外，要自己處理轉址",
+    "200，因為 requests 會自動跟著轉址到新網址"
+   ],
+   "ans": 3,
+   "exp": "投影片：3xx 的轉址 requests 會自動跟過去，通常不用管。所以 r 是新網址最後的回應，新網址正常就是 200。若想看中間的 301，要看 r.history。",
+   "verify": "none"
+  },
+  {
+   "id": "http_13",
+   "topic": "http",
+   "level": 1,
+   "q": "回應標頭寫著 `Content-Type: application/json`，內容是什麼？最省事的處理方式是？（練習 11-7）",
+   "code": "",
+   "opts": [
+    "是網頁，要先用 BeautifulSoup 讀成樹",
+    "是圖片，要直接存成檔案",
+    "是錯誤頁，代表請求失敗",
+    "是整理好的資料，直接用 r.json() 變成 list／dict"
+   ],
+   "ans": 3,
+   "exp": "Content-Type 告訴你內容格式：text/html 是網頁、application/json 是 JSON 資料、image/... 是圖片。拿到 JSON 最省事，已經是整理好的資料，不用從網頁裡挑。",
+   "verify": "none"
+  },
+  {
+   "id": "http_14",
+   "topic": "http",
+   "level": 2,
+   "q": "下列 Content-Type 與處理方式的配對，何者正確？",
+   "code": "",
+   "opts": [
+    "application/json → 先用 BeautifulSoup 讀成樹再 select",
+    "text/html → 用 BeautifulSoup 讀成 DOM tree 再挑資料",
+    "image/svg+xml → 用 r.json() 讀成 dict",
+    "text/html → 直接 r.json() 就能拿到 list"
+   ],
+   "ans": 1,
+   "exp": "text/html 是給瀏覽器畫的網頁，爬蟲用 BeautifulSoup 解析；application/json 直接 r.json()；圖片直接存檔。對 HTML 呼叫 r.json() 會解析失敗，對 JSON 用 BeautifulSoup 則是繞遠路。",
+   "verify": "none"
+  },
+  {
+   "id": "http_15",
+   "topic": "http",
+   "level": 1,
+   "q": "網頁上「點了會動、捲動時再載入資料」是哪一種技術負責的？",
+   "code": "",
+   "opts": [
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "HTTP 標頭"
+   ],
+   "ans": 0,
+   "exp": "HTML 是骨架（標題、圖片、連結，資料就在這裡），CSS 是外觀（顏色、大小、排版），JavaScript 是動作（點了會動、捲動時再載入）。",
+   "verify": "none"
+  },
+  {
+   "id": "http_16",
+   "topic": "http",
+   "level": 1,
+   "q": "為什麼 requests 抓到的內容，有時候跟瀏覽器看到的畫面不一樣？",
+   "code": "",
+   "opts": [
+    "requests 不支援 https 網址",
+    "requests 會自動刪掉 CSS 和圖片",
+    "requests 只拿 HTML，不會執行 JavaScript",
+    "伺服器對 requests 一律回傳 404"
+   ],
+   "ans": 2,
+   "exp": "瀏覽器拿到 HTML 後還會抓 CSS、JavaScript，全部跑完才是畫面；requests 只拿 HTML、不跑 JavaScript。所以 JavaScript 後來才填進去的資料，requests 拿不到。",
+   "verify": "none"
+  },
+  {
+   "id": "http_17",
+   "topic": "http",
+   "level": 2,
+   "q": "某段卡片在開發者工具（F12）的 Elements 裡看得到，但在「檢視網頁原始碼」裡找不到。這代表什麼？",
+   "code": "",
+   "opts": [
+    "開發者工具顯示的才是伺服器原文，所以 requests 抓得到",
+    "網站壞了，重新整理就會出現在原始碼裡",
+    "那段內容是 CSS 畫出來的，改抓 CSS 檔就有",
+    "那段內容是 JavaScript 後來加上的，requests 直接抓網頁拿不到"
+   ],
+   "ans": 3,
+   "exp": "「檢視網頁原始碼」是伺服器當初送來的原文，跟 requests 拿到的一樣；開發者工具是瀏覽器現在的樣子，JavaScript 改過的也算。只在開發者工具有的內容是 JS 後來加的，要去 Network 分頁找資料來源。",
+   "verify": "none"
+  },
+  {
+   "id": "http_18",
+   "topic": "http",
+   "level": 1,
+   "q": "PyDex 的 /robots.txt 如下，依照它，下列做法何者正確？",
+   "code": "User-agent: *\nDisallow: /admin/\nCrawl-delay: 1",
+   "opts": [
+    "只能爬 /admin/ 底下的頁面",
+    "不要爬 /admin/ 底下的頁面，且每次請求之間停約 1 秒",
+    "Crawl-delay: 1 代表整個網站只能爬 1 頁",
+    "User-agent: * 代表只有瀏覽器可以爬，程式不行"
+   ],
+   "ans": 1,
+   "exp": "Disallow 列出不要爬的路徑，Crawl-delay 是請求之間建議的間隔秒數，User-agent: * 表示規則適用所有爬蟲。爬蟲禮儀：看 robots.txt、慢慢來、看使用條款、注意個資與著作權。",
+   "verify": "none"
+  },
+  {
+   "id": "http_19",
+   "topic": "http",
+   "level": 2,
+   "q": "登入後，伺服器在「回應標頭」用哪個欄位發識別證？之後瀏覽器在「請求標頭」用哪個欄位帶回去？",
+   "code": "",
+   "opts": [
+    "Cookie ／ Set-Cookie",
+    "User-Agent ／ Cookie",
+    "Set-Cookie ／ Cookie",
+    "Content-Type ／ Set-Cookie"
+   ],
+   "ans": 2,
+   "exp": "伺服器記不得你是誰，登入（POST /login）後在回應用 Set-Cookie 發識別證，瀏覽器之後每次請求都在 Cookie 標頭附上。順序顛倒是常見陷阱；requests.Session() 會自動幫你帶 cookie。",
+   "verify": "none"
+  },
+  {
+   "id": "http_20",
+   "topic": "http",
+   "level": 2,
+   "q": "下列哪一個「不是」投影片提到的爬蟲禮儀？",
+   "code": "",
+   "opts": [
+    "只要程式抓得到的資料，就可以自由轉載使用",
+    "先看 robots.txt，網站寫了哪些路徑不要爬",
+    "慢慢來，每次請求停一下",
+    "看使用條款，有些網站明文禁止爬"
+   ],
+   "ans": 0,
+   "exp": "投影片強調「我們是來拿資料的，不是來攻擊伺服器的」，而且個資和著作權「抓得到不代表可以用」。其他三項都是爬蟲禮儀。",
+   "verify": "none"
+  },
+  {
+   "id": "http_21",
+   "topic": "http",
+   "level": 2,
+   "q": "爬蟲收到狀態碼 403，下列哪個想法最恰當？",
+   "code": "",
+   "opts": [
+    "403 是伺服器壞了，等一下重試就好",
+    "403 代表網址打錯，檢查拼字即可",
+    "先看使用條款確認網站允許，若允許再試著用 headers= 把 User-Agent 改成瀏覽器的寫法",
+    "改用 POST 送同一個網址就能通過"
+   ],
+   "ans": 2,
+   "exp": "403 是「不給你看」。有些網站看到 User-Agent 是 python-requests 就擋，可以用 headers= 改成瀏覽器寫法；但被擋也可能是網站不希望被爬，要先看使用條款、不要硬闖。伺服器壞是 5xx，網址錯是 404。",
+   "verify": "none"
+  },
+  {
+   "id": "http_22",
+   "topic": "http",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "raw = \"HTTP/1.1 404 Not Found\\nContent-Type: text/html; charset=utf-8\\n\\n<h1>找不到</h1>\"\nhead, body = raw.split(\"\\n\\n\", 1)\nlines = head.split(\"\\n\")\nstatus = int(lines[0].split()[1])\nprint(status // 100, lines[1].split(\": \")[1].split(\";\")[0])",
+   "opts": [
+    "404 text/html",
+    "4 text/html",
+    "4 text/html; charset=utf-8",
+    "4 Content-Type"
+   ],
+   "ans": 1,
+   "exp": "空一行（\\n\\n）切開標頭與內容；第一行 split() 後索引 1 是 '404'，轉 int 後 // 100 得 4（4xx 你這邊的問題）。第二行依 ': ' 切開取值，再依 ';' 切掉 charset，得 text/html。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_01",
+   "topic": "dom",
+   "level": 1,
+   "q": "在 `<a href=\"/pokemon/pikachu\">詳細資料</a>` 中，`href` 是什麼？",
+   "code": "",
+   "opts": [
+    "標籤名",
+    "屬性值",
+    "內容",
+    "屬性名"
+   ],
+   "ans": 3,
+   "exp": "a 是標籤名、href 是屬性名、\"/pokemon/pikachu\" 是屬性值、「詳細資料」是內容、</a> 是結束標籤。屬性寫在開始標籤裡，補充這個標籤的資訊。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_02",
+   "topic": "dom",
+   "level": 1,
+   "q": "下列哪一個標籤沒有內容，也不用結束標籤？",
+   "code": "",
+   "opts": [
+    "<a>",
+    "<img>",
+    "<div>",
+    "<h2>"
+   ],
+   "ans": 1,
+   "exp": "大部分標籤成對出現（<a>…</a>），少數標籤沒有內容也不用結束，例如圖片 <img>，它的資訊都寫在屬性 src、alt 裡。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_03",
+   "topic": "dom",
+   "level": 1,
+   "q": "CSS 選擇器中，`.` 和 `#` 分別代表什麼？",
+   "code": "",
+   "opts": [
+    ". 代表 class，# 代表 id",
+    ". 代表 id，# 代表 class",
+    ". 代表標籤名，# 代表 class",
+    ". 代表 class，# 代表註解"
+   ],
+   "ans": 0,
+   "exp": "投影片口訣：. 代表 class，# 代表 id，空白代表「在裡面」。所以 .card 是 class 有 card 的元素，#pikachu 是 id 為 pikachu 的元素。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_04",
+   "topic": "dom",
+   "level": 2,
+   "q": "選擇器 `.card .name`（中間有空白）是什麼意思？",
+   "code": "",
+   "opts": [
+    "同一個元素同時有 card 和 name 兩個 class",
+    "class 為 card 或 class 為 name 的元素都選",
+    "在 class 為 card 的元素「裡面」、class 為 name 的元素",
+    "緊接在 .card 後面、和它同一層的 .name"
+   ],
+   "ans": 2,
+   "exp": "空白代表「在裡面」（後代）。選擇器從左讀到右，每多一段就往樹的下面走一層。沒空白的 .card.name 才是「同一個元素兩個 class 都有」，用逗號 .card, .name 才是「或」。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_05",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<h1>PyDex 寶可夢圖鑑</h1>\n<div class=\"card\" id=\"pikachu\"><h2 class=\"name\">皮卡丘</h2></div>\n<div class=\"card\" id=\"charmander\"><h2 class=\"name\">小火龍</h2></div>\n<div class=\"card\" id=\"squirtle\"><h2 class=\"name\">傑尼龜</h2></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.select(\"h2\")), len(soup.select(\".card .name\")))",
+   "opts": [
+    "4 3",
+    "3 3",
+    "3 1",
+    "1 1"
+   ],
+   "ans": 1,
+   "exp": "h2 選所有 <h2> 標籤，<h1> 不是 <h2>，所以是 3 不是 4。.card .name 選卡片裡面的名字，也是 3 個。select 回傳全部符合的，不是只有第一個。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_06",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\" id=\"pikachu\"><span class=\"type electric\">電</span></div>\n<div class=\"card\" id=\"charmander\"><span class=\"type fire\">火</span></div>\n<div class=\"card\" id=\"squirtle\"><span class=\"type water\">水</span></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.select_one(\"#charmander .type\").text)",
+   "opts": [
+    "電",
+    "<span class=\"type fire\">火</span>",
+    "火",
+    "水"
+   ],
+   "ans": 2,
+   "exp": "#charmander .type 是「小火龍卡片裡面的 .type」，所以是火。若只寫 .type，select_one 會拿到第一個（電）。加了 .text 只拿文字，不會印出整個標籤。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_07",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"<html><head><title>PyDex 圖鑑</title></head><body><h1>PyDex</h1></body></html>\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.title)\nprint(soup.title.text)",
+   "opts": [
+    "<title>PyDex 圖鑑</title>\nPyDex 圖鑑",
+    "PyDex 圖鑑\nPyDex 圖鑑",
+    "<title>PyDex 圖鑑</title>\n<title>PyDex 圖鑑</title>",
+    "title\nPyDex 圖鑑"
+   ],
+   "ans": 0,
+   "exp": "soup.title 是整個標籤（含 <title> 和 </title>），加 .text 才只拿裡面的文字（附錄 A2）。印標籤物件不會只印出名字 title。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_08",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = '<div class=\"card\" id=\"pikachu\"><h2 class=\"name\">皮卡丘</h2></div>'\nsoup = BeautifulSoup(html, \"html.parser\")\ncard = soup.select_one(\"#pikachu\")\nprint(card[\"class\"], card[\"id\"])",
+   "opts": [
+    "card pikachu",
+    "['card'] ['pikachu']",
+    "card ['pikachu']",
+    "['card'] pikachu"
+   ],
+   "ans": 3,
+   "exp": "一個標籤可以有好幾個 class，所以 BeautifulSoup 把 [\"class\"] 一律給成 list（附錄 A6 印出 ['card']）；id 只能有一個，所以是字串 pikachu。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_09",
+   "topic": "dom",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\" id=\"pikachu\"><span class=\"type electric\">電</span></div>\n<div class=\"card\" id=\"charmander\"><span class=\"type fire\">火</span></div>\n<div class=\"card\" id=\"raichu\"><span class=\"type electric\">電</span></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.select_one(\".type\")[\"class\"], len(soup.select(\".electric\")))",
+   "opts": [
+    "type electric 2",
+    "['type electric'] 2",
+    "['type', 'electric'] 2",
+    "['type', 'electric'] 0"
+   ],
+   "ans": 2,
+   "exp": "class=\"type electric\" 是兩個 class（用空白分開），所以 [\"class\"] 是 ['type', 'electric']，不是一整串字。也因為是兩個獨立的 class，.electric 單獨就選得到，皮卡丘、雷丘共 2 個。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_10",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\">皮卡丘</div>\n<div class=\"card\">小火龍</div>\n<span class=\"card\">卡牌</span>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.select(\".card\")), len(soup.select(\"div.card\")))",
+   "opts": [
+    "2 3",
+    "3 3",
+    "2 2",
+    "3 2"
+   ],
+   "ans": 3,
+   "exp": ".card 只看 class，<div> 和 <span> 都算，共 3 個；div.card 要「是 <div>，而且 class 有 card」，所以 <span> 被排除，剩 2 個。條件越多選得越精準、數量只會變少。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_11",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\" id=\"pikachu\">\n  <h2 class=\"name\">皮卡丘</h2>\n  <a href=\"/pokemon/pikachu\">詳細資料</a>\n</div>\n<a class=\"next\" href=\"/page/2\">下一頁</a>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.select_one(\"#pikachu a\")[\"href\"])",
+   "opts": [
+    "詳細資料",
+    "/pokemon/pikachu",
+    "https://pydex.kevinwei.workers.dev/pokemon/pikachu",
+    "/page/2"
+   ],
+   "ans": 1,
+   "exp": "#pikachu a 是皮卡丘卡片裡面的 <a>，不會選到卡片外的 a.next。[\"href\"] 拿屬性值（不是 .text 的「詳細資料」），而且原始碼寫的是相對網址，BeautifulSoup 不會自動補成完整網址，要自己用 urljoin。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_12",
+   "topic": "dom",
+   "level": 1,
+   "q": "在 PyDex 首頁的 DOM tree 中，皮卡丘卡片裡的 `<h2 class=\"name\">`，它的父節點是誰？",
+   "code": "",
+   "opts": [
+    "div.card#pikachu",
+    "body",
+    "html",
+    "span.type"
+   ],
+   "ans": 0,
+   "exp": "上下相連的是父、子節點。h2.name 直接被 <div class=\"card\" id=\"pikachu\"> 包住，所以父節點是那張卡片；body、html 是更上層的祖先；span.type 和它同一層，是兄弟節點。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_13",
+   "topic": "dom",
+   "level": 1,
+   "q": "同一張卡片裡的 `<img>` 和 `<span class=\"type\">`，在 DOM tree 上是什麼關係？",
+   "code": "",
+   "opts": [
+    "兄弟節點（siblings）",
+    "父節點與子節點",
+    "img 是 span 的後代",
+    "沒有任何關係"
+   ],
+   "ans": 0,
+   "exp": "兩者都被同一個 div.card 直接包住，有同一個父節點，所以是兄弟節點（附錄 A14）。父子要上下相連，後代是子節點的子節點也算。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_14",
+   "topic": "dom",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？（練習 11-8 變形）",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<h1 class=\"name\">雷丘</h1>\n<table class=\"info\">\n  <tr><th>系別</th><td>電</td></tr>\n  <tr><th>HP</th><td>150</td></tr>\n  <tr><th>攻擊力</th><td>90</td></tr>\n</table>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\ntable = soup.find(\"table\")\ntd = soup.find(\"td\", string=\"150\")\nprint(len(table.find_all(\"tr\")), td.parent.name, td.parent.parent.name)",
+   "opts": [
+    "6 tr table",
+    "3 table html",
+    "3 tr table",
+    "3 th tr"
+   ],
+   "ans": 2,
+   "exp": "<table> 底下直接有 3 個 <tr>（th、td 是 tr 的子節點，不是 table 的）。<td>150</td> 被 <tr> 包住，父節點是 tr，再往上是 table。html.parser 不會自動補 <tbody>，所以 tr 的父節點就是 table。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_15",
+   "topic": "dom",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？（練習 11-9 變形）",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<table class=\"info\">\n  <tr><th>系別</th><td>電</td></tr>\n  <tr><th>HP</th><td>150</td></tr>\n  <tr><th>攻擊力</th><td>90</td></tr>\n</table>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint([td.text for td in soup.select(\".info td\")])",
+   "opts": [
+    "['系別', '電', 'HP', '150', '攻擊力', '90']",
+    "['電', '150', '90']",
+    "['電']",
+    "['系別', 'HP', '攻擊力']"
+   ],
+   "ans": 1,
+   "exp": ".info td 是 .info 表格裡面所有的 <td>，<th>（表頭格）不算，所以只有三格的值。select 回傳全部，不是只有第一個；而且 .text 一律是字串 '150'，不是數字。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_16",
+   "topic": "dom",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<h1 class=\"name\">雷丘</h1>\n<div class=\"card\"><h2 class=\"name\">皮卡丘</h2></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.select(\".name\")), len(soup.select(\"h1.name\")), len(soup.select(\"h1 .name\")))",
+   "opts": [
+    "2 1 1",
+    "1 1 0",
+    "2 0 1",
+    "2 1 0"
+   ],
+   "ans": 3,
+   "exp": ".name 選所有 class 有 name 的，h1、h2 都算，共 2；h1.name（沒空白）是「本身是 h1 而且 class 有 name」，1 個；h1 .name（有空白）是「h1 裡面的 .name」，h1 裡沒有子標籤，所以 0。一個空白差很多。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_17",
+   "topic": "dom",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<body>\n<div class=\"card\" id=\"pikachu\"><span class=\"type electric\">電</span></div>\n<div class=\"card\" id=\"charmander\"><span class=\"type fire\">火</span></div>\n</body>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nt = soup.select_one(\"#charmander .type\")\nprint(t.parent[\"id\"], t.parent.parent.name)",
+   "opts": [
+    "charmander html",
+    "charmander body",
+    "pikachu body",
+    "card body"
+   ],
+   "ans": 1,
+   "exp": "t 是小火龍卡片裡的 span，.parent 是那張 div（id 為 charmander），再 .parent 是 body。這段 HTML 沒有 <html>，html.parser 不會自己補。[\"id\"] 取的是 id，不是 class 的 card。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_18",
+   "topic": "dom",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = '<div class=\"card\"><img src=\"/img/pikachu.svg\" alt=\"皮卡丘\"></div>'\nsoup = BeautifulSoup(html, \"html.parser\")\nimg = soup.find(\"img\")\nprint(img[\"src\"], img[\"alt\"])",
+   "opts": [
+    "/img/pikachu.svg 皮卡丘",
+    "皮卡丘 /img/pikachu.svg",
+    "pikachu.svg 皮卡丘",
+    "https://pydex.kevinwei.workers.dev/img/pikachu.svg 皮卡丘"
+   ],
+   "ans": 0,
+   "exp": "<img> 沒有內容，資訊都在屬性：src 是圖片網址、alt 是替代文字。用 [\"屬性名\"] 原樣取出屬性值，相對網址不會被補成完整網址，也不會被截斷。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_19",
+   "topic": "dom",
+   "level": 1,
+   "q": "HTML 表格中，「一列」用哪個標籤？",
+   "code": "",
+   "opts": [
+    "<td>",
+    "<th>",
+    "<tr>",
+    "<li>"
+   ],
+   "ans": 2,
+   "exp": "<table> 是表格、<tr> 是一列、<td> 是一格、<th> 是表頭的一格；<li> 是清單的一項（附錄 A13）。爬表格時每一列 tr 是一筆資料。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_20",
+   "topic": "dom",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\" id=\"pikachu\">\n  <img src=\"/img/pikachu.svg\" alt=\"皮卡丘\">\n  <h2 class=\"name\">皮卡丘</h2>\n  <span class=\"type electric\">電</span>\n  <a href=\"/pokemon/pikachu\">詳細資料</a>\n</div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.select_one(\"#pikachu\").text.split())",
+   "opts": [
+    "['皮卡丘', '皮卡丘', '電', '詳細資料']",
+    "['皮卡丘']",
+    "['card', 'pikachu']",
+    "['皮卡丘', '電', '詳細資料']"
+   ],
+   "ans": 3,
+   "exp": "對整張卡片取 .text，會把所有後代標籤的「內容文字」串起來；屬性（alt、class、id、href）不是內容，不會出現。所以 img 的 alt「皮卡丘」不算，只剩 h2、span、a 的文字。",
+   "verify": "output"
+  },
+  {
+   "id": "dom_21",
+   "topic": "dom",
+   "level": 2,
+   "q": "要選出「小火龍卡片（id 為 charmander）裡的系別（class 為 type）」，下列選擇器何者正確？",
+   "code": "",
+   "opts": [
+    "#charmander.type",
+    ".type #charmander",
+    "#charmander .type",
+    "charmander .type"
+   ],
+   "ans": 2,
+   "exp": "要「在裡面」就要空白：#charmander .type。沒空白的 #charmander.type 是指「同一個元素 id 是 charmander 且 class 有 type」；順序反過來是找 .type 裡面的 #charmander；少了 # 會被當成標籤名 <charmander>。",
+   "verify": "none"
+  },
+  {
+   "id": "dom_22",
+   "topic": "dom",
+   "level": 2,
+   "q": "在 PyDex 首頁的 DOM tree（body 底下有 h1、多張 div.card、a.next），下列哪一個是 body 的「後代」，但「不是」body 的子節點？",
+   "code": "",
+   "opts": [
+    "div.card#pikachu",
+    "h1",
+    "a.next",
+    "卡片裡的 h2.name"
+   ],
+   "ans": 3,
+   "exp": "h1、div.card、a.next 都直接被 body 包住，是 body 的子節點（子節點也算後代）。h2.name 在 div.card 裡，是子節點的子節點，所以只算後代、不是子節點。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_01",
+   "topic": "crawl",
+   "level": 1,
+   "q": "要用 requests 和 BeautifulSoup 寫爬蟲，下列「安裝指令」與「程式裡的 import」何者正確？",
+   "code": "",
+   "opts": [
+    "pip install requests bs4 ／ from beautifulsoup4 import BeautifulSoup",
+    "pip install requests beautifulsoup4 ／ import beautifulsoup4",
+    "兩個都是內建模組，不用安裝 ／ from bs4 import BeautifulSoup",
+    "pip install requests beautifulsoup4 ／ from bs4 import BeautifulSoup"
+   ],
+   "ans": 3,
+   "exp": "兩個套件都不是內建的，要先安裝一次。注意套件名是 beautifulsoup4，但程式裡 import 的名字是 bs4。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_02",
+   "topic": "crawl",
+   "level": 1,
+   "q": "AI 寫的翻頁爬蟲裡有下面兩行，它們分別在做什麼？",
+   "code": "r = requests.get(url)\nr.raise_for_status()\n...\ntime.sleep(1)",
+   "opts": [
+    "raise_for_status()：狀態碼是 4xx/5xx 就拋出例外停下來；time.sleep(1)：每頁之間停一秒",
+    "raise_for_status()：自動重試到拿到 200；time.sleep(1)：等 JavaScript 跑完",
+    "raise_for_status()：把 3xx 轉址擋掉；time.sleep(1)：讓程式跑得比較快",
+    "raise_for_status()：印出狀態碼；time.sleep(1)：等伺服器回傳 JSON"
+   ],
+   "ans": 0,
+   "exp": "投影片「讀懂 AI 寫的爬蟲」：送請求後不是 2xx 就停，避免把錯誤頁當資料解析；每頁停一秒是爬蟲禮儀，也避免 429。requests 不跑 JavaScript，等再久也不會出現 JS 載入的內容。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_03",
+   "topic": "crawl",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\"><h2 class=\"name\">皮卡丘</h2></div>\n<div class=\"card\"><h2 class=\"name\">小火龍</h2></div>\n<div class=\"card\"><h2 class=\"name\">傑尼龜</h2></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.find(\"h2\").text, len(soup.find_all(\"h2\")))",
+   "opts": [
+    "皮卡丘 1",
+    "['皮卡丘', '小火龍', '傑尼龜'] 3",
+    "皮卡丘 3",
+    "傑尼龜 3"
+   ],
+   "ans": 2,
+   "exp": "find 回傳「第一個」符合的標籤，所以 .text 是皮卡丘；find_all 回傳像 list 的一串標籤，可以用 len，共 3 個（附錄 A4）。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_04",
+   "topic": "crawl",
+   "level": 1,
+   "q": "執行下列程式碼，會發生什麼事？",
+   "code": "from bs4 import BeautifulSoup\nhtml = '<div class=\"card\" id=\"pikachu\"><h2 class=\"name\">皮卡丘</h2></div>'\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(soup.select_one(\"#mew .name\").text)",
+   "opts": [
+    "印出空白的一行",
+    "AttributeError：select_one 找不到時回傳 None，None 沒有 .text",
+    "IndexError: list index out of range",
+    "印出 None"
+   ],
+   "ans": 1,
+   "exp": "select_one、find 找不到時回傳 None（附錄 A3），對 None 取 .text 就是 AttributeError。它不會回傳空字串，也不是 list，所以不是 IndexError。AI 寫的程式常要先 if 判斷是否為 None。",
+   "verify": "error"
+  },
+  {
+   "id": "crawl_05",
+   "topic": "crawl",
+   "level": 1,
+   "q": "`requests.post(url, data={\"type\": \"火\"})` 裡的 `data=` 放的是什麼？",
+   "code": "",
+   "opts": [
+    "查詢參數，網址會變成 ?type=火",
+    "請求標頭，取代 User-Agent",
+    "cookie 識別證，讓伺服器認得你",
+    "表單內容，放在請求的內容裡，網址不變"
+   ],
+   "ans": 3,
+   "exp": "POST 像信封，資料放在內容裡、網址不變。data= 放的就是表單內容，跟瀏覽器送的一樣；要填什麼欄位，送出一次後到 Network 分頁點那個請求看 Payload。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_06",
+   "topic": "crawl",
+   "level": 2,
+   "q": "執行下列程式碼，會發生什麼事？",
+   "code": "from bs4 import BeautifulSoup\nhtml = '<img src=\"/img/pikachu.svg\" alt=\"皮卡丘\">'\nsoup = BeautifulSoup(html, \"html.parser\")\nimg = soup.find(\"img\")\nprint(img[\"src\"])\nprint(img[\"title\"])",
+   "opts": [
+    "先印出 /img/pikachu.svg，再印出 None",
+    "先印出 /img/pikachu.svg，再印出空白的一行",
+    "先印出 /img/pikachu.svg，接著發生 KeyError",
+    "先印出 /img/pikachu.svg，接著發生 AttributeError"
+   ],
+   "ans": 2,
+   "exp": "標籤用 [\"屬性名\"] 取屬性，像 dict 一樣，沒有這個屬性就是 KeyError。想要沒有時回 None，要用 img.get(\"title\")。AttributeError 是對 None 取 .text 才會發生。",
+   "verify": "error"
+  },
+  {
+   "id": "crawl_07",
+   "topic": "crawl",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\"><h2 class=\"name\">皮卡丘</h2><a href=\"/pokemon/pikachu\">詳細資料</a></div>\n<div class=\"card\"><h2 class=\"name\">小火龍</h2><a href=\"/pokemon/charmander\">詳細資料</a></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nfor card in soup.select(\"div.card\"):\n    name = card.select_one(\".name\").text\n    link = card.find(\"a\")[\"href\"]\n    print(name, link)",
+   "opts": [
+    "皮卡丘 /pokemon/pikachu\n小火龍 /pokemon/charmander",
+    "皮卡丘 詳細資料\n小火龍 詳細資料",
+    "皮卡丘 https://pydex.kevinwei.workers.dev/pokemon/pikachu\n小火龍 https://pydex.kevinwei.workers.dev/pokemon/charmander",
+    "皮卡丘 小火龍\n/pokemon/pikachu /pokemon/charmander"
+   ],
+   "ans": 0,
+   "exp": "先選出每張卡片，再在卡片裡找名字和連結，同一隻的資料才不會配錯（附錄 A7）。[\"href\"] 拿的是屬性值，不是 .text 的「詳細資料」，而且保持原始碼裡的相對網址。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_08",
+   "topic": "crawl",
+   "level": 2,
+   "q": "AI 寫的程式如下，跑完沒報錯。它印出什麼？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<div class=\"card\"><h2 class=\"name\">皮卡丘</h2><a href=\"/pokemon/pikachu\">詳細資料</a></div>\n<div class=\"card\"><h2 class=\"name\">小火龍</h2><a href=\"/pokemon/charmander\">詳細資料</a></div>\n<div class=\"card\"><h2 class=\"name\">傑尼龜</h2><a href=\"/pokemon/squirtle\">詳細資料</a></div>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nfor card in soup.select(\"div.card\"):\n    name = card.select_one(\".name\").text\n    link = soup.find(\"a\")[\"href\"]\n    print(name, link)",
+   "opts": [
+    "皮卡丘 /pokemon/pikachu\n小火龍 /pokemon/charmander\n傑尼龜 /pokemon/squirtle",
+    "皮卡丘 /pokemon/pikachu\n小火龍 /pokemon/pikachu\n傑尼龜 /pokemon/pikachu",
+    "皮卡丘 /pokemon/squirtle\n小火龍 /pokemon/squirtle\n傑尼龜 /pokemon/squirtle",
+    "皮卡丘 /pokemon/pikachu"
+   ],
+   "ans": 1,
+   "exp": "迴圈裡用的是 soup.find 而不是 card.find，每次都從整份網頁找「第一個」<a>，所以三隻都配到皮卡丘的連結。程式沒報錯不代表抓對了，抽查兩三筆就能抓到這種配錯（驗收清單第 2 點）。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_09",
+   "topic": "crawl",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from urllib.parse import urljoin\nprint(urljoin(\"https://pydex.kevinwei.workers.dev/page/2\", \"/pokemon/raichu\"))",
+   "opts": [
+    "https://pydex.kevinwei.workers.dev/pokemon/raichu",
+    "https://pydex.kevinwei.workers.dev/page/2/pokemon/raichu",
+    "https://pydex.kevinwei.workers.dev/page/pokemon/raichu",
+    "/pokemon/raichu"
+   ],
+   "ans": 0,
+   "exp": "href 以 / 開頭代表「從網域根目錄算起」，urljoin 會保留協定與網域、整段換掉路徑，不會接在 /page/2 後面。原始碼裡的 href 常是相對網址，要 urljoin 成完整網址才能再 requests.get。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_10",
+   "topic": "crawl",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from urllib.parse import urljoin\nbase = \"https://pydex.kevinwei.workers.dev/\"\nprint(base + \"/page/2\")\nprint(urljoin(base, \"/page/2\"))",
+   "opts": [
+    "https://pydex.kevinwei.workers.dev/page/2\nhttps://pydex.kevinwei.workers.dev/page/2",
+    "https://pydex.kevinwei.workers.dev//page/2\nhttps://pydex.kevinwei.workers.dev/page/2",
+    "https://pydex.kevinwei.workers.dev//page/2\nhttps://pydex.kevinwei.workers.dev//page/2",
+    "https://pydex.kevinwei.workers.dev/page/2\nhttps://pydex.kevinwei.workers.dev//page/2"
+   ],
+   "ans": 1,
+   "exp": "字串 + 只是硬接，base 結尾的 / 加上 href 開頭的 / 變成 //；urljoin 懂網址規則，會正確處理斜線。所以 AI 寫的爬蟲處理連結都用 urljoin，不用字串相加。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_11",
+   "topic": "crawl",
+   "level": 2,
+   "q": "下列程式用 dict 模擬三個網頁，照著「下一頁」一路翻。輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nfrom urllib.parse import urljoin\npages = {\n    \"https://pydex.kevinwei.workers.dev/\": '<h2 class=\"name\">皮卡丘</h2><h2 class=\"name\">小火龍</h2><a class=\"next\" href=\"/page/2\">下一頁</a>',\n    \"https://pydex.kevinwei.workers.dev/page/2\": '<h2 class=\"name\">雷丘</h2><a class=\"next\" href=\"/page/3\">下一頁</a>',\n    \"https://pydex.kevinwei.workers.dev/page/3\": '<h2 class=\"name\">噴火龍</h2>',\n}\nurl = \"https://pydex.kevinwei.workers.dev/\"\nnames, visits = [], 0\nwhile url:\n    soup = BeautifulSoup(pages[url], \"html.parser\")   # 代替 requests.get(url).text\n    names += [h.text for h in soup.select(\".name\")]\n    visits += 1\n    nxt = soup.select_one(\"a.next\")\n    url = urljoin(url, nxt[\"href\"]) if nxt else None\nprint(visits, len(names), names[-1])",
+   "opts": [
+    "2 3 雷丘",
+    "3 3 噴火龍",
+    "4 4 噴火龍",
+    "3 4 噴火龍"
+   ],
+   "ans": 3,
+   "exp": "有 a.next 就 urljoin 出下一頁網址，最後一頁沒有 a.next，select_one 回傳 None，url 變 None 結束迴圈。三頁都有爬到（visits 3），名字 2+1+1=4 個，最後一個是噴火龍。真的爬網站時每頁要 time.sleep(1)。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_12",
+   "topic": "crawl",
+   "level": 1,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<table id=\"stats\">\n<tr><th>名字</th><th>系別</th><th>HP</th><th>攻擊力</th></tr>\n<tr><td>皮卡丘</td><td>電</td><td>120</td><td>55</td></tr>\n<tr><td>小火龍</td><td>火</td><td>118</td><td>52</td></tr>\n<tr><td>雷丘</td><td>電</td><td>150</td><td>90</td></tr>\n</table>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nrows = soup.select(\"#stats tr\")\nprint(len(rows), len(rows[1:]))",
+   "opts": [
+    "3 3",
+    "4 4",
+    "4 3",
+    "3 2"
+   ],
+   "ans": 2,
+   "exp": "#stats tr 選到所有列，包含第 0 列的表頭（裡面是 th），所以是 4。資料列要 [1:] 跳過表頭，剩 3 筆（附錄 A10）。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_13",
+   "topic": "crawl",
+   "level": 2,
+   "q": "AI 寫的程式忘了跳過表頭，執行後會發生什麼事？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<table id=\"stats\">\n<tr><th>名字</th><th>系別</th><th>HP</th><th>攻擊力</th></tr>\n<tr><td>皮卡丘</td><td>電</td><td>120</td><td>55</td></tr>\n<tr><td>小火龍</td><td>火</td><td>118</td><td>52</td></tr>\n<tr><td>雷丘</td><td>電</td><td>150</td><td>90</td></tr>\n</table>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\ntotal = 0\nfor tr in soup.select(\"#stats tr\"):\n    tds = tr.find_all(\"td\")\n    total += int(tds[2].text)\nprint(total)",
+   "opts": [
+    "印出 388",
+    "IndexError：表頭那列只有 th，find_all(\"td\") 是空的，取 [2] 超出範圍",
+    "ValueError: invalid literal for int() with base 10: 'HP'",
+    "印出 0"
+   ],
+   "ans": 1,
+   "exp": "第 0 列是表頭，裡面全是 <th> 沒有 <td>，find_all(\"td\") 回傳空的，tds[2] 就 IndexError。不會變成 int('HP') 的 ValueError，因為根本取不到那格。加上 [1:] 才會印出 388。",
+   "verify": "error"
+  },
+  {
+   "id": "crawl_14",
+   "topic": "crawl",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<table id=\"stats\">\n<tr><th>名字</th><th>系別</th><th>HP</th><th>攻擊力</th></tr>\n<tr><td>皮卡丘</td><td>電</td><td>120</td><td>55</td></tr>\n<tr><td>雷丘</td><td>電</td><td>150</td><td>90</td></tr>\n<tr><td>噴火龍</td><td>火</td><td>178</td><td>104</td></tr>\n</table>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\ndata = [[td.text for td in tr.find_all(\"td\")] for tr in soup.select(\"#stats tr\")[1:]]\na = max(data, key=lambda d: d[3])\nb = max(data, key=lambda d: int(d[3]))\nprint(a[0], b[0])",
+   "opts": [
+    "雷丘 噴火龍",
+    "噴火龍 噴火龍",
+    "雷丘 雷丘",
+    "皮卡丘 噴火龍"
+   ],
+   "ans": 0,
+   "exp": "抓下來的一律是字串。字串比大小是一個字一個字比，'90' 的 '9' 大於 '104' 的 '1'，所以 a 是雷丘；先 int() 轉成數字才會比出 104 最大的噴火龍（附錄 A11）。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_15",
+   "topic": "crawl",
+   "level": 2,
+   "q": "執行下列程式碼，輸出結果為何？（練習 11-10 與附錄 A12 變形）",
+   "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.atk = atk\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}）HP {self.hp}\"\n\ndata = [[\"小火龍\", \"火\", 118, 52], [\"傑尼龜\", \"水\", 110, 48], [\"噴火龍\", \"火\", 178, 104]]\nteam = [Pokemon(*d) for d in data]\nfire = [p for p in team if p.ptype == \"火\"]\nfor p in fire:\n    print(p)\nprint(sum(p.hp for p in fire))",
+   "opts": [
+    "小火龍（火）HP 118\n噴火龍（火）HP 178\n406",
+    "['小火龍', '火', 118, 52]\n['噴火龍', '火', 178, 104]\n296",
+    "小火龍（火）HP 118\n傑尼龜（水）HP 110\n噴火龍（火）HP 178\n406",
+    "小火龍（火）HP 118\n噴火龍（火）HP 178\n296"
+   ],
+   "ans": 3,
+   "exp": "Pokemon(*d) 把每筆 list 拆成四個引數傳進 __init__，print 物件時會用 __str__。篩選只留火系，總 HP 是 118 + 178 = 296；406 是把傑尼龜也加進去。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_16",
+   "topic": "crawl",
+   "level": 1,
+   "q": "下列程式用 json.loads 模擬 r.json()。輸出結果為何？",
+   "code": "import json\ntext = '[{\"name\": \"皮卡丘\", \"type\": \"電\", \"hp\": 120, \"atk\": 55}, {\"name\": \"小火龍\", \"type\": \"火\", \"hp\": 118, \"atk\": 52}]'\ndata = json.loads(text)   # 等同 r.json()\nprint(type(data).__name__, len(data), data[1][\"hp\"] + 2)",
+   "opts": [
+    "dict 2 120",
+    "list 2 1182",
+    "list 2 120",
+    "list 1 120"
+   ],
+   "ans": 2,
+   "exp": "JSON 的 [...] 變成 list、{...} 變成 dict，所以外層是有 2 筆的 list。JSON 裡沒加引號的數字直接是 int，118 + 2 = 120，不用再 int()，也不會變成字串相接的 1182（投影片：JSON 長得就像 dict 和 list）。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_17",
+   "topic": "crawl",
+   "level": 2,
+   "q": "某 API 回傳的 JSON 外層是 dict。下列程式用 json.loads 模擬 r.json()，輸出結果為何？",
+   "code": "import json\ntext = '{\"count\": 2, \"results\": [{\"name\": \"皮卡丘\", \"atk\": 55}, {\"name\": \"小火龍\", \"atk\": 52}]}'\ndata = json.loads(text)   # 等同 r.json()\nprint(type(data).__name__, data[\"results\"][0][\"name\"], [p[\"atk\"] for p in data[\"results\"]])",
+   "opts": [
+    "list 皮卡丘 [55, 52]",
+    "dict 皮卡丘 ['55', '52']",
+    "dict 皮卡丘 [55, 52]",
+    "dict count [55, 52]"
+   ],
+   "ans": 2,
+   "exp": "外層是 {...} 所以是 dict，要先用 [\"results\"] 拿到 list，再用 [0] 拿第一筆 dict，最後 [\"name\"]。atk 在 JSON 裡沒有引號，是 int，所以 list 印出 [55, 52] 而不是字串。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_18",
+   "topic": "crawl",
+   "level": 1,
+   "q": "下列 HTML 是 requests 抓 PyDex /js/ 頁面拿到的原始碼。輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\nhtml = \"\"\"<html><body>\n<h1>PyDex（JS 版）</h1>\n<div id=\"list\"></div>\n<script src=\"/js/app.js\"></script>\n</body></html>\"\"\"\nsoup = BeautifulSoup(html, \"html.parser\")\nprint(len(soup.select(\".card\")))\nprint(soup.select_one(\"#list\"))\nprint(soup.select_one(\"script\")[\"src\"])",
+   "opts": [
+    "4\n<div id=\"list\"></div>\n/js/app.js",
+    "0\nNone\n/js/app.js",
+    "0\n<div id=\"list\"></div>\nhttps://pydex.kevinwei.workers.dev/js/app.js",
+    "0\n<div id=\"list\"></div>\n/js/app.js"
+   ],
+   "ans": 3,
+   "exp": "伺服器送來的 HTML 裡 #list 是空的，卡片是瀏覽器跑 app.js 之後才去要 JSON 填進去的；requests 不跑 JS，所以 .card 是 0 個。#list 本身存在，select_one 會拿到空的 div 而不是 None；src 是原樣的相對網址。",
+   "verify": "output"
+  },
+  {
+   "id": "crawl_19",
+   "topic": "crawl",
+   "level": 1,
+   "q": "你請 AI 爬 PyDex 的 /js/，它說「找不到任何卡片」。下列哪個做法最正確？（練習 11-13）",
+   "code": "",
+   "opts": [
+    "開發者工具切到 Network、篩選 Fetch/XHR，找到 JSON 的網址，直接 requests 那個網址",
+    "把 select 改成 find_all，換個寫法就找得到",
+    "在 requests.get 後面加 time.sleep(10)，等 JavaScript 跑完",
+    "把 requests.get 改成 requests.post"
+   ],
+   "ans": 0,
+   "exp": "卡片是 JavaScript 後來載入的，requests 不跑 JS，等多久都一樣、換 find 系列也一樣。到 Network 分頁重新整理、篩 Fetch/XHR，會看到 pokemon.json，直接請求它就跟 API 一樣。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_20",
+   "topic": "crawl",
+   "level": 1,
+   "q": "AI 寫的爬蟲跑完沒有報錯，印出 5 筆資料；但你在網頁上數得到 7 隻寶可夢。下列判斷何者正確？",
+   "code": "",
+   "opts": [
+    "沒報錯就代表程式正確，是網頁顯示錯了",
+    "沒報錯不代表抓對了，筆數對不上，要檢查是不是漏了翻頁或選擇器選漏",
+    "差 2 筆不重要，抽查一筆名字對就可以交差",
+    "應該把 time.sleep 拿掉，跑快一點就會抓齊"
+   ],
+   "ans": 1,
+   "exp": "驗收清單：①筆數跟網頁上數得到的一樣嗎 ②抽查兩三筆 ③有沒有空的、亂碼、多了空白 ④有沒有檢查狀態碼、有沒有 time.sleep。程式跑完沒報錯，不代表抓對了，最後一關是你。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_21",
+   "topic": "crawl",
+   "level": 2,
+   "q": "你有權限、網站也允許，要爬登入後才看得到的 /trainer 頁面。下列哪一種寫法最合適？",
+   "code": "",
+   "opts": [
+    "先 requests.post(登入網址, data=帳密)，再另外 requests.get(/trainer 網址)",
+    "requests.get(/trainer 網址, data=帳密)，一次搞定",
+    "requests.get(/trainer 網址, headers={\"User-Agent\": \"Mozilla/5.0\"})",
+    "s = requests.Session()，先 s.post(登入網址, data=帳密)，再 s.get(/trainer 網址)"
+   ],
+   "ans": 3,
+   "exp": "登入後伺服器用 Set-Cookie 發識別證，之後的請求要帶著 Cookie 才認得你。Session 會自動保存並帶上 cookie；兩次各自的 requests.post / requests.get 彼此不共用 cookie，第二次還是沒登入。改 User-Agent 只是自我介紹，不是識別證。",
+   "verify": "none"
+  },
+  {
+   "id": "crawl_22",
+   "topic": "crawl",
+   "level": 1,
+   "q": "判斷該用什麼工具抓資料，下列配對何者正確？",
+   "code": "",
+   "opts": [
+    "有驗證碼、或網站明文禁止爬 → 停下來，找別的資料來源",
+    "資料就在「檢視網頁原始碼」裡 → 一定要用 Playwright 開瀏覽器",
+    "原始碼沒有、Network 裡有 JSON → 用 BeautifulSoup 解析原始碼",
+    "一定要捲動才出現 → requests 加 time.sleep 等它載入"
+   ],
+   "ans": 0,
+   "exp": "原始碼裡有 → requests + BeautifulSoup；Network 有 JSON → requests 直接要 JSON；一定要點按鈕、捲動、登入才出現 → Playwright、Selenium 這類會開瀏覽器的工具；有驗證碼、明文禁止 → 停下來。判斷是你的工作，判斷完再請 AI 用對的工具寫。",
+   "verify": "none"
+  }
+ ],
+ "concepts": [
+  {
+   "id": "c_http_1",
+   "topic": "http",
+   "title": "網址的組成",
+   "points": [
+    "協定 https:// 決定怎麼傳；網域決定哪一台伺服器（先被換成 IP，自動完成）",
+    "路徑 /pokemon 決定哪一頁，不含 ? 後面",
+    "查詢參數以 ? 開頭、& 連接，每個都是 名字=值",
+    "換一個參數就是換一個請求：翻頁、篩選常常就是改網址"
+   ],
+   "code": "from urllib.parse import urlparse, parse_qs\nu = urlparse(\"https://pydex.kevinwei.workers.dev/pokemon?type=fire&page=2\")\nprint(u.netloc)          # 輸出 pydex.kevinwei.workers.dev\nprint(u.path)            # 輸出 /pokemon\nprint(parse_qs(u.query)) # 輸出 {'type': ['fire'], 'page': ['2']}",
+   "tip": "協網路參：? 開頭 & 相連，參數值都是字串"
+  },
+  {
+   "id": "c_http_2",
+   "topic": "http",
+   "title": "請求與回應",
+   "points": [
+    "請求：方法（GET/POST）、網址、標頭（User-Agent 我是誰、Cookie 識別證）、內容",
+    "回應：狀態碼、標頭（Content-Type 格式）、內容（網頁、JSON、圖片）",
+    "原始文字：第一行是方法＋路徑或狀態碼，一行一個標頭，空一行後才是內容",
+    "爬蟲只做①請求②回應，拿到原始碼不畫出來，直接從文字裡挑"
+   ],
+   "code": "",
+   "tip": "狀態碼只在回應；User-Agent、Cookie 在請求"
+  },
+  {
+   "id": "c_http_3",
+   "topic": "http",
+   "title": "GET 與 POST",
+   "points": [
+    "GET 像明信片：資料寫在網址上，誰都看得到；開網頁、點連結、搜尋",
+    "POST 像信封：資料放在內容裡，網址不變；登入、送出表單、上傳",
+    "爬蟲大部分是 GET，要送出表單才看得到的資料才用 POST",
+    "POST 不等於加密，加密靠 https"
+   ],
+   "code": "requests.get(url, params={\"type\": \"火\"})   # 網址變 ?type=...\nrequests.post(url, data={\"type\": \"火\"})    # 放在內容，網址不變",
+   "tip": "GET 明信片、POST 信封"
+  },
+  {
+   "id": "c_http_4",
+   "topic": "http",
+   "title": "狀態碼",
+   "points": [
+    "2xx 成功（200 OK）",
+    "3xx 換地方（301 搬家），requests 會自動跟過去",
+    "4xx 你這邊的問題：403 不給你看、404 找不到、429 太快了",
+    "5xx 伺服器的問題：500 出錯、503 忙不過來",
+    "不是 200 先別解析，內容可能是錯誤頁"
+   ],
+   "code": "",
+   "tip": "2 成 3 搬 4 你 5 它；403 擋、404 沒、429 慢"
+  },
+  {
+   "id": "c_http_5",
+   "topic": "http",
+   "title": "Content-Type 與 HTML/CSS/JS",
+   "points": [
+    "text/html 是網頁 → BeautifulSoup；application/json 是資料 → r.json()；image/... → 存檔",
+    "HTML 骨架（資料在這）、CSS 外觀、JavaScript 動作",
+    "requests 只拿 HTML、不跑 JavaScript，所以抓到的可能跟看到的不一樣"
+   ],
+   "code": "",
+   "tip": "拿到 JSON 最省事；requests 不跑 JS"
+  },
+  {
+   "id": "c_http_6",
+   "topic": "http",
+   "title": "cookie、robots.txt 與爬蟲禮儀",
+   "points": [
+    "登入後伺服器用 Set-Cookie 發識別證，之後請求帶 Cookie",
+    "robots.txt：Disallow 是不要爬的路徑，Crawl-delay 是請求間隔秒數",
+    "慢慢來、看使用條款；個資和著作權抓得到不代表可以用",
+    "被擋（403、429）先想該不該爬，不要硬闖"
+   ],
+   "code": "",
+   "tip": "Set-Cookie 發證、Cookie 帶證；我們是來拿資料，不是來攻擊"
+  },
+  {
+   "id": "c_dom_1",
+   "topic": "dom",
+   "title": "HTML 標籤的長相",
+   "points": [
+    "<a href=\"/pokemon/pikachu\">詳細資料</a>：a 標籤名、href 屬性名、引號內屬性值、中間內容、</a> 結束標籤",
+    "屬性寫在開始標籤裡；少數標籤如 <img> 沒有內容也不用結束",
+    "class、id 是給 CSS 和程式找東西用的標記",
+    "常見：<a> 連結 href、<img> 圖片 src、<tr> 一列、<td> 一格、<th> 表頭格"
+   ],
+   "code": "",
+   "tip": "名、屬性、值、內容、結束；img 不用關"
+  },
+  {
+   "id": "c_dom_2",
+   "topic": "dom",
+   "title": "DOM tree 家族關係",
+   "points": [
+    "每個標籤是一個節點，一層包一層畫成樹",
+    "上下直接相連是父、子節點；子節點的子節點也算，統稱後代",
+    "同一個父節點底下的是兄弟節點",
+    "瀏覽器和 BeautifulSoup 都把 HTML 讀成 DOM tree；html.parser 不會自動補 <tbody>"
+   ],
+   "code": "td = soup.find(\"td\", string=\"150\")\nprint(td.parent.name)          # 輸出 tr\nprint(td.parent.parent.name)   # 輸出 table",
+   "tip": "直接包住才叫父子，隔代只算後代"
+  },
+  {
+   "id": "c_dom_3",
+   "topic": "dom",
+   "title": "CSS 選擇器",
+   "points": [
+    "h2 標籤名；.card 是 class；#pikachu 是 id",
+    "div.card（沒空白）：是 div 而且 class 有 card",
+    ".card .name（有空白）：.card 裡面的 .name",
+    "從左讀到右，每多一段就往樹下走一層，越寫越精準"
+   ],
+   "code": "soup.select(\"h1.name\")   # 本身是 h1 且 class 有 name\nsoup.select(\"h1 .name\")  # h1 裡面的 .name",
+   "tip": ". 是 class、# 是 id、空白是「在裡面」"
+  },
+  {
+   "id": "c_dom_4",
+   "topic": "dom",
+   "title": "拿文字與屬性",
+   "points": [
+    "tag.text 拿內容文字（含所有後代的文字，不含屬性）",
+    "tag[\"href\"]、tag[\"src\"] 拿屬性值，原樣的相對網址",
+    "tag[\"class\"] 一律是 list，因為可以有多個 class",
+    "沒有該屬性用 [] 會 KeyError，用 .get() 回 None"
+   ],
+   "code": "card = soup.select_one(\"#pikachu\")\nprint(card[\"class\"])           # 輸出 ['card']\nprint(card.find(\"a\")[\"href\"])  # 輸出 /pokemon/pikachu",
+   "tip": ".text 是內容、[\"屬性\"] 是屬性、class 是 list"
+  },
+  {
+   "id": "c_dom_5",
+   "topic": "dom",
+   "title": "檢視原始碼 vs 開發者工具",
+   "points": [
+    "檢視網頁原始碼：伺服器當初送來的原文，跟 requests 拿到的一樣",
+    "開發者工具（F12）：瀏覽器現在的樣子，JavaScript 改過的也算",
+    "只在開發者工具有、原始碼沒有的內容是 JS 後來加的，requests 抓不到",
+    "開發者工具 Copy element 可以把一張卡片的 HTML 貼給 AI"
+   ],
+   "code": "",
+   "tip": "原始碼 = requests 看到的；F12 = 瀏覽器現在的"
+  },
+  {
+   "id": "c_crawl_1",
+   "topic": "crawl",
+   "title": "三行爬蟲骨架",
+   "points": [
+    "pip install requests beautifulsoup4；程式裡 from bs4 import BeautifulSoup",
+    "① requests.get 拿回原始碼字串 r.text",
+    "② BeautifulSoup(r.text, \"html.parser\") 讀成 DOM tree",
+    "③ select 用選擇器挑出資料；其他都是在處理翻頁、出錯、存檔"
+   ],
+   "code": "r = requests.get(\"https://pydex.kevinwei.workers.dev/\")\nsoup = BeautifulSoup(r.text, \"html.parser\")\nnames = [h.text for h in soup.select(\".card .name\")]\nprint(names)   # 輸出 ['皮卡丘', '小火龍', '傑尼龜', '妙蛙種子']",
+   "tip": "送請求、讀成樹、挑資料"
+  },
+  {
+   "id": "c_crawl_2",
+   "topic": "crawl",
+   "title": "find／select 的回傳",
+   "points": [
+    "find(\"h2\")：第一個，找不到是 None",
+    "find_all(\"h2\")：像 list 的一串，可 len、可 for",
+    "select(\"選擇器\")：像 list 的一串；select_one：第一個，找不到是 None",
+    "對 None 取 .text → AttributeError；對 list 直接 .text 也會錯"
+   ],
+   "code": "print(soup.find(\"h2\").text)          # 輸出 皮卡丘\nprint(len(soup.find_all(\"h2\")))      # 輸出 4\nprint(soup.select_one(\"#mew\"))       # 輸出 None",
+   "tip": "one/find 給一個或 None，all/select 給一串"
+  },
+  {
+   "id": "c_crawl_3",
+   "topic": "crawl",
+   "title": "卡片、連結與翻頁",
+   "points": [
+    "先 select 每張 div.card，再在卡片裡找，資料才不會配錯（用 card.find 不是 soup.find）",
+    "href 常是相對網址，用 urljoin(目前網址, href) 變完整網址，不要字串相加",
+    "有 a.next 就 urljoin 下一頁，沒有就 None 結束",
+    "每頁 time.sleep(1)，每次 raise_for_status() 檢查狀態碼"
+   ],
+   "code": "from urllib.parse import urljoin\nprint(urljoin(\"https://pydex.kevinwei.workers.dev/page/2\", \"/pokemon/raichu\"))\n# 輸出 https://pydex.kevinwei.workers.dev/pokemon/raichu",
+   "tip": "卡片裡找、urljoin 接、沒有下一頁就停"
+  },
+  {
+   "id": "c_crawl_4",
+   "topic": "crawl",
+   "title": "表格與型態轉換",
+   "points": [
+    "select(\"#stats tr\")[1:]：第 0 列是表頭 th，要跳過",
+    "每列 tr.find_all(\"td\") 依序是名字、系別、HP、攻擊力",
+    "抓下來一律是字串，比大小、做計算先 int()",
+    "max(data, key=lambda d: d[3]) 找攻擊力最高；Pokemon(*d) 裝進物件"
+   ],
+   "code": "print(max([\"55\", \"90\", \"104\"]))           # 輸出 90\nprint(max([\"55\", \"90\", \"104\"], key=int))  # 輸出 104",
+   "tip": "表頭跳過、字串先 int"
+  },
+  {
+   "id": "c_crawl_5",
+   "topic": "crawl",
+   "title": "API、JS 頁面與被擋",
+   "points": [
+    "先找 API：r.json() 直接變 list／dict，數字已是 int，不用 BeautifulSoup",
+    "原始碼空的 #list → JS 載入，去 Network 篩 Fetch/XHR 找 JSON 網址",
+    "403 → 先看條款，可用 headers={\"User-Agent\": ...}；429 → time.sleep",
+    "要登入 → requests.Session() 自動帶 cookie；表單 → requests.post(url, data=...)",
+    "一定要點按鈕、捲動 → Playwright／Selenium；驗證碼、明文禁止 → 停"
+   ],
+   "code": "",
+   "tip": "有 API 先用 API；抓不到去 Network；被擋先想該不該爬"
+  },
+  {
+   "id": "c_crawl_6",
+   "topic": "crawl",
+   "title": "跟 AI 合作與驗收",
+   "points": [
+    "需求單：網址（要不要翻頁）、欄位、貼一張卡片 HTML、請求規矩（停 1 秒、非 200 就停）、輸出格式",
+    "AI 看不到網頁，你貼的 HTML 越準，它寫的選擇器越準",
+    "驗收：筆數對不對、抽查兩三筆、有沒有空的／亂碼／多空白、有沒有檢查狀態碼與 sleep",
+    "程式跑完沒報錯，不代表抓對了"
+   ],
+   "code": "",
+   "tip": "程式交給 AI，驗收是你"
+  }
+ ]
+}

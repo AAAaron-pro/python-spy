@@ -1,2485 +1,459 @@
-/**
- * Python 特務：滿分計畫 - 核心遊戲引擎與控制器
- * 對應台大「程式設計與網路資料搜集」(GenEdu5010) Exam 1
- */
+/* PWS Exam 2 複習 — 間隔重複 + 模擬考 + 觀念卡。資料來自 data/bank.js（tools/build.py 產生）。 */
+(() => {
+  "use strict";
+  const BANK = window.BANK;
+  const $app = document.getElementById("app");
+  const EXAM_DATE = new Date(2026, 11, 8); // 12/8（二）
+  const DAY = 864e5;
+  const BOX_DAYS = [0, 1, 2, 4, 8, 16]; // Leitner：答對升一格，答錯回第 1 格
+  const KEY = "pws-exam2:v1";
+  const topicById = Object.fromEntries(BANK.topics.map(t => [t.id, t]));
+  const qById = Object.fromEntries(BANK.questions.map(q => [q.id, q]));
+  const NEW_TOPICS = new Set(["class", "encap", "inherit", "http", "dom", "crawl"]);
 
-// ==================== GLOBAL APP STATE & PROFILE SYSTEM ====================
-const PROFILES_LIST_KEY = "ntu_python_agent_profiles_v2";
-const ACTIVE_PROFILE_KEY = "ntu_python_agent_active_profile_v2";
-const LEGACY_V1_KEY = "ntu_python_agent_state_v1";
-const LEGACY_V1_MIGRATED_KEY = "ntu_python_agent_v1_migrated";
-const CLOUD_SYNC_URL_KEY = "ntu_python_agent_cloud_sync_url_v2";
-const DEFAULT_CLOUD_SYNC_URL = "";
-const PUBLIC_ONLINE_BASE_URL = "https://aaaaron-pro.github.io/python-spy/";
-
-const DEFAULT_DIMENSION_STATS = {
-  syntax_io: { correct: 0, total: 0 },
-  strings_ascii: { correct: 0, total: 0 },
-  containers_memory: { correct: 0, total: 0 },
-  control_flow: { correct: 0, total: 0 },
-  functions_scope: { correct: 0, total: 0 },
-  comprehensions_tools: { correct: 0, total: 0 }
-};
-
-const DIMENSION_KEYS = [
-  "syntax_io",
-  "strings_ascii",
-  "containers_memory",
-  "control_flow",
-  "functions_scope",
-  "comprehensions_tools"
-];
-
-const DIMENSION_MAP = {
-  1: "syntax_io",
-  2: "strings_ascii",
-  3: "containers_memory",
-  4: "control_flow",
-  5: "functions_scope",
-  6: "comprehensions_tools"
-};
-
-const DEFAULT_STATE = {
-  studentId: null,
-  level: 1,
-  xp: 0,
-  streak: 0,
-  maxStreak: 0,
-  totalAnswered: 0,
-  totalCorrect: 0,
-  answeredQuestions: [],
-  dimensionStats: JSON.parse(JSON.stringify(DEFAULT_DIMENSION_STATS)),
-  chapterProgress: {
-    1: { basicStars: 0, advancedStars: 0, unlocked: true },
-    2: { basicStars: 0, advancedStars: 0, unlocked: true },
-    3: { basicStars: 0, advancedStars: 0, unlocked: true },
-    4: { basicStars: 0, advancedStars: 0, unlocked: true },
-    5: { basicStars: 0, advancedStars: 0, unlocked: true },
-    6: { basicStars: 0, advancedStars: 0, unlocked: true }
-  },
-  chapterStats: {
-    1: { correct: 0, total: 0 },
-    2: { correct: 0, total: 0 },
-    3: { correct: 0, total: 0 },
-    4: { correct: 0, total: 0 },
-    5: { correct: 0, total: 0 },
-    6: { correct: 0, total: 0 }
-  },
-  mistakes: [], // Array of active mistake question IDs
-  resolvedMistakes: [], // Tombstone array of resolved/dismissed mistake IDs (FIX-07)
-  seenQuestions: [], // Array of question IDs seen in exams
-  lastUpdated: 0
-};
-
-function cloneDefaultState() {
-  return JSON.parse(JSON.stringify(DEFAULT_STATE));
-}
-
-function sanitizeStudentId(rawId) {
-  if (!rawId) return null;
-  const cleaned = String(rawId).replace(/[<>"'&`]/g, "").trim().toUpperCase().slice(0, 20);
-  return cleaned || null;
-}
-
-function getValidQuestionIdsSet() {
-  if (typeof QUESTIONS_DATABASE !== "undefined" && Array.isArray(QUESTIONS_DATABASE)) {
-    return new Set(QUESTIONS_DATABASE.map(q => q.id));
+  // ---------- storage (per-browser convenience; export/import for moving devices) ----------
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; }
   }
-  return new Set();
-}
+  let S = Object.assign({ q: {}, exams: [] }, load());
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* private mode: progress lives for this tab only */ } }
+  const rec = id => S.q[id] || (S.q[id] = { box: 0, due: 0, seen: 0, wrong: 0 });
 
-function cleanQuestionIdArray(arr) {
-  if (!Array.isArray(arr)) return [];
-  const validSet = getValidQuestionIdsSet();
-  const deduped = Array.from(new Set(arr.filter(id => typeof id === "string" && id.trim().length > 0)));
-  if (validSet.size === 0) return deduped;
-  return deduped.filter(id => validSet.has(id));
-}
-
-/**
- * 深度拷貝與 Schema 正規化 (CHK-04, CHK-09, FIX-07, FIX-08)
- * 嚴格避免淺拷貝污染 DEFAULT_STATE，自動過濾孤兒題目 ID，並在舊紀錄無 dimensionStats 時由 chapterStats 回填。
- */
-function normalizeAndMigrateState(rawObj, overrideStudentId = null) {
-  const base = cloneDefaultState();
-  if (!rawObj || typeof rawObj !== "object") {
-    base.studentId = sanitizeStudentId(overrideStudentId);
-    return base;
+  function grade(id, correct, guessed) {
+    const r = rec(id), now = Date.now();
+    r.seen++; r.last = now;
+    if (correct && !guessed) { r.box = Math.min(r.box + 1, 5); r.due = now + BOX_DAYS[r.box] * DAY; }
+    else if (correct) { r.box = 1; r.due = now + DAY; }
+    else { r.wrong++; r.box = 1; r.due = now + 10 * 60e3; }
+    save();
+  }
+  // 精熟 = box≥3（連續答對且間隔已拉長）；學習中 = 有作答；弱點 = 最近答錯
+  function status(id) {
+    const r = S.q[id];
+    if (!r || !r.seen) return "new";
+    if (r.box >= 3) return "m";
+    if (r.box === 1 && r.wrong) return "w";
+    return "l";
+  }
+  function topicStats(tid) {
+    const qs = BANK.questions.filter(q => q.topic === tid);
+    const c = { total: qs.length, m: 0, l: 0, w: 0, new: 0, due: 0 };
+    const now = Date.now();
+    for (const q of qs) { c[status(q.id)]++; const r = S.q[q.id]; if (r && r.seen && r.due <= now) c.due++; }
+    return c;
   }
 
-  base.studentId = sanitizeStudentId(overrideStudentId || rawObj.studentId);
-  base.level = Math.max(1, Number(rawObj.level) || 1);
-  base.xp = Math.max(0, Number(rawObj.xp) || 0);
-  base.streak = Math.max(0, Number(rawObj.streak) || 0);
-  base.maxStreak = Math.max(base.streak, Number(rawObj.maxStreak) || 0);
-  base.totalAnswered = Math.max(0, Number(rawObj.totalAnswered) || 0);
-  base.totalCorrect = Math.max(0, Number(rawObj.totalCorrect) || 0);
-  base.lastUpdated = Math.max(0, Number(rawObj.lastUpdated) || 0);
+  // ---------- helpers ----------
+  const esc = s => String(s).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const LETTERS = "ABCD";
+  const daysLeft = () => Math.max(0, Math.ceil((EXAM_DATE - new Date().setHours(0, 0, 0, 0)) / DAY));
+  function toast(msg) {
+    const t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg;
+    document.body.appendChild(t); setTimeout(() => t.remove(), 2200);
+  }
 
-  // 逐層深拷貝合併 chapterProgress (1~6)
-  if (rawObj.chapterProgress && typeof rawObj.chapterProgress === "object") {
-    for (let ch = 1; ch <= 6; ch++) {
-      const src = rawObj.chapterProgress[ch];
-      if (src && typeof src === "object") {
-        base.chapterProgress[ch] = {
-          basicStars: Math.min(3, Math.max(0, Number(src.basicStars) || 0)),
-          advancedStars: Math.min(3, Math.max(0, Number(src.advancedStars) || 0)),
-          unlocked: true
-        };
+  const PY_KW = /^(?:def|class|return|if|elif|else|for|while|in|not|and|or|is|None|True|False|import|from|as|try|except|finally|raise|with|lambda|pass|break|continue|global|nonlocal|yield|del|assert)$/;
+  function highlight(code) {
+    const looksHtml = /^\s*</.test(code);
+    const re = looksHtml
+      ? /(<!--[\s\S]*?-->)|(<\/?[a-zA-Z][\w-]*)|(\s[\w-]+)(?==)|("[^"]*"|'[^']*')/g
+      : /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|[rbfu]?"(?:\\.|[^"\\\n])*"|[rbfu]?'(?:\\.|[^'\\\n])*')|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(?=\s*\()|\b([A-Za-z_]\w*)\b/g;
+    let out = "", last = 0, m;
+    while ((m = re.exec(code))) {
+      out += esc(code.slice(last, m.index));
+      const t = esc(m[0]);
+      if (looksHtml) out += m[1] ? `<span class="co">${t}</span>` : m[2] ? `<span class="tg">${t}</span>` : m[3] ? `<span class="at">${t}</span>` : `<span class="st">${t}</span>`;
+      else if (m[1]) out += `<span class="co">${t}</span>`;
+      else if (m[2]) out += `<span class="st">${t}</span>`;
+      else if (m[3]) out += `<span class="nu">${t}</span>`;
+      else if (m[4]) out += PY_KW.test(m[4]) ? `<span class="kw">${t}</span>` : `<span class="fn">${t}</span>`;
+      else out += PY_KW.test(m[5]) ? `<span class="kw">${t}</span>` : t;
+      last = re.lastIndex;
+    }
+    out += esc(code.slice(last));
+    return out.split("\n").map(l => `<span class="ln">${l}</span>`).join("");
+  }
+  const codeBlock = code => code && code.trim() ? `<pre class="code" aria-label="程式碼">${highlight(code.replace(/\s+$/, ""))}</pre>` : "";
+  const isMono = s => /[()[\]{}=_'"]|\n|^\s*[\d\-.,\s]+$|^[A-Za-z]+Error/.test(s) && !/[一-鿿]{4,}/.test(s);
+
+  function setTab(name) {
+    document.querySelectorAll(".tabs a").forEach(a => a.dataset.tab === name ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+  }
+  function render(html, tab) { setTab(tab); $app.innerHTML = html; window.scrollTo(0, 0); }
+
+  // ---------- queue building ----------
+  function dailyQueue(n = 20) {
+    const now = Date.now(), qs = BANK.questions;
+    const due = shuffle(qs.filter(q => { const r = S.q[q.id]; return r && r.seen && r.due <= now; })).sort((a, b) => S.q[a.id].box - S.q[b.id].box);
+    // 新題：從精熟度最低的主題輪流抽，新範圍（W8–W11）加倍權重
+    const fresh = [];
+    const byTopic = BANK.topics.map(t => ({ t, list: shuffle(qs.filter(q => q.topic === t.id && !(S.q[q.id] && S.q[q.id].seen))).sort((a, b) => a.level - b.level) }))
+      .filter(x => x.list.length)
+      .sort((a, b) => { const sa = topicStats(a.t.id), sb = topicStats(b.t.id); return (sa.m / sa.total) - (sb.m / sb.total); });
+    let round = 0;
+    while (fresh.length < n && byTopic.some(x => x.list.length)) {
+      for (const x of byTopic) {
+        const take = NEW_TOPICS.has(x.t.id) ? 2 : 1;
+        for (let k = 0; k < take && x.list.length; k++) fresh.push(x.list.shift());
       }
+      if (++round > 50) break;
     }
+    return due.concat(fresh).slice(0, n);
   }
 
-  // 逐層深拷貝合併 chapterStats (1~6)
-  let totalChStatCount = 0;
-  let totalChCorrectCount = 0;
-  if (rawObj.chapterStats && typeof rawObj.chapterStats === "object") {
-    for (let ch = 1; ch <= 6; ch++) {
-      const src = rawObj.chapterStats[ch];
-      if (src && typeof src === "object") {
-        const c = Math.max(0, Number(src.correct) || 0);
-        const t = Math.max(c, Number(src.total) || 0);
-        base.chapterStats[ch] = { correct: c, total: t };
-        totalChStatCount += t;
-        totalChCorrectCount += c;
-      }
-    }
-  }
-
-  // 確保 totalAnswered / totalCorrect 不小於各章節統計總和 (FIX-08)
-  base.totalAnswered = Math.max(base.totalAnswered, totalChStatCount);
-  base.totalCorrect = Math.min(base.totalAnswered, Math.max(base.totalCorrect, totalChCorrectCount));
-
-  // 逐層深拷貝合併 dimensionStats (6 大維度)
-  let totalDimStatCount = 0;
-  if (rawObj.dimensionStats && typeof rawObj.dimensionStats === "object") {
-    DIMENSION_KEYS.forEach(dimKey => {
-      const src = rawObj.dimensionStats[dimKey];
-      if (src && typeof src === "object") {
-        const c = Math.max(0, Number(src.correct) || 0);
-        const t = Math.max(c, Number(src.total) || 0);
-        base.dimensionStats[dimKey] = { correct: c, total: t };
-        totalDimStatCount += t;
-      }
-    });
-  }
-
-  // 若舊版紀錄無 dimensionStats 數據但有 chapterStats，自動一次性無損回填至 dimensionStats
-  if (totalDimStatCount === 0 && totalChStatCount > 0) {
-    for (let ch = 1; ch <= 6; ch++) {
-      const dimKey = DIMENSION_MAP[ch];
-      base.dimensionStats[dimKey] = {
-        correct: base.chapterStats[ch].correct,
-        total: base.chapterStats[ch].total
-      };
-    }
-  }
-
-  // 過濾無效孤兒題目 ID 並去重 (FIX-07)
-  base.mistakes = cleanQuestionIdArray(rawObj.mistakes);
-  base.resolvedMistakes = cleanQuestionIdArray(rawObj.resolvedMistakes).filter(
-    id => !base.mistakes.includes(id)
-  );
-  base.answeredQuestions = cleanQuestionIdArray(rawObj.answeredQuestions);
-  base.seenQuestions = cleanQuestionIdArray(rawObj.seenQuestions);
-
-  return base;
-}
-
-/**
- * 非破壞性智慧合併 (Smart Merge - FIX-07 & FIX-08)：
- * 1. 等級與 XP 以總累積經驗值 (level - 1) * 100 + xp 綁定取高，絕不混搭不同來源之 level 與 xp
- * 2. 確保 totalAnswered / totalCorrect 與 chapterStats 總和滿足數學不變量
- * 3. 支援 resolvedMistakes 墓碑機制 (Tombstone)，防止已消滅之錯題在跨裝置同步時「死灰復燃」
- */
-function smartMergeStates(stateA, stateB, targetStudentId = null) {
-  const a = normalizeAndMigrateState(stateA, targetStudentId);
-  const b = normalizeAndMigrateState(stateB, targetStudentId);
-  const out = cloneDefaultState();
-
-  out.studentId = sanitizeStudentId(targetStudentId || b.studentId || a.studentId);
-
-  // 等級與 XP 智慧取高 (FIX-08: 統一以 100 XP 基底計算總經驗值並成對取用)
-  const totalXpA = (a.level - 1) * 100 + a.xp;
-  const totalXpB = (b.level - 1) * 100 + b.xp;
-  if (totalXpA >= totalXpB) {
-    out.level = a.level;
-    out.xp = a.xp;
-  } else {
-    out.level = b.level;
-    out.xp = b.xp;
-  }
-
-  out.streak = Math.max(a.streak, b.streak);
-  out.maxStreak = Math.max(a.maxStreak, b.maxStreak, out.streak);
-
-  let sumChapterTotal = 0;
-  let sumChapterCorrect = 0;
-  for (let ch = 1; ch <= 6; ch++) {
-    out.chapterProgress[ch] = {
-      basicStars: Math.max(a.chapterProgress[ch].basicStars, b.chapterProgress[ch].basicStars),
-      advancedStars: Math.max(a.chapterProgress[ch].advancedStars, b.chapterProgress[ch].advancedStars),
-      unlocked: true
-    };
-    const total = Math.max(a.chapterStats[ch].total, b.chapterStats[ch].total);
-    const correct = Math.min(total, Math.max(a.chapterStats[ch].correct, b.chapterStats[ch].correct));
-    out.chapterStats[ch] = { correct, total };
-    sumChapterTotal += total;
-    sumChapterCorrect += correct;
-  }
-
-  // 確保總答題數與總答對數不低於各章節加總，且總答對數不超過總答題數 (FIX-08)
-  out.totalAnswered = Math.max(a.totalAnswered, b.totalAnswered, sumChapterTotal);
-  out.totalCorrect = Math.min(
-    out.totalAnswered,
-    Math.max(a.totalCorrect, b.totalCorrect, sumChapterCorrect)
-  );
-
-  DIMENSION_KEYS.forEach(dimKey => {
-    const total = Math.max(a.dimensionStats[dimKey].total, b.dimensionStats[dimKey].total);
-    const correct = Math.min(total, Math.max(a.dimensionStats[dimKey].correct, b.dimensionStats[dimKey].correct));
-    out.dimensionStats[dimKey] = { correct, total };
-  });
-
-  // 錯題墓碑合併機制 (FIX-07: Zombie Mistake Resurrection Prevention)
-  const aTime = Number(a.lastUpdated) || 0;
-  const bTime = Number(b.lastUpdated) || 0;
-  out.lastUpdated = Math.max(aTime, bTime, Date.now());
-
-  const mergedResolved = new Set([...(a.resolvedMistakes || []), ...(b.resolvedMistakes || [])]);
-  if (bTime > aTime) {
-    (b.mistakes || []).forEach(id => mergedResolved.delete(id));
-  } else if (aTime > bTime) {
-    (a.mistakes || []).forEach(id => mergedResolved.delete(id));
-  }
-
-  const rawMistakes = cleanQuestionIdArray([...(a.mistakes || []), ...(b.mistakes || [])]);
-  out.mistakes = rawMistakes.filter(id => !mergedResolved.has(id));
-  out.resolvedMistakes = cleanQuestionIdArray(Array.from(mergedResolved)).filter(
-    id => !out.mistakes.includes(id)
-  );
-
-  out.answeredQuestions = cleanQuestionIdArray([...a.answeredQuestions, ...b.answeredQuestions]);
-  out.seenQuestions = cleanQuestionIdArray([...a.seenQuestions, ...b.seenQuestions]);
-
-  return normalizeAndMigrateState(out, out.studentId);
-}
-
-// ==================== STATE PERSISTENCE & PROFILES ====================
-function getActiveStudentId() {
-  const saved = localStorage.getItem(ACTIVE_PROFILE_KEY);
-  return sanitizeStudentId(saved);
-}
-
-function getAllProfiles() {
-  try {
-    const raw = localStorage.getItem(PROFILES_LIST_KEY);
-    if (raw) {
-      const list = JSON.parse(raw);
-      if (Array.isArray(list)) {
-        return Array.from(new Set(list.map(id => sanitizeStudentId(id)).filter(Boolean)));
-      }
-    }
-  } catch (e) {}
-  return [];
-}
-
-function saveProfilesList(list) {
-  try {
-    const cleaned = Array.from(new Set((list || []).map(id => sanitizeStudentId(id)).filter(Boolean)));
-    localStorage.setItem(PROFILES_LIST_KEY, JSON.stringify(cleaned));
-  } catch (e) {}
-}
-
-function getStorageKeyForProfile(id) {
-  return `ntu_python_agent_profile_${sanitizeStudentId(id)}`;
-}
-
-/**
- * 自動無損遷移舊版 v1 (`ntu_python_agent_state_v1`) 紀錄至指定特務學號檔案 (CHK-04)
- */
-function migrateLegacyV1ToProfile(targetStudentId, currentProfileState = null) {
-  const cleanId = sanitizeStudentId(targetStudentId);
-  if (!cleanId) return currentProfileState;
-
-  try {
-    const v1Raw = localStorage.getItem(LEGACY_V1_KEY);
-    const alreadyMigrated = localStorage.getItem(LEGACY_V1_MIGRATED_KEY);
-    if (v1Raw && !alreadyMigrated) {
-      const v1Parsed = JSON.parse(v1Raw);
-      const v1Normalized = normalizeAndMigrateState(v1Parsed, cleanId);
-      const merged = currentProfileState
-        ? smartMergeStates(currentProfileState, v1Normalized, cleanId)
-        : v1Normalized;
-
-      localStorage.setItem(getStorageKeyForProfile(cleanId), JSON.stringify(merged));
-      localStorage.setItem(LEGACY_V1_MIGRATED_KEY, cleanId);
-      return merged;
-    }
-  } catch (e) {
-    console.warn("Legacy v1 migration warning:", e);
-  }
-  return currentProfileState;
-}
-
-function loadState() {
-  let studentId = getActiveStudentId();
-
-  // 若尚無 v2 active profile，檢查舊版 v1 是否已存有學號或舊進度
-  if (!studentId) {
-    try {
-      const v1Raw = localStorage.getItem(LEGACY_V1_KEY);
-      if (v1Raw && !localStorage.getItem(LEGACY_V1_MIGRATED_KEY)) {
-        const v1Parsed = JSON.parse(v1Raw);
-        if (v1Parsed && v1Parsed.studentId) {
-          studentId = sanitizeStudentId(v1Parsed.studentId);
-          if (studentId) {
-            localStorage.setItem(ACTIVE_PROFILE_KEY, studentId);
-            const profiles = getAllProfiles();
-            if (!profiles.includes(studentId)) {
-              profiles.push(studentId);
-              saveProfilesList(profiles);
-            }
-            return migrateLegacyV1ToProfile(studentId, null);
-          }
-        }
-      }
-    } catch (e) {}
-    return normalizeAndMigrateState(null, null);
-  }
-
-  let loaded = normalizeAndMigrateState(null, studentId);
-  try {
-    const raw = localStorage.getItem(getStorageKeyForProfile(studentId));
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      loaded = normalizeAndMigrateState(parsed, studentId);
-    }
-  } catch (e) {
-    console.warn("Failed to load state:", e);
-  }
-
-  // 若舊版 v1 尚未遷移，自動無損合併至當前啟用之特務學號檔案
-  loaded = migrateLegacyV1ToProfile(studentId, loaded);
-  return loaded;
-}
-
-let appState = loadState();
-
-function saveState() {
-  if (!appState || !appState.studentId) return;
-  appState.lastUpdated = Date.now();
-  appState = normalizeAndMigrateState(appState, appState.studentId);
-  try {
-    localStorage.setItem(getStorageKeyForProfile(appState.studentId), JSON.stringify(appState));
-    localStorage.setItem(ACTIVE_PROFILE_KEY, appState.studentId);
-    const profiles = getAllProfiles();
-    if (!profiles.includes(appState.studentId)) {
-      profiles.push(appState.studentId);
-      saveProfilesList(profiles);
-    }
-  } catch (e) {
-    console.warn("Failed to save state:", e);
-  }
-  updateHUD();
-}
-
-// Active Quiz / Exam Variables
-let currentSession = null;
-let currentTraceIndex = 0;
-let examTimerInterval = null;
-let currentMistakeDimensionFilter = "all";
-
-// ==================== A + C + D CROSS-DEVICE SYNC ARCHITECTURE (CHK-05, FIX-06, FIX-07, FIX-09) ====================
-
-function bytesToBase64Url(bytes) {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i++) {
-    binary += String.fromCharCode(bytes[i]);
-  }
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-}
-
-function base64UrlToBytes(b64url) {
-  const b64 = String(b64url).replace(/-/g, "+").replace(/_/g, "/");
-  const pad = b64.length % 4 === 0 ? "" : "=".repeat(4 - (b64.length % 4));
-  const binary = atob(b64 + pad);
-  const bytes = new Uint8Array(binary.length);
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-  return bytes;
-}
-
-function utf8ToBase64Url(str) {
-  const encoder = new TextEncoder();
-  return bytesToBase64Url(encoder.encode(str));
-}
-
-function base64UrlToUtf8(b64url) {
-  const decoder = new TextDecoder();
-  return decoder.decode(base64UrlToBytes(b64url));
-}
-
-/**
- * 將題目 ID 陣列壓縮為緊湊索引陣列或 27-byte 位元遮罩 (~36 chars)，確保同步碼極致短小 (< 250 chars)。
- * 【FIX-09 Canonical Order Guarantee】：
- * QUESTIONS_DATABASE 前 192 題 (index 0..191) 之 ID 順序嚴格鎖定不可插入或重排；
- * 新增擴充題一律以 append-only 方式追加於末端 (index 192..215)，確保新舊版本位元遮罩 100% 向下相容。
- */
-function compressQuestionIds(idList) {
-  if (!Array.isArray(idList) || idList.length === 0) return [];
-  if (typeof QUESTIONS_DATABASE === "undefined" || !Array.isArray(QUESTIONS_DATABASE)) return idList;
-
-  const indexMap = new Map();
-  QUESTIONS_DATABASE.forEach((q, idx) => indexMap.set(q.id, idx));
-  const indices = idList.map(id => indexMap.get(id)).filter(idx => idx !== undefined);
-
-  if (indices.length <= 10) {
-    return indices;
-  }
-
-  const byteLen = Math.ceil(QUESTIONS_DATABASE.length / 8);
-  const mask = new Uint8Array(byteLen);
-  indices.forEach(idx => {
-    const byteIdx = idx >> 3;
-    const bitIdx = idx & 7;
-    mask[byteIdx] |= (1 << bitIdx);
-  });
-  return "~" + bytesToBase64Url(mask);
-}
-
-function decompressQuestionIds(compactVal) {
-  if (!compactVal) return [];
-  if (typeof QUESTIONS_DATABASE === "undefined" || !Array.isArray(QUESTIONS_DATABASE)) {
-    return Array.isArray(compactVal) ? compactVal.filter(x => typeof x === "string") : [];
-  }
-
-  if (typeof compactVal === "string" && compactVal.startsWith("~")) {
-    try {
-      const mask = base64UrlToBytes(compactVal.slice(1));
-      const out = [];
-      for (let idx = 0; idx < QUESTIONS_DATABASE.length; idx++) {
-        const byteIdx = idx >> 3;
-        const bitIdx = idx & 7;
-        if (byteIdx < mask.length && (mask[byteIdx] & (1 << bitIdx))) {
-          out.push(QUESTIONS_DATABASE[idx].id);
-        }
-      }
-      return out;
-    } catch (e) {
-      return [];
-    }
-  }
-
-  if (Array.isArray(compactVal)) {
-    return compactVal.map(item => {
-      if (typeof item === "number" && QUESTIONS_DATABASE[item]) {
-        return QUESTIONS_DATABASE[item].id;
-      }
-      return typeof item === "string" ? item : null;
-    }).filter(Boolean);
-  }
-  return [];
-}
-
-/**
- * 【方案 A】產生位元/緊湊壓縮之特務同步碼 (AGENTv2.<base64url>)，長度控制在 70~210 字元內 (< 250 chars)
- * 內含 resolvedMistakes 墓碑欄位 (FIX-07)，確保跨裝置同步時已消滅錯題不會復活。
- */
-function encodeCompactSyncToken(stateObj = appState) {
-  const s = normalizeAndMigrateState(stateObj, stateObj ? stateObj.studentId : null);
-  let cpStr = "";
-  const cs = [];
-  for (let ch = 1; ch <= 6; ch++) {
-    const bStar = Math.min(3, Math.max(0, Number(s.chapterProgress[ch].basicStars) || 0));
-    const aStar = Math.min(3, Math.max(0, Number(s.chapterProgress[ch].advancedStars) || 0));
-    cpStr += String(bStar) + String(aStar);
-    cs.push(s.chapterStats[ch].correct, s.chapterStats[ch].total);
-  }
-  cpStr = cpStr.replace(/0+$/, "");
-
-  const ds = [];
-  DIMENSION_KEYS.forEach(k => {
-    ds.push(s.dimensionStats[k].correct, s.dimensionStats[k].total);
-  });
-
-  // 裁切尾部連續 0 以極小化 JSON 長度
-  const trimZeros = (arr) => {
-    const copy = arr.slice();
-    while (copy.length > 0 && copy[copy.length - 1] === 0) copy.pop();
-    return copy;
-  };
-  const csTrim = trimZeros(cs);
-  const dsTrim = trimZeros(ds);
-  const dsOut = JSON.stringify(csTrim) === JSON.stringify(dsTrim) ? 1 : dsTrim;
-
-  const mComp = compressQuestionIds(s.mistakes);
-  const aqComp = compressQuestionIds(s.answeredQuestions);
-  const sqComp = compressQuestionIds(s.seenQuestions);
-  const sqOut = JSON.stringify(aqComp) === JSON.stringify(sqComp) ? 1 : sqComp;
-  const rmComp = compressQuestionIds(s.resolvedMistakes);
-
-  const compactArray = [
-    s.studentId || "AGENT",
-    s.level,
-    s.xp,
-    s.streak,
-    s.maxStreak,
-    s.totalAnswered,
-    s.totalCorrect,
-    cpStr,
-    csTrim,
-    dsOut,
-    mComp,
-    aqComp,
-    sqOut
-  ];
-  if (Array.isArray(rmComp) ? rmComp.length > 0 : Boolean(rmComp)) {
-    compactArray.push(rmComp);
-  }
-
-  return "AGENTv2." + utf8ToBase64Url(JSON.stringify(compactArray));
-}
-
-/**
- * 【方案 A】解析 AGENTv2.<base64url> 緊湊同步碼或完整同步網址
- */
-function decodeCompactSyncToken(rawInput) {
-  if (!rawInput) return null;
-  let token = String(rawInput).trim();
-
-  // 若輸入為完整網址，提取 ?sync= 參數
-  if (token.includes("sync=")) {
-    try {
-      const urlObj = new URL(token, window.location.origin);
-      const param = urlObj.searchParams.get("sync");
-      if (param) token = param.trim();
-    } catch (e) {
-      const m = token.match(/[?&]sync=([^&#]+)/);
-      if (m) token = decodeURIComponent(m[1]);
-    }
-  }
-
-  if (token.startsWith("AGENTv2.")) {
-    token = token.slice("AGENTv2.".length);
-  }
-
-  const jsonStr = base64UrlToUtf8(token);
-  const p = JSON.parse(jsonStr);
-
-  // 若是位置陣列緊湊格式 (v2 ultra-compact)
-  if (Array.isArray(p) && p.length >= 10) {
-    const restored = cloneDefaultState();
-    restored.studentId = sanitizeStudentId(p[0] || "AGENT");
-    restored.level = Number(p[1]) || 1;
-    restored.xp = Number(p[2]) || 0;
-    restored.streak = Number(p[3]) || 0;
-    restored.maxStreak = Number(p[4]) || 0;
-    restored.totalAnswered = Number(p[5]) || 0;
-    restored.totalCorrect = Number(p[6]) || 0;
-
-    const cpStr = String(p[7] || "").padEnd(12, "0");
-    for (let ch = 1; ch <= 6; ch++) {
-      restored.chapterProgress[ch] = {
-        basicStars: Number(cpStr[(ch - 1) * 2]) || 0,
-        advancedStars: Number(cpStr[(ch - 1) * 2 + 1]) || 0,
-        unlocked: true
-      };
-    }
-
-    const csArr = Array.isArray(p[8]) ? p[8] : [];
-    for (let ch = 1; ch <= 6; ch++) {
-      restored.chapterStats[ch] = {
-        correct: Number(csArr[(ch - 1) * 2]) || 0,
-        total: Number(csArr[(ch - 1) * 2 + 1]) || 0
-      };
-    }
-
-    const dsArr = p[9] === 1 ? csArr : (Array.isArray(p[9]) ? p[9] : []);
-    DIMENSION_KEYS.forEach((k, idx) => {
-      restored.dimensionStats[k] = {
-        correct: Number(dsArr[idx * 2]) || 0,
-        total: Number(dsArr[idx * 2 + 1]) || 0
-      };
-    });
-
-    restored.mistakes = decompressQuestionIds(p[10]);
-    restored.answeredQuestions = decompressQuestionIds(p[11]);
-    restored.seenQuestions = p[12] === 1 ? restored.answeredQuestions.slice() : decompressQuestionIds(p[12]);
-    restored.resolvedMistakes = p.length >= 14 ? decompressQuestionIds(p[13]) : [];
-
-    return normalizeAndMigrateState(restored, restored.studentId);
-  }
-
-  // 若是完整 JSON state 格式亦向下相容
-  if (p && p.chapterProgress && p.chapterStats) {
-    return normalizeAndMigrateState(p, p.studentId);
-  }
-
-  if (!p || typeof p !== "object") return null;
-
-  const restored = cloneDefaultState();
-  restored.studentId = sanitizeStudentId(p.id || p.studentId || "AGENT");
-  restored.level = Number(p.lv) || 1;
-  restored.xp = Number(p.xp) || 0;
-  restored.streak = Number(p.st) || 0;
-  restored.maxStreak = Number(p.mst) || 0;
-  restored.totalAnswered = Number(p.ta) || 0;
-  restored.totalCorrect = Number(p.tc) || 0;
-
-  if (Array.isArray(p.cp) && p.cp.length >= 12) {
-    for (let ch = 1; ch <= 6; ch++) {
-      restored.chapterProgress[ch] = {
-        basicStars: Number(p.cp[(ch - 1) * 2]) || 0,
-        advancedStars: Number(p.cp[(ch - 1) * 2 + 1]) || 0,
-        unlocked: true
-      };
-    }
-  }
-
-  if (Array.isArray(p.cs) && p.cs.length >= 12) {
-    for (let ch = 1; ch <= 6; ch++) {
-      restored.chapterStats[ch] = {
-        correct: Number(p.cs[(ch - 1) * 2]) || 0,
-        total: Number(p.cs[(ch - 1) * 2 + 1]) || 0
-      };
-    }
-  }
-
-  if (Array.isArray(p.ds) && p.ds.length >= 12) {
-    DIMENSION_KEYS.forEach((k, idx) => {
-      restored.dimensionStats[k] = {
-        correct: Number(p.ds[idx * 2]) || 0,
-        total: Number(p.ds[idx * 2 + 1]) || 0
-      };
-    });
-  }
-
-  restored.mistakes = decompressQuestionIds(p.m);
-  restored.answeredQuestions = decompressQuestionIds(p.aq);
-  restored.seenQuestions = decompressQuestionIds(p.sq);
-  restored.resolvedMistakes = decompressQuestionIds(p.rm);
-
-  return normalizeAndMigrateState(restored, restored.studentId);
-}
-
-function isLocalOrFileEnvironment() {
-  const proto = window.location.protocol;
-  const host = window.location.hostname;
-  return proto === "file:" || host === "localhost" || host === "127.0.0.1" || !host;
-}
-
-function getSyncShareUrl(token = null) {
-  const syncToken = token || encodeCompactSyncToken(appState);
-  const baseUrl = isLocalOrFileEnvironment()
-    ? PUBLIC_ONLINE_BASE_URL
-    : `${window.location.origin}${window.location.pathname}`;
-  return `${baseUrl}?sync=${encodeURIComponent(syncToken)}`;
-}
-
-/**
- * 【方案 C】前端動態生成真實可掃描之 ISO/IEC 18004 QR Code (本機載入 qrcode.min.js - FIX-06)
- */
-function renderSyncQrCode() {
-  const qrContainer = document.getElementById("sync-qr-container");
-  const tokenOutput = document.getElementById("sync-token-output");
-  const lenBadge = document.getElementById("sync-token-len-badge");
-  const envNotice = document.getElementById("sync-qr-env-notice");
-  const cloudInput = document.getElementById("input-cloud-sync-url");
-  const cloudStatus = document.getElementById("cloud-sync-status");
-
-  const token = encodeCompactSyncToken(appState);
-  const shareUrl = getSyncShareUrl(token);
-
-  if (tokenOutput) tokenOutput.value = token;
-  if (lenBadge) lenBadge.textContent = `${token.length} chars (Compact)`;
-
-  if (envNotice) {
-    if (isLocalOrFileEnvironment()) {
-      envNotice.classList.remove("hidden");
-    } else {
-      envNotice.classList.add("hidden");
-    }
-  }
-
-  if (cloudInput) {
-    const savedUrl = getCloudSyncUrl();
-    cloudInput.value = savedUrl;
-    if (cloudStatus) {
-      cloudStatus.textContent = savedUrl ? "已綁定雲端中繼站" : "未連結雲端";
-      cloudStatus.className = savedUrl ? "text-[10px] font-mono text-emerald-400" : "text-[10px] font-mono text-slate-400";
-    }
-  }
-
-  if (!qrContainer) return;
-
-  try {
-    if (typeof window.qrcode === "function") {
-      const qr = window.qrcode(0, "L");
-      qr.addData(shareUrl);
-      qr.make();
-      qrContainer.innerHTML = qr.createSvgTag({ cellSize: 2, margin: 1, scalable: true });
-      const svgEl = qrContainer.querySelector("svg");
-      if (svgEl) {
-        svgEl.setAttribute("width", "104");
-        svgEl.setAttribute("height", "104");
-        svgEl.classList.add("w-full", "h-full");
-      }
-      return;
-    }
-  } catch (e) {
-    console.warn("QR render error:", e);
-  }
-
-  qrContainer.innerHTML = `<div class="w-full h-full flex items-center justify-center text-center text-[10px] font-mono text-rose-500 p-2">QR 模組未載入，請使用下方同步碼複製</div>`;
-}
-
-function copySyncToken() {
-  const token = encodeCompactSyncToken(appState);
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(token).then(() => {
-      showToast("📋 已複製特務緊湊同步碼！可跨裝置貼上還原！");
-    }).catch(() => fallbackCopyText(token, "📋 已複製特務緊湊同步碼！"));
-  } else {
-    fallbackCopyText(token, "📋 已複製特務緊湊同步碼！");
-  }
-}
-
-function copySyncUrl() {
-  const url = getSyncShareUrl();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(url).then(() => {
-      showToast("🔗 已複製跨裝置同步連結！開啟連結即可自動合併進度！");
-    }).catch(() => fallbackCopyText(url, "🔗 已複製跨裝置同步連結！"));
-  } else {
-    fallbackCopyText(url, "🔗 已複製跨裝置同步連結！");
-  }
-}
-
-function fallbackCopyText(text, toastMsg) {
-  const out = document.getElementById("sync-token-output");
-  if (out) {
-    out.value = text;
-    out.select();
-    try { document.execCommand("copy"); } catch (e) {}
-  }
-  showToast(toastMsg);
-}
-
-function applyIncomingSyncedState(incomingState, sourceLabel = "跨裝置同步") {
-  if (!incomingState) {
-    if (window.soundFX) window.soundFX.playWrong();
-    showToast("⚠️ 同步碼格式無效或已損毀，請確認後重試！");
-    return false;
-  }
-
-  const targetId = sanitizeStudentId(incomingState.studentId || (appState && appState.studentId) || "AGENT01");
-  let existingForTarget = null;
-  try {
-    const raw = localStorage.getItem(getStorageKeyForProfile(targetId));
-    if (raw) existingForTarget = JSON.parse(raw);
-  } catch (e) {}
-
-  if (!existingForTarget && appState && appState.studentId === targetId) {
-    existingForTarget = appState;
-  }
-
-  const merged = existingForTarget
-    ? smartMergeStates(existingForTarget, incomingState, targetId)
-    : normalizeAndMigrateState(incomingState, targetId);
-
-  appState = merged;
-  saveState();
-  renderChapters();
-  renderMistakes();
-  renderAnalytics();
-  renderSyncQrCode();
-
-  if (window.soundFX) window.soundFX.playLevelUp();
-  showToast(`🔄 ${sourceLabel}完成！已智慧合併探員【${targetId}】進度！`);
-  return true;
-}
-
-function applySyncTokenFromInput() {
-  const inputEl = document.getElementById("import-sync-token-input");
-  const raw = inputEl ? inputEl.value.trim() : "";
-  if (!raw) {
-    showToast("⚠️ 請先貼上 AGENTv2 同步碼或同步網址！");
-    return;
-  }
-  try {
-    const decoded = decodeCompactSyncToken(raw);
-    if (applyIncomingSyncedState(decoded, "同步碼還原")) {
-      inputEl.value = "";
-      const inputId = document.getElementById("input-student-id");
-      if (inputId && appState.studentId) inputId.value = appState.studentId;
-    }
-  } catch (e) {
-    if (window.soundFX) window.soundFX.playWrong();
-    showToast("⚠️ 無法解析同步碼，請確認複製內容完整！");
-  }
-}
-
-/**
- * 【方案 D】Google Sheets (Google Apps Script) 免資料庫免費雲端自動同步
- */
-function getCloudSyncUrl() {
-  try {
-    return (localStorage.getItem(CLOUD_SYNC_URL_KEY) || DEFAULT_CLOUD_SYNC_URL || "").trim();
-  } catch (e) {
-    return DEFAULT_CLOUD_SYNC_URL;
-  }
-}
-
-function setCloudSyncUrl(url) {
-  try {
-    const clean = String(url || "").trim();
-    if (clean) {
-      localStorage.setItem(CLOUD_SYNC_URL_KEY, clean);
-    } else {
-      localStorage.removeItem(CLOUD_SYNC_URL_KEY);
-    }
-  } catch (e) {}
-}
-
-async function syncToCloud(silent = true) {
-  const url = getCloudSyncUrl();
-  if (!url || !appState || !appState.studentId) return false;
-
-  const statusEl = document.getElementById("cloud-sync-status");
-  if (statusEl) {
-    statusEl.textContent = "雲端同步中...";
-    statusEl.className = "text-[10px] font-mono text-cyan-400 animate-pulse";
-  }
-
-  try {
-    // 關鍵：使用 text/plain;charset=utf-8 避免瀏覽器觸發 CORS OPTIONS preflight 阻擋 Google Apps Script
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        studentId: appState.studentId,
-        state: appState,
-        syncToken: encodeCompactSyncToken(appState),
-        timestamp: new Date().toISOString()
-      })
-    });
-
-    const data = await response.json();
-    if (data && data.ok) {
-      if (data.state) {
-        appState = smartMergeStates(appState, data.state, appState.studentId);
-        saveState();
-      }
-      if (statusEl) {
-        statusEl.textContent = "✓ 雲端已同步";
-        statusEl.className = "text-[10px] font-mono text-emerald-400";
-      }
-      if (!silent) showToast(`☁️ 已成功將探員【${appState.studentId}】進度同步至 Google Sheets 雲端！`);
-      return true;
-    }
-  } catch (err) {
-    console.warn("Cloud sync push warning:", err);
-    if (statusEl) {
-      statusEl.textContent = "雲端連線失敗(離線)";
-      statusEl.className = "text-[10px] font-mono text-rose-400";
-    }
-    if (!silent) showToast("⚠️ 無法連線至 Google Apps Script，請確認網址與部署權限為「所有人」！");
-  }
-  return false;
-}
-
-async function syncFromCloud(studentId = null, silent = false) {
-  const url = getCloudSyncUrl();
-  const targetId = sanitizeStudentId(studentId || (appState && appState.studentId));
-  if (!url || !targetId) {
-    if (!silent) showToast("⚠️ 請先設定 Google Apps Script 網址並登入學號！");
-    return false;
-  }
-
-  const statusEl = document.getElementById("cloud-sync-status");
-  if (statusEl) {
-    statusEl.textContent = "雲端拉取中...";
-    statusEl.className = "text-[10px] font-mono text-cyan-400 animate-pulse";
-  }
-
-  try {
-    const sep = url.includes("?") ? "&" : "?";
-    const response = await fetch(`${url}${sep}studentId=${encodeURIComponent(targetId)}`, {
-      method: "GET"
-    });
-    const data = await response.json();
-    if (data && data.ok && data.found && data.state) {
-      applyIncomingSyncedState(data.state, "Google 雲端試算表同步");
-      if (statusEl) {
-        statusEl.textContent = "✓ 雲端已同步";
-        statusEl.className = "text-[10px] font-mono text-emerald-400";
-      }
-      return true;
-    } else if (data && data.ok && !data.found) {
-      if (!silent) showToast("☁️ 雲端尚無此學號紀錄，將自動為您上傳初始存檔！");
-      return await syncToCloud(silent);
-    }
-  } catch (err) {
-    console.warn("Cloud sync pull warning:", err);
-    if (statusEl) {
-      statusEl.textContent = "雲端拉取失敗";
-      statusEl.className = "text-[10px] font-mono text-rose-400";
-    }
-    if (!silent) showToast("⚠️ 雲端拉取失敗，請檢查網路或 Google Apps Script 部署設定！");
-  }
-  return false;
-}
-
-function saveAndPushCloudSync() {
-  const input = document.getElementById("input-cloud-sync-url");
-  const url = input ? input.value.trim() : "";
-  setCloudSyncUrl(url);
-  if (!url) {
-    showToast("🗑️ 已清除雲端同步網址設定。");
-    renderSyncQrCode();
-    return;
-  }
-  syncToCloud(false);
-}
-
-function pullCloudSync() {
-  const input = document.getElementById("input-cloud-sync-url");
-  if (input && input.value.trim()) {
-    setCloudSyncUrl(input.value.trim());
-  }
-  syncFromCloud(appState ? appState.studentId : null, false);
-}
-
-/**
- * 實體 .json 存檔匯出與匯入備份 (CHK-05)
- */
-function exportProfileJson() {
-  if (!appState || !appState.studentId) {
-    showToast("⚠️ 請先輸入特務學號再匯出存檔！");
-    return;
-  }
-  const payload = {
-    exportVersion: "2.0",
-    exportedAt: new Date().toISOString(),
-    syncToken: encodeCompactSyncToken(appState),
-    state: appState
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `python_agent_${appState.studentId}_backup.json`;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => {
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-  }, 200);
-  showToast(`💾 已匯出特務【${appState.studentId}】之 .json 備份檔！`);
-}
-
-function importProfileJson(event) {
-  const file = event && event.target && event.target.files ? event.target.files[0] : null;
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      const stateObj = (parsed && parsed.state) ? parsed.state : parsed;
-      applyIncomingSyncedState(stateObj, "JSON 檔案匯入");
-    } catch (err) {
-      if (window.soundFX) window.soundFX.playWrong();
-      showToast("⚠️ 匯入的 JSON 檔案格式不正確！");
-    }
-    event.target.value = "";
-  };
-  reader.readAsText(file, "utf-8");
-}
-
-// ==================== PROFILE MODAL CONTROLLERS ====================
-function openProfileModal(isMandatory = false) {
-  const isActuallyMandatory = isMandatory || !appState || !appState.studentId;
-  if (!isActuallyMandatory && window.soundFX) window.soundFX.playClick();
-
-  const modal = document.getElementById("profile-modal");
-  const input = document.getElementById("input-student-id");
-  const closeBtn = document.getElementById("btn-close-profile-modal");
-  const noticeEl = document.getElementById("profile-mandatory-notice");
-  const historySec = document.getElementById("profile-history-section");
-  const historyContainer = document.getElementById("profile-history-list");
-
-  if (closeBtn) {
-    if (isActuallyMandatory) {
-      closeBtn.classList.add("hidden");
-    } else {
-      closeBtn.classList.remove("hidden");
-    }
-  }
-
-  if (noticeEl) {
-    if (isActuallyMandatory) {
-      noticeEl.classList.remove("hidden");
-    } else {
-      noticeEl.classList.add("hidden");
-    }
-  }
-
-  if (input) {
-    input.value = (appState && appState.studentId) ? appState.studentId : "";
-    setTimeout(() => input.focus(), 150);
-  }
-
-  // 安全渲染歷史學號清單，徹底防止 XSS 注入 (CHK-09, FIX-10)
-  const profiles = getAllProfiles();
-  if (historySec && historyContainer) {
-    historyContainer.innerHTML = "";
-    if (profiles.length > 0) {
-      historySec.classList.remove("hidden");
-      profiles.forEach(id => {
-        const cleanId = sanitizeStudentId(id);
-        if (!cleanId) return;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        const isCurrent = appState && cleanId === appState.studentId;
-        btn.className = `min-h-[44px] px-3 py-1 rounded-lg text-xs font-mono transition border ${
-          isCurrent
-            ? "bg-cyan-500/20 text-cyan-300 border-cyan-500 font-bold"
-            : "bg-slate-800 text-slate-300 border-slate-700 hover:border-slate-500"
-        }`;
-        btn.textContent = isCurrent ? `${cleanId} ●` : cleanId;
-        btn.addEventListener("click", () => switchProfile(cleanId));
-        historyContainer.appendChild(btn);
-      });
-    } else {
-      historySec.classList.add("hidden");
-    }
-  }
-
-  renderSyncQrCode();
-  modal.classList.remove("hidden");
-  lucide.createIcons();
-}
-
-function closeProfileModal() {
-  if (!appState || !appState.studentId) {
-    if (window.soundFX) window.soundFX.playWrong();
-    showToast("⚠️ 請先輸入特務學號以完成建檔！");
-    const input = document.getElementById("input-student-id");
-    if (input) input.focus();
-    return;
-  }
-  if (window.soundFX) window.soundFX.playClick();
-  const modal = document.getElementById("profile-modal");
-  if (modal) modal.classList.add("hidden");
-}
-
-function handleProfileSubmit(e) {
-  if (e) e.preventDefault();
-  const input = document.getElementById("input-student-id");
-  const newId = sanitizeStudentId(input ? input.value : "");
-  if (!newId || newId.length < 2) {
-    if (window.soundFX) window.soundFX.playWrong();
-    showToast("⚠️ 請輸入有效的特務學號或代號！");
-    return;
-  }
-
-  switchProfile(newId);
-  const modal = document.getElementById("profile-modal");
-  if (modal) modal.classList.add("hidden");
-  showToast(`🎖️ 特務檔案已啟動：探員【${escapeHtml(newId)}】！`);
-}
-
-function switchProfile(targetId) {
-  const cleanId = sanitizeStudentId(targetId);
-  if (!cleanId) return;
-
-  // Save existing state first if there was a student
-  if (appState && appState.studentId) {
-    saveState();
-  }
-
-  localStorage.setItem(ACTIVE_PROFILE_KEY, cleanId);
-  const profiles = getAllProfiles();
-  if (!profiles.includes(cleanId)) {
-    profiles.push(cleanId);
-    saveProfilesList(profiles);
-  }
-
-  appState = loadState();
-  saveState();
-  updateHUD();
-  renderChapters();
-  renderMistakes();
-  renderAnalytics();
-  renderSyncQrCode();
-
-  // 若已設定 Google Sheets 雲端中繼站，背景自動雙向同步
-  if (getCloudSyncUrl()) {
-    syncFromCloud(cleanId, true);
-  }
-
-  const modal = document.getElementById("profile-modal");
-  if (modal) modal.classList.add("hidden");
-  if (window.soundFX) window.soundFX.playCorrect();
-}
-
-// ==================== XP & RANK SYSTEM ====================
-const RANKS = [
-  { lv: 1, name: "見習探員", title: "Novice Agent" },
-  { lv: 2, name: "終端操作員", title: "Terminal Operator" },
-  { lv: 3, name: "字符解碼師", title: "Cipher Breaker" },
-  { lv: 4, name: "資料特務", title: "Data Operative" },
-  { lv: 5, name: "語法駭客", title: "Syntax Hacker" },
-  { lv: 6, name: "爬蟲專家", title: "Scraper Specialist" },
-  { lv: 7, name: "系統總架構師", title: "Master Architect" }
-];
-
-function getRank(level) {
-  for (let i = RANKS.length - 1; i >= 0; i--) {
-    if (level >= RANKS[i].lv) return RANKS[i];
-  }
-  return RANKS[0];
-}
-
-function addXP(amount) {
-  appState.xp += amount;
-  const xpNeeded = appState.level * 100;
-  if (appState.xp >= xpNeeded) {
-    appState.level += 1;
-    appState.xp -= xpNeeded;
-    window.soundFX.playLevelUp();
-    showToast(`🎉 升級！特務軍階提升至 LV.${appState.level}【${getRank(appState.level).name}】！`);
-  }
-  saveState();
-}
-
-function updateHUD() {
-  const studentIdEl = document.getElementById("hud-student-id");
-  if (studentIdEl) {
-    studentIdEl.textContent = (appState && appState.studentId) ? appState.studentId : "未登入特務";
-  }
-
-  const levelEl = document.getElementById("hud-level");
-  const rankEl = document.getElementById("hud-rank");
-  const xpBarEl = document.getElementById("hud-xp-bar");
-  const comboEl = document.getElementById("hud-combo");
-  const badgeEl = document.getElementById("mistake-badge");
-
-  if (levelEl) levelEl.textContent = `L${appState.level}`;
-  if (rankEl) rankEl.textContent = getRank(appState.level).name;
-  if (xpBarEl) {
-    const xpNeeded = appState.level * 100;
-    const pct = Math.min(100, Math.round((appState.xp / xpNeeded) * 100));
-    xpBarEl.style.width = `${pct}%`;
-  }
-  if (comboEl) comboEl.textContent = `${appState.streak} Combo`;
-
-  if (badgeEl) {
-    // 僅統計存在於題庫中之有效錯題 ID (CHK-09)
-    const validMistakes = cleanQuestionIdArray(appState.mistakes);
-    appState.mistakes = validMistakes;
-    const count = validMistakes.length;
-    if (count > 0) {
-      badgeEl.textContent = count;
-      badgeEl.classList.remove("hidden");
-    } else {
-      badgeEl.classList.add("hidden");
-    }
-  }
-}
-
-function showToast(msg) {
-  const toast = document.createElement("div");
-  toast.className = "fixed bottom-5 right-5 z-50 bg-cyan-950 border border-cyan-500 text-cyan-200 px-4 py-3 rounded-xl shadow-2xl pop-anim text-sm font-medium flex items-center gap-2";
-  toast.innerHTML = `<i data-lucide="bell" class="w-4 h-4 text-cyan-400"></i> <span>${escapeHtml(msg)}</span>`;
-  document.body.appendChild(toast);
-  lucide.createIcons();
-  setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transition = "opacity 0.5s ease";
-    setTimeout(() => toast.remove(), 500);
-  }, 3500);
-}
-
-// ==================== TAB NAVIGATION ====================
-function switchTab(tabId) {
-  window.soundFX.playClick();
-  const tabs = ["chapters", "arena", "mistakes", "analytics"];
-  tabs.forEach(t => {
-    const view = document.getElementById(`view-${t}`);
-    const btn = document.getElementById(`tab-btn-${t}`);
-    if (t === tabId) {
-      view.classList.remove("hidden");
-      btn.className = "min-h-[44px] flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium transition bg-cyan-500/20 text-cyan-300 border border-cyan-500/30";
-    } else {
-      view.classList.add("hidden");
-      btn.className = "min-h-[44px] flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-medium text-slate-400 hover:text-slate-200 transition";
-    }
-  });
-
-  if (tabId === "chapters") renderChapters();
-  if (tabId === "mistakes") renderMistakes();
-  if (tabId === "analytics") renderAnalytics();
-  lucide.createIcons();
-}
-
-// ==================== VIEW 1: CHAPTERS MAP ====================
-function renderChapters() {
-  const container = document.getElementById("chapters-grid");
-  if (!container) return;
-
-  container.innerHTML = "";
-
-  CHAPTERS_DATA.forEach(ch => {
-    const prog = appState.chapterProgress[ch.id] || { basicStars: 0, advancedStars: 0, unlocked: true };
-    const totalStars = prog.basicStars + prog.advancedStars;
-
-    const card = document.createElement("div");
-    card.className = "bg-agent-card border border-agent-border rounded-2xl p-6 flex flex-col justify-between hover:border-cyan-500/40 transition group shadow-xl";
-
-    const starsHtml = `
-      <div class="flex items-center gap-1 text-amber-400 text-xs">
-        ${Array.from({ length: 6 }).map((_, i) => `
-          <i data-lucide="star" class="w-3.5 h-3.5 ${i < totalStars ? 'fill-current text-amber-400' : 'text-slate-700'}"></i>
-        `).join("")}
-        <span class="ml-1 text-slate-400 font-mono">(${totalStars}/6)</span>
-      </div>
-    `;
-
-    card.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold bg-cyan-950 text-cyan-400 border border-cyan-800">
-            CHAPTER 0${ch.id}
-          </span>
-          ${starsHtml}
-        </div>
-
+  // ---------- views ----------
+  function viewHome() {
+    const all = BANK.topics.map(t => topicStats(t.id));
+    const sum = k => all.reduce((a, c) => a + c[k], 0);
+    const total = BANK.questions.length, seen = total - sum("new"), due = sum("due");
+    const last = S.exams[S.exams.length - 1];
+    render(`
+      <section class="card hero">
         <div>
-          <h3 class="text-xl font-bold text-white group-hover:text-cyan-300 transition">${ch.title}</h3>
-          <p class="text-xs text-cyan-400/80 font-mono mt-0.5">${ch.subtitle}</p>
-        </div>
-
-        <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">
-          ${ch.description}
-        </p>
-      </div>
-
-      <div class="mt-6 pt-4 border-t border-slate-800/80 space-y-2">
-        <button onclick="openBriefingModal(${ch.id})" class="min-h-[44px] w-full py-2 px-3 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-300 text-xs font-medium transition flex items-center justify-center gap-1.5">
-          <i data-lucide="file-text" class="w-3.5 h-3.5 text-cyan-400"></i>
-          <span>觀念情報卡 (重點統整)</span>
-        </button>
-
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="startChapterQuiz(${ch.id}, 'basic')" class="min-h-[44px] py-2 px-3 rounded-lg bg-emerald-950/60 hover:bg-emerald-900/80 text-emerald-300 border border-emerald-800/50 text-xs font-bold transition flex items-center justify-center gap-1">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-            <span>基礎突擊 (${prog.basicStars}/3⭐)</span>
-          </button>
-          
-          <button onclick="startChapterQuiz(${ch.id}, 'advanced')" class="min-h-[44px] py-2 px-3 rounded-lg bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-800/50 text-xs font-bold transition flex items-center justify-center gap-1">
-            <i data-lucide="crosshair" class="w-3.5 h-3.5"></i>
-            <span>進階陷阱 (${prog.advancedStars}/3⭐)</span>
-          </button>
-        </div>
-      </div>
-    `;
-
-    container.appendChild(card);
-  });
-
-  lucide.createIcons();
-}
-
-// ==================== BRIEFING MODAL ====================
-function openBriefingModal(chapterId) {
-  window.soundFX.playClick();
-  const ch = CHAPTERS_DATA.find(c => c.id === chapterId);
-  if (!ch) return;
-
-  const titleEl = document.getElementById("briefing-title");
-  const contentEl = document.getElementById("briefing-content");
-  const modal = document.getElementById("briefing-modal");
-
-  titleEl.textContent = `${ch.title}：${ch.subtitle}`;
-
-  if (typeof renderConceptCardsHTML === "function") {
-    contentEl.innerHTML = renderConceptCardsHTML(chapterId);
-  } else if (Array.isArray(ch.briefing)) {
-    contentEl.innerHTML = ch.briefing.map(b => `
-      <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 font-sans text-xs sm:text-sm text-slate-300 leading-relaxed">
-        ${b}
-      </div>
-    `).join("");
-  }
-
-  modal.classList.remove("hidden");
-  Prism.highlightAllUnder(contentEl);
-  lucide.createIcons();
-}
-
-function closeBriefingModal() {
-  window.soundFX.playClick();
-  document.getElementById("briefing-modal").classList.add("hidden");
-}
-
-// ==================== TACTICAL DRONE ALERT MODAL (CHK-07: alarm_drone.jpg) ====================
-function openAlarmModal(customTitle = null, customDesc = null) {
-  if (window.soundFX) window.soundFX.playWrong();
-  const modal = document.getElementById("tactical-alert-modal");
-  const titleEl = document.getElementById("tactical-alert-title");
-  const descEl = document.getElementById("tactical-alert-desc");
-
-  if (titleEl && customTitle) {
-    titleEl.innerHTML = `<i data-lucide="alert-octagon" class="w-5 h-5"></i><span>${escapeHtml(customTitle)}</span>`;
-  }
-  if (descEl && customDesc) {
-    descEl.textContent = customDesc;
-  }
-  if (modal) {
-    modal.classList.remove("hidden");
-    lucide.createIcons();
-  }
-}
-
-function closeAlarmModal() {
-  if (window.soundFX) window.soundFX.playClick();
-  const modal = document.getElementById("tactical-alert-modal");
-  if (modal) modal.classList.add("hidden");
-}
-
-function reviveAgent() {
-  closeAlarmModal();
-  switchTab("mistakes");
-}
-
-// ==================== RANDOMIZE OPTIONS & CHAPTER QUIZ RUNNER (CHK-02) ====================
-function randomizeQuestionOptions(q) {
-  if (!q || !Array.isArray(q.options) || q.options.length !== 4) return q;
-  const letters = ["A", "B", "C", "D"];
-  const origAnsIdx = letters.indexOf(q.answer);
-  if (origAnsIdx === -1) return q;
-
-  const items = q.options.map((opt, idx) => ({
-    text: opt.replace(/^[A-D]\.\s*/, ""),
-    isCorrect: idx === origAnsIdx
-  }));
-
-  // 防呆保護：若最後一個選項為「皆不會引發錯誤 / 以上皆...」之綜合描述選項，固定第 4 選項位置，僅洗牌前 3 個選項
-  const lastText = items[3].text;
-  let shuffled;
-  if (lastText.includes("皆不會") || lastText.includes("以上") || lastText.includes("皆是") || lastText.includes("皆非")) {
-    shuffled = [...shuffle(items.slice(0, 3)), items[3]];
-  } else {
-    shuffled = shuffle([...items]);
-  }
-
-  const newAnsIdx = shuffled.findIndex(item => item.isCorrect);
-  const newOptions = shuffled.map((item, idx) => `${letters[idx]}. ${item.text}`);
-  const newAnswer = letters[newAnsIdx];
-
-  return {
-    ...q,
-    options: newOptions,
-    answer: newAnswer
-  };
-}
-
-function startChapterQuiz(chapterId, difficulty) {
-  if (!appState || !appState.studentId) {
-    openProfileModal(true);
-    showToast("⚠️ 請先輸入特務學號以開始作戰！");
-    return;
-  }
-  window.soundFX.playClick();
-  const pool = QUESTIONS_DATABASE.filter(q => q.chapterId === chapterId && q.difficulty === difficulty);
-
-  if (pool.length === 0) {
-    showToast("⚠️ 此難度題目尚在擴充中！");
-    return;
-  }
-
-  if (!appState.answeredQuestions) appState.answeredQuestions = [];
-
-  // Smart Anti-Repetition: prioritize questions not yet answered
-  const unseen = pool.filter(q => !appState.answeredQuestions.includes(q.id));
-  let candidates = [];
-  if (unseen.length >= 5) {
-    candidates = shuffle([...unseen]).slice(0, 5);
-  } else if (unseen.length > 0) {
-    const seen = pool.filter(q => appState.answeredQuestions.includes(q.id));
-    candidates = [...shuffle([...unseen]), ...shuffle([...seen]).slice(0, 5 - unseen.length)];
-  } else {
-    candidates = shuffle([...pool]).slice(0, Math.min(5, pool.length));
-  }
-
-  const selectedQuestions = candidates.map(q => randomizeQuestionOptions(q));
-
-  currentSession = {
-    type: "chapter",
-    chapterId,
-    difficulty,
-    questions: selectedQuestions,
-    currentIndex: 0,
-    correctCount: 0,
-    userAnswers: []
-  };
-
-  renderCurrentQuizQuestion();
-  document.getElementById("quiz-modal").classList.remove("hidden");
-}
-
-function closeQuizModal() {
-  window.soundFX.playClick();
-  document.getElementById("quiz-modal").classList.add("hidden");
-  currentSession = null;
-}
-
-function renderCurrentQuizQuestion() {
-  if (!currentSession) return;
-  const q = currentSession.questions[currentSession.currentIndex];
-
-  document.getElementById("quiz-tag-difficulty").textContent = q.difficulty.toUpperCase();
-  document.getElementById("quiz-tag-difficulty").className = `px-2.5 py-0.5 rounded text-xs font-mono font-bold ${
-    q.difficulty === 'basic' ? 'bg-emerald-950 text-emerald-400 border border-emerald-800' : 'bg-rose-950 text-rose-400 border border-rose-800'
-  }`;
-  document.getElementById("quiz-tag-chapter").textContent = `CH ${q.chapterId}`;
-  document.getElementById("quiz-tag-category").textContent = q.category;
-  document.getElementById("quiz-current-num").textContent = currentSession.currentIndex + 1;
-  document.getElementById("quiz-total-num").textContent = currentSession.questions.length;
-
-  document.getElementById("quiz-question-text").textContent = q.question;
-
-  // Render python code with Prism
-  const codeContainer = document.getElementById("quiz-code-container");
-  if (q.code && q.code.trim()) {
-    codeContainer.classList.remove("hidden");
-    codeContainer.innerHTML = `<pre class="language-python"><code class="language-python">${escapeHtml(q.code)}</code></pre>`;
-    Prism.highlightAllUnder(codeContainer);
-  } else {
-    codeContainer.classList.add("hidden");
-  }
-
-  // Render 4 options
-  const optionsContainer = document.getElementById("quiz-options-container");
-  optionsContainer.innerHTML = "";
-
-  q.options.forEach((opt, idx) => {
-    const letter = ["A", "B", "C", "D"][idx];
-    const btn = document.createElement("button");
-    btn.className = "w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 hover:border-cyan-400/80 hover:bg-slate-800/90 text-left text-xs sm:text-sm text-slate-200 transition flex items-start gap-3 group";
-    btn.id = `opt-btn-${letter}`;
-    btn.innerHTML = `
-      <span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 flex items-center justify-center font-mono font-bold text-xs shrink-0 group-hover:border-cyan-500 group-hover:text-cyan-300">
-        ${letter}
-      </span>
-      <span class="pt-0.5 leading-relaxed whitespace-pre-wrap font-mono break-all sm:break-normal text-slate-100">${escapeHtml(opt)}</span>
-    `;
-    btn.onclick = () => selectQuizAnswer(letter);
-    optionsContainer.appendChild(btn);
-  });
-
-  // Hide feedback container
-  document.getElementById("quiz-feedback-container").classList.add("hidden");
-  lucide.createIcons();
-}
-
-function selectQuizAnswer(chosenLetter) {
-  if (!currentSession) return;
-  const q = currentSession.questions[currentSession.currentIndex];
-  const isCorrect = chosenLetter === q.answer;
-  const dim = q.dimension || DIMENSION_MAP[q.chapterId] || "syntax_io";
-
-  if (!appState.dimensionStats) {
-    appState.dimensionStats = JSON.parse(JSON.stringify(DEFAULT_DIMENSION_STATS));
-  }
-  if (!appState.dimensionStats[dim]) {
-    appState.dimensionStats[dim] = { correct: 0, total: 0 };
-  }
-
-  // Record into answeredQuestions for anti-repetition queue
-  if (!appState.answeredQuestions) appState.answeredQuestions = [];
-  if (!appState.answeredQuestions.includes(q.id)) {
-    appState.answeredQuestions.push(q.id);
-  }
-
-  // Disable all option buttons
-  const optBtns = document.querySelectorAll("#quiz-options-container button");
-  optBtns.forEach(btn => (btn.disabled = true));
-
-  // Visual highlights
-  const chosenBtn = document.getElementById(`opt-btn-${chosenLetter}`);
-  const correctBtn = document.getElementById(`opt-btn-${q.answer}`);
-
-  if (isCorrect) {
-    window.soundFX.playCorrect();
-    appState.streak += 1;
-    if (appState.streak > appState.maxStreak) appState.maxStreak = appState.streak;
-    if (appState.streak % 3 === 0) window.soundFX.playCombo(appState.streak);
-
-    const xpEarned = q.difficulty === "basic" ? 25 : 50;
-    addXP(xpEarned);
-    currentSession.correctCount += 1;
-
-    if (appState.chapterStats[q.chapterId]) {
-      appState.chapterStats[q.chapterId].correct += 1;
-    }
-    appState.totalCorrect += 1;
-    appState.dimensionStats[dim].correct += 1;
-
-    // Eliminate mistake if resolved & record tombstone (FIX-07)!
-    if (!appState.resolvedMistakes) appState.resolvedMistakes = [];
-    if (appState.mistakes && appState.mistakes.includes(q.id)) {
-      appState.mistakes = appState.mistakes.filter(id => id !== q.id);
-      if (!appState.resolvedMistakes.includes(q.id)) {
-        appState.resolvedMistakes.push(q.id);
-      }
-      showToast("🎯 錯題成功消滅！已自錯題情報庫移出！");
-    }
-
-    if (chosenBtn) {
-      chosenBtn.classList.remove("bg-slate-900", "border-slate-700");
-      chosenBtn.classList.add("bg-emerald-950/80", "border-emerald-500", "text-emerald-200");
-    }
-  } else {
-    window.soundFX.playWrong();
-    appState.streak = 0;
-
-    // Save to mistakes (deduplicated) & remove from resolvedMistakes if re-failed (FIX-07)
-    if (!appState.mistakes) appState.mistakes = [];
-    if (!appState.mistakes.includes(q.id)) {
-      appState.mistakes.push(q.id);
-    }
-    if (appState.resolvedMistakes && appState.resolvedMistakes.includes(q.id)) {
-      appState.resolvedMistakes = appState.resolvedMistakes.filter(id => id !== q.id);
-    }
-
-    if (chosenBtn) {
-      chosenBtn.classList.remove("bg-slate-900", "border-slate-700");
-      chosenBtn.classList.add("bg-rose-950/80", "border-rose-500", "text-rose-200", "shake-anim");
-    }
-    if (correctBtn) {
-      correctBtn.classList.remove("bg-slate-900", "border-slate-700");
-      correctBtn.classList.add("bg-emerald-950/80", "border-emerald-500", "text-emerald-200");
-    }
-  }
-
-  appState.totalAnswered += 1;
-  if (appState.chapterStats[q.chapterId]) {
-    appState.chapterStats[q.chapterId].total += 1;
-  }
-  appState.dimensionStats[dim].total += 1;
-  saveState();
-  updateHUD();
-
-  // Show explanation & Python Tutor step tracer
-  showQuizFeedback(isCorrect, q);
-}
-
-function showQuizFeedback(isCorrect, q) {
-  const container = document.getElementById("quiz-feedback-container");
-  const banner = document.getElementById("quiz-feedback-banner");
-
-  banner.className = `p-4 rounded-xl flex items-start gap-3 ${
-    isCorrect ? "bg-emerald-950/50 border border-emerald-500/40 text-emerald-200" : "bg-rose-950/50 border border-rose-500/40 text-rose-200"
-  }`;
-
-  banner.innerHTML = `
-    <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-      isCorrect ? "bg-emerald-500/20 text-emerald-400" : "bg-rose-500/20 text-rose-400"
-    }">
-      <i data-lucide="${isCorrect ? 'check-circle' : 'alert-triangle'}" class="w-5 h-5"></i>
-    </div>
-    <div class="space-y-1 text-xs sm:text-sm">
-      <div class="font-bold flex items-center gap-2">
-        <span>${isCorrect ? "答對！觀念完全正確！" : `答錯！正確解答是 (${q.answer})`}</span>
-        <span class="text-[11px] px-2 py-0.5 rounded bg-slate-900 font-mono text-cyan-300">陷阱解析</span>
-      </div>
-      <p class="text-slate-300 leading-relaxed">${q.explanation}</p>
-    </div>
-  `;
-
-  // Init Python Tutor step tracer
-  currentTraceIndex = 0;
-  renderTraceStep(q);
-
-  container.classList.remove("hidden");
-  lucide.createIcons();
-}
-
-function renderTraceStep(q) {
-  if (!q.traceSteps || q.traceSteps.length === 0) return;
-  const step = q.traceSteps[currentTraceIndex];
-
-  document.getElementById("trace-step-indicator").textContent = `${currentTraceIndex + 1} / ${q.traceSteps.length}`;
-  document.getElementById("trace-line-indicator").innerHTML = `
-    <i data-lucide="arrow-right-circle" class="w-3.5 h-3.5"></i>
-    <span>執行階段：第 ${step.line} 行指令</span>
-  `;
-  document.getElementById("trace-step-text").textContent = step.text;
-
-  const varsContainer = document.getElementById("trace-vars-pills");
-  varsContainer.innerHTML = "";
-  if (step.vars && Object.keys(step.vars).length > 0) {
-    Object.entries(step.vars).forEach(([k, v]) => {
-      const pill = document.createElement("span");
-      pill.className = "px-2 py-0.5 rounded bg-slate-800 text-[11px] font-mono text-cyan-300 border border-slate-700";
-      pill.textContent = `${k} = ${v}`;
-      varsContainer.appendChild(pill);
-    });
-  } else {
-    varsContainer.innerHTML = `<span class="text-slate-500 text-[11px] italic">（無全域/區域變數異動）</span>`;
-  }
-  lucide.createIcons();
-}
-
-function traceStepPrev() {
-  if (!currentSession) return;
-  const q = currentSession.questions[currentSession.currentIndex];
-  if (currentTraceIndex > 0) {
-    window.soundFX.playClick();
-    currentTraceIndex -= 1;
-    renderTraceStep(q);
-  }
-}
-
-function traceStepNext() {
-  if (!currentSession) return;
-  const q = currentSession.questions[currentSession.currentIndex];
-  if (currentTraceIndex < q.traceSteps.length - 1) {
-    window.soundFX.playClick();
-    currentTraceIndex += 1;
-    renderTraceStep(q);
-  }
-}
-
-function nextQuizQuestion() {
-  window.soundFX.playClick();
-  currentSession.currentIndex += 1;
-
-  if (currentSession.currentIndex < currentSession.questions.length) {
-    renderCurrentQuizQuestion();
-  } else {
-    finishChapterQuiz();
-  }
-}
-
-/**
- * 結算單章突擊或錯題重練 (CHK-03)
- * 若為錯題重練 (`mistake_single` / `mistake_all`) 或 `chapterId` 無效，絕不污染章節星級亦不拋出 TypeError！
- */
-function finishChapterQuiz() {
-  const { type, chapterId, difficulty, correctCount, questions } = currentSession;
-  const total = questions.length;
-
-  if (type !== "chapter" || !appState.chapterProgress[chapterId]) {
-    saveState();
-    if (getCloudSyncUrl()) syncToCloud(true);
-    closeQuizModal();
-    showToast(`🎯 錯題特訓完成！成功擊破 ${correctCount}/${total} 道錯題！`);
-    renderMistakes();
-    renderAnalytics();
-    return;
-  }
-
-  const starsEarned = correctCount >= 4 ? 3 : correctCount >= 3 ? 2 : correctCount >= 2 ? 1 : 0;
-  const prog = appState.chapterProgress[chapterId];
-  if (difficulty === "basic") {
-    if (starsEarned > prog.basicStars) prog.basicStars = starsEarned;
-  } else {
-    if (starsEarned > prog.advancedStars) prog.advancedStars = starsEarned;
-  }
-  saveState();
-  if (getCloudSyncUrl()) syncToCloud(true);
-
-  closeQuizModal();
-  showToast(`🎯 本輪突擊結束！答對 ${correctCount}/${total} 題，獲得 ${starsEarned} 顆星！`);
-  renderChapters();
-}
-
-// ==================== VIEW 2: ARENA & EXAM ENGINE ====================
-function startExam(modeKey, questionCount, durationMinutes, filterDifficulty = null) {
-  if (!appState || !appState.studentId) {
-    openProfileModal(true);
-    showToast("⚠️ 請先輸入特務學號以進入考場！");
-    return;
-  }
-  window.soundFX.playClick();
-
-  let pool = [...QUESTIONS_DATABASE];
-  if (filterDifficulty) {
-    pool = pool.filter(q => q.difficulty === filterDifficulty);
-  }
-
-  const seenSet = new Set(appState.seenQuestions || []);
-  const mistakeSet = new Set(appState.mistakes || []);
-
-  const unseenPool = pool.filter(q => !seenSet.has(q.id) && !mistakeSet.has(q.id));
-  const mistakePool = pool.filter(q => mistakeSet.has(q.id));
-  const seenPool = pool.filter(q => seenSet.has(q.id) && !mistakeSet.has(q.id));
-
-  let prioritized = [...shuffle(unseenPool), ...shuffle(mistakePool), ...shuffle(seenPool)];
-  if (prioritized.length < questionCount) {
-    prioritized = [...prioritized, ...shuffle(pool)];
-  }
-
-  const selectedQuestions = prioritized
-    .slice(0, Math.min(questionCount, pool.length))
-    .map(q => randomizeQuestionOptions(q));
-
-  currentSession = {
-    type: "exam",
-    modeKey,
-    questions: selectedQuestions,
-    userAnswers: new Array(selectedQuestions.length).fill(null),
-    currentIndex: 0,
-    secondsLeft: durationMinutes * 60,
-    startTime: Date.now()
-  };
-
-  // 動態更新考場頂部規格徽章 (FIX-05)
-  const titleBadge = document.getElementById("exam-title-badge");
-  if (titleBadge) {
-    const modeLabels = {
-      exam114_1: `114-1 期中考規格 (${durationMinutes}m / ${selectedQuestions.length}Q)`,
-      exam114_2: `114-2 期中考規格 (${durationMinutes}m / ${selectedQuestions.length}Q)`,
-      speed: `極速衝刺模式 (${durationMinutes}m / ${selectedQuestions.length}Q)`,
-      standard: `標準期中模考 (${durationMinutes}m / ${selectedQuestions.length}Q)`,
-      full: `全真高壓模考 (${durationMinutes}m / ${selectedQuestions.length}Q)`,
-      traps: `高頻陷阱特訓 (${durationMinutes}m / ${selectedQuestions.length}Q)`
-    };
-    titleBadge.textContent = modeLabels[modeKey] || `模擬試煉 (${durationMinutes}m / ${selectedQuestions.length}Q)`;
-  }
-
-  document.getElementById("exam-active-container").classList.remove("hidden");
-  document.getElementById("exam-result-container").classList.add("hidden");
-
-  if (examTimerInterval) clearInterval(examTimerInterval);
-  updateTimerDisplay();
-  examTimerInterval = setInterval(() => {
-    currentSession.secondsLeft -= 1;
-    updateTimerDisplay();
-    if (currentSession.secondsLeft <= 0) {
-      clearInterval(examTimerInterval);
-      showToast("⏰ 考試時間到！系統自動交卷！");
-      submitExam(true);
-    }
-  }, 1000);
-
-  renderExamQuestion();
-  renderExamDots();
-  window.scrollTo({ top: document.getElementById("exam-active-container").offsetTop - 80, behavior: "smooth" });
-}
-
-function updateTimerDisplay() {
-  if (!currentSession) return;
-  const m = Math.floor(currentSession.secondsLeft / 60);
-  const s = currentSession.secondsLeft % 60;
-  const str = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
-  const timerEl = document.getElementById("exam-timer");
-  if (timerEl) {
-    timerEl.textContent = str;
-    if (currentSession.secondsLeft < 300) {
-      timerEl.className = "font-mono text-base font-bold text-rose-400 animate-pulse";
-    }
-  }
-}
-
-function renderExamDots() {
-  const container = document.getElementById("exam-dots");
-  container.innerHTML = "";
-
-  currentSession.questions.forEach((_, idx) => {
-    const dot = document.createElement("button");
-    const isAnswered = currentSession.userAnswers[idx] !== null;
-    const isCurrent = currentSession.currentIndex === idx;
-
-    dot.className = `min-w-[44px] min-h-[44px] px-2 rounded text-xs font-mono font-bold transition flex items-center justify-center ${
-      isCurrent
-        ? "ring-2 ring-cyan-400 bg-cyan-500 text-slate-950"
-        : isAnswered
-        ? "bg-slate-700 text-cyan-300 border border-cyan-500/40"
-        : "bg-slate-900 text-slate-500 border border-slate-800 hover:border-slate-600"
-    }`;
-    dot.textContent = idx + 1;
-    dot.onclick = () => {
-      currentSession.currentIndex = idx;
-      renderExamQuestion();
-      renderExamDots();
-    };
-    container.appendChild(dot);
-  });
-}
-
-function renderExamQuestion() {
-  const q = currentSession.questions[currentSession.currentIndex];
-  const total = currentSession.questions.length;
-  const currentAnswer = currentSession.userAnswers[currentSession.currentIndex];
-
-  document.getElementById("exam-progress-text").textContent = `${currentSession.currentIndex + 1} / ${total}`;
-  document.getElementById("exam-progress-bar").style.width = `${((currentSession.currentIndex + 1) / total) * 100}%`;
-
-  const body = document.getElementById("exam-question-body");
-  body.innerHTML = `
-    <div class="space-y-3">
-      <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 text-xs font-mono rounded bg-slate-800 text-cyan-400 border border-slate-700">
-          Q${currentSession.currentIndex + 1}
-        </span>
-        <span class="text-xs text-slate-400 font-mono">CH ${q.chapterId} · ${q.category}</span>
-      </div>
-      <h3 class="text-lg font-bold text-white leading-relaxed">${q.question}</h3>
-      ${
-        q.code && q.code.trim()
-          ? `<pre class="language-python"><code class="language-python">${escapeHtml(q.code)}</code></pre>`
-          : ""
-      }
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      ${q.options.map((opt, idx) => {
-        const letter = ["A", "B", "C", "D"][idx];
-        const isSelected = currentAnswer === letter;
-        return `
-          <button onclick="pickExamAnswer('${letter}')" class="p-3.5 rounded-xl text-left text-xs sm:text-sm transition flex items-start gap-3 border ${
-            isSelected
-              ? 'bg-cyan-950/80 border-cyan-400 text-cyan-200 shadow-lg shadow-cyan-500/10 ring-1 ring-cyan-400'
-              : 'bg-slate-900 border-slate-800 hover:border-slate-700 text-slate-300'
-          }">
-            <span class="w-6 h-6 rounded-lg font-mono font-bold text-xs flex items-center justify-center shrink-0 ${
-              isSelected ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-400'
-            }">${letter}</span>
-            <span class="pt-0.5 leading-relaxed whitespace-pre-wrap font-mono break-all sm:break-normal text-slate-200">${escapeHtml(opt)}</span>
-          </button>
-        `;
-      }).join("")}
-    </div>
-  `;
-
-  Prism.highlightAllUnder(body);
-
-  document.getElementById("btn-exam-prev").disabled = currentSession.currentIndex === 0;
-  document.getElementById("btn-exam-next").disabled = currentSession.currentIndex === total - 1;
-}
-
-function pickExamAnswer(letter) {
-  window.soundFX.playClick();
-  currentSession.userAnswers[currentSession.currentIndex] = letter;
-  renderExamQuestion();
-  renderExamDots();
-}
-
-function navigateExamQuestion(delta) {
-  window.soundFX.playClick();
-  const nextIdx = currentSession.currentIndex + delta;
-  if (nextIdx >= 0 && nextIdx < currentSession.questions.length) {
-    currentSession.currentIndex = nextIdx;
-    renderExamQuestion();
-    renderExamDots();
-  }
-}
-
-function confirmSubmitExam() {
-  const answered = currentSession.userAnswers.filter(a => a !== null).length;
-  const total = currentSession.questions.length;
-  if (confirm(`您目前已完成 ${answered} / ${total} 題，確定要現在交卷結算嗎？`)) {
-    submitExam(false);
-  }
-}
-
-function submitExam(isTimeout = false) {
-  if (examTimerInterval) clearInterval(examTimerInterval);
-  window.soundFX.playLevelUp();
-
-  const total = currentSession.questions.length;
-  let correct = 0;
-  const reviewList = [];
-
-  if (!appState.seenQuestions) appState.seenQuestions = [];
-  if (!appState.resolvedMistakes) appState.resolvedMistakes = [];
-  if (!appState.dimensionStats) appState.dimensionStats = JSON.parse(JSON.stringify(DEFAULT_DIMENSION_STATS));
-
-  currentSession.questions.forEach((q, idx) => {
-    const userAns = currentSession.userAnswers[idx];
-    const isRight = userAns === q.answer;
-    const dim = q.dimension || DIMENSION_MAP[q.chapterId] || "syntax_io";
-
-    if (!appState.dimensionStats[dim]) {
-      appState.dimensionStats[dim] = { correct: 0, total: 0 };
-    }
-    appState.dimensionStats[dim].total += 1;
-    if (appState.chapterStats[q.chapterId]) {
-      appState.chapterStats[q.chapterId].total += 1;
-    }
-    appState.totalAnswered += 1;
-
-    if (!appState.seenQuestions.includes(q.id)) {
-      appState.seenQuestions.push(q.id);
-    }
-
-    if (isRight) {
-      correct += 1;
-      appState.totalCorrect += 1;
-      if (appState.chapterStats[q.chapterId]) {
-        appState.chapterStats[q.chapterId].correct += 1;
-      }
-      appState.dimensionStats[dim].correct += 1;
-      if (appState.mistakes && appState.mistakes.includes(q.id)) {
-        appState.mistakes = appState.mistakes.filter(id => id !== q.id);
-        if (!appState.resolvedMistakes.includes(q.id)) {
-          appState.resolvedMistakes.push(q.id);
-        }
-      }
-    } else {
-      if (!appState.mistakes.includes(q.id)) appState.mistakes.push(q.id);
-      if (appState.resolvedMistakes && appState.resolvedMistakes.includes(q.id)) {
-        appState.resolvedMistakes = appState.resolvedMistakes.filter(id => id !== q.id);
-      }
-    }
-    reviewList.push({ q, userAns, isRight });
-  });
-
-  const score = Math.round((correct / total) * 100);
-  addXP(correct * 30);
-  saveState();
-  if (getCloudSyncUrl()) syncToCloud(true);
-
-  document.getElementById("exam-active-container").classList.add("hidden");
-  const resContainer = document.getElementById("exam-result-container");
-  resContainer.classList.remove("hidden");
-
-  let grade = "D";
-  let gradeColor = "text-rose-400";
-  if (score >= 90) { grade = "S"; gradeColor = "text-amber-400"; }
-  else if (score >= 80) { grade = "A"; gradeColor = "text-cyan-400"; }
-  else if (score >= 70) { grade = "B"; gradeColor = "text-blue-400"; }
-  else if (score >= 60) { grade = "C"; gradeColor = "text-emerald-400"; }
-
-  // 掛載戰術警戒無人機視覺資產 (assets/alarm_drone.jpg - CHK-07)
-  const showDroneWarning = score < 60 || isTimeout;
-  const droneWarningHtml = showDroneWarning ? `
-    <div class="p-4 rounded-2xl bg-rose-950/30 border border-rose-500/40 flex flex-col sm:flex-row items-center gap-4">
-      <div class="relative w-full sm:w-36 h-24 rounded-xl overflow-hidden border border-rose-500/50 shrink-0 scanline-box">
-        <img src="assets/alarm_drone.jpg" alt="Tactical Recon Drone Alert" class="w-full h-full object-cover object-center cyber-float" />
-      </div>
-      <div class="space-y-1 text-left flex-1">
-        <div class="text-xs font-mono font-bold text-rose-400 flex items-center gap-1.5">
-          <i data-lucide="alert-octagon" class="w-4 h-4"></i>
-          <span>RECON DRONE ALERT // ${isTimeout ? "作答時間屆滿警戒" : "戰術防線失分警戒"}</span>
-        </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          戰術偵察機已將本次答錯題目同步收錄至「特務錯題情報庫」。建議立即檢視下方單步詳解或啟動錯題重練，修補高頻陷阱漏洞！
-        </p>
-      </div>
-      <button onclick="openAlarmModal('戰術無人機深度診斷', '系統已鎖定本次模考失分題型，點擊「前往錯題特訓」即可逐一擊破！')" class="min-h-[44px] px-3.5 py-2 rounded-xl bg-rose-600/80 hover:bg-rose-500 text-white text-xs font-bold transition shrink-0">
-        戰術通報
-      </button>
-    </div>
-  ` : "";
-
-  resContainer.innerHTML = `
-    <div class="text-center space-y-3 pb-6 border-b border-slate-800">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-mono">
-        MISSION REPORT // 測驗結算報告
-      </div>
-      <h2 class="text-3xl font-extrabold text-white">期中模擬試煉評定</h2>
-      <div class="flex items-center justify-center gap-6 pt-2">
-        <div>
-          <div class="text-xs text-slate-400">總得分數</div>
-          <div class="text-4xl font-extrabold font-mono text-cyan-400">${score} <span class="text-lg text-slate-500">/ 100</span></div>
-        </div>
-        <div class="h-10 w-[1px] bg-slate-800"></div>
-        <div>
-          <div class="text-xs text-slate-400">特務評等</div>
-          <div class="text-4xl font-extrabold font-mono ${gradeColor}">等級 ${grade}</div>
-        </div>
-        <div class="h-10 w-[1px] bg-slate-800"></div>
-        <div>
-          <div class="text-xs text-slate-400">答對題數</div>
-          <div class="text-4xl font-extrabold font-mono text-emerald-400">${correct} / ${total}</div>
-        </div>
-      </div>
-    </div>
-
-    ${droneWarningHtml}
-
-    <!-- Review questions list -->
-    <div class="space-y-4">
-      <h3 class="font-bold text-white text-base flex items-center gap-2">
-        <i data-lucide="list-checks" class="w-5 h-5 text-cyan-400"></i>
-        <span>試卷題目檢視與單步解析</span>
-      </h3>
-      <div class="space-y-3 max-h-[50vh] overflow-y-auto pr-2">
-        ${reviewList.map((item, idx) => `
-          <div class="p-4 rounded-xl border ${
-            item.isRight ? 'bg-emerald-950/20 border-emerald-900/50' : 'bg-rose-950/20 border-rose-900/50'
-          } space-y-2">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-mono text-slate-400">第 ${idx + 1} 題 · CH ${item.q.chapterId}</span>
-              <span class="font-bold font-mono ${item.isRight ? 'text-emerald-400' : 'text-rose-400'}">
-                ${item.isRight ? '✓ 正確' : `✗ 你的回答: (${item.userAns || '未答'}) · 正解: (${item.q.answer})`}
-              </span>
-            </div>
-            <p class="text-xs sm:text-sm font-medium text-slate-200">${item.q.question}</p>
-            ${
-              item.q.code && item.q.code.trim()
-                ? `<pre class="language-python !my-1"><code class="language-python">${escapeHtml(item.q.code)}</code></pre>`
-                : ""
-            }
-            <div class="p-2.5 rounded bg-slate-900 text-xs text-slate-300 leading-relaxed border border-slate-800 mt-2">
-              <strong class="text-cyan-400">【特務詳解】</strong> ${item.q.explanation}
-            </div>
+          <h1>今天先做 20 題</h1>
+          <p class="sub">${due ? `有 <b>${due}</b> 題到了該複習的時間，會優先出；` : ""}其餘從你最不熟的主題抽新題，第 8、11 週新範圍出現機率加倍。答錯的題目 10 分鐘內會在同一輪再出一次。</p>
+          <div class="row">
+            <a class="btn primary big" href="#/study/daily">開始今日複習</a>
+            <a class="btn ghost" href="#/exam">模擬考</a>
           </div>
-        `).join("")}
-      </div>
-    </div>
-
-    <div class="pt-4 border-t border-slate-800 flex justify-end gap-3">
-      <button onclick="switchTab('mistakes')" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition">
-        查看錯題情報庫
-      </button>
-      <button onclick="switchTab('arena')" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm transition">
-        返回考場大廳
-      </button>
-    </div>
-  `;
-
-  Prism.highlightAllUnder(resContainer);
-  lucide.createIcons();
-}
-
-// ==================== VIEW 3: MISTAKES VAULT (CHK-03, CHK-09, FIX-07, FIX-10) ====================
-let currentMistakeFilter = 0;
-
-function filterMistakes(chId) {
-  window.soundFX.playClick();
-  currentMistakeFilter = chId;
-  const btns = document.querySelectorAll("#mistake-filter-bar button");
-  btns.forEach((btn, idx) => {
-    if (idx === chId) {
-      btn.className = "min-h-[44px] px-3 py-1 rounded-lg text-xs font-mono font-medium bg-cyan-500/20 text-cyan-400 border border-cyan-500/30";
-    } else {
-      btn.className = "min-h-[44px] px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-800 text-slate-400 hover:text-slate-200";
-    }
-  });
-  renderMistakes();
-}
-
-function filterMistakesByDimension(dim) {
-  window.soundFX.playClick();
-  currentMistakeDimensionFilter = dim;
-  const dims = ['all', 'syntax_io', 'strings_ascii', 'containers_memory', 'control_flow', 'functions_scope', 'comprehensions_tools'];
-  dims.forEach(d => {
-    const btn = document.getElementById(`mdf-${d}`);
-    if (btn) {
-      if (d === dim) {
-        btn.className = "min-h-[44px] px-3 py-1 rounded-lg text-xs font-mono font-medium bg-cyan-500/20 text-cyan-400 border border-cyan-500/30";
-      } else {
-        btn.className = "min-h-[44px] px-3 py-1 rounded-lg text-xs font-mono font-medium bg-slate-800 text-slate-400 hover:text-slate-200";
-      }
-    }
-  });
-  renderMistakes();
-}
-
-function renderMistakes() {
-  const container = document.getElementById("mistake-list");
-  if (!container) return;
-
-  appState.mistakes = cleanQuestionIdArray(appState.mistakes);
-  const mistakeQuestions = QUESTIONS_DATABASE.filter(q => appState.mistakes.includes(q.id));
-  let filtered = currentMistakeFilter === 0
-    ? mistakeQuestions
-    : mistakeQuestions.filter(q => q.chapterId === currentMistakeFilter);
-
-  if (currentMistakeDimensionFilter !== 'all') {
-    filtered = filtered.filter(q => q.dimension === currentMistakeDimensionFilter);
-  }
-
-  if (filtered.length === 0) {
-    container.innerHTML = `
-      <div class="text-center py-16 bg-agent-card border border-agent-border rounded-2xl space-y-3">
-        <i data-lucide="shield-check" class="w-12 h-12 text-emerald-400 mx-auto"></i>
-        <h4 class="text-lg font-bold text-white">暫無錯題情報！</h4>
-        <p class="text-xs text-slate-400">目前沒有需要消滅的錯題。繼續保持高水準，迎戰期中考！</p>
-      </div>
-    `;
-    lucide.createIcons();
-    return;
-  }
-
-  container.innerHTML = filtered.map(q => `
-    <div class="bg-agent-card border border-rose-950/60 hover:border-rose-500/40 rounded-xl p-5 space-y-3 transition">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-rose-950 text-rose-400 border border-rose-800">CH ${q.chapterId}</span>
-          <span class="px-2 py-0.5 rounded text-xs font-mono font-bold bg-cyan-950 text-cyan-400 border border-cyan-800">${q.dimension || ''}</span>
-          <span class="text-xs text-slate-400 font-mono">${q.category}</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="reQuizSingle('${q.id}')" class="min-h-[44px] px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span>重新挑戰</span>
-          </button>
-          <button onclick="dismissMistake('${q.id}')" class="min-h-[44px] px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-950/70 border border-slate-700 hover:border-rose-600/60 text-slate-400 hover:text-rose-200 font-bold text-xs transition flex items-center gap-1" title="消滅並自錯題情報庫移除">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>消滅情報</span>
-          </button>
-        </div>
+        <div class="count" aria-label="距離 Exam 2 天數"><b>${daysLeft()}</b>天後 Exam 2<br><span class="small">12/8（二）</span></div>
+      </section>
+      <div class="stats">
+        <div class="stat"><b>${Math.round(sum("m") / total * 100)}%</b><span>精熟（${sum("m")} / ${total} 題）</span></div>
+        <div class="stat"><b>${seen}</b><span>已做過的題目</span></div>
+        <div class="stat"><b>${last ? `${last.score}/${last.total}` : "—"}</b><span>上次模擬考</span></div>
       </div>
-
-      <h4 class="font-bold text-white text-sm sm:text-base leading-relaxed">${q.question}</h4>
-      ${
-        q.code && q.code.trim()
-          ? `<pre class="language-python !my-1"><code class="language-python">${escapeHtml(q.code)}</code></pre>`
-          : ""
-      }
-
-      <div class="p-3 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-        <div class="font-bold text-cyan-400 mb-1">【正解 (${q.answer}) 及考點點撥】</div>
-        ${q.explanation}
-      </div>
-    </div>
-  `).join("");
-
-  Prism.highlightAllUnder(container);
-  lucide.createIcons();
-}
-
-function dismissMistake(questionId) {
-  if (!appState.mistakes) return;
-  if (!appState.resolvedMistakes) appState.resolvedMistakes = [];
-  if (!appState.resolvedMistakes.includes(questionId)) {
-    appState.resolvedMistakes.push(questionId);
+      <h2>各主題進度</h2>
+      ${legend()}
+      ${topicGrid()}
+      ${footerTools()}
+    `, "home");
+    bindTopicGrid(); bindFooter();
   }
-  appState.mistakes = appState.mistakes.filter(id => id !== questionId);
-  saveState();
-  if (getCloudSyncUrl()) syncToCloud(true);
-  updateHUD();
-  renderMistakes();
-  showToast("🗑️ 已成功從錯題情報庫移除！");
-}
-
-function reQuizSingle(questionId) {
-  const q = QUESTIONS_DATABASE.find(x => x.id === questionId);
-  if (!q) return;
-
-  currentSession = {
-    type: "mistake_single",
-    chapterId: q.chapterId,
-    difficulty: q.difficulty,
-    questions: [randomizeQuestionOptions(q)],
-    currentIndex: 0,
-    correctCount: 0,
-    userAnswers: []
-  };
-
-  renderCurrentQuizQuestion();
-  document.getElementById("quiz-modal").classList.remove("hidden");
-}
-
-function reQuizAllMistakes() {
-  appState.mistakes = cleanQuestionIdArray(appState.mistakes);
-  if (appState.mistakes.length === 0) {
-    showToast("目前沒有錯題需要練習！");
-    return;
-  }
-  const questions = QUESTIONS_DATABASE.filter(q => appState.mistakes.includes(q.id));
-  currentSession = {
-    type: "mistake_all",
-    chapterId: 0,
-    difficulty: "all",
-    questions: shuffle([...questions]).map(q => randomizeQuestionOptions(q)),
-    currentIndex: 0,
-    correctCount: 0,
-    userAnswers: []
-  };
-  renderCurrentQuizQuestion();
-  document.getElementById("quiz-modal").classList.remove("hidden");
-}
-
-function clearAllMistakes() {
-  if (confirm("確定要清空所有錯題記錄嗎？")) {
-    if (!appState.resolvedMistakes) appState.resolvedMistakes = [];
-    (appState.mistakes || []).forEach(id => {
-      if (!appState.resolvedMistakes.includes(id)) {
-        appState.resolvedMistakes.push(id);
-      }
-    });
-    appState.mistakes = [];
-    saveState();
-    if (getCloudSyncUrl()) syncToCloud(true);
-    renderMistakes();
-    showToast("錯題庫已清空！");
-  }
-}
-
-// ==================== VIEW 4: ANALYTICS & RADAR CHART (CHK-06) ====================
-function renderRadarChart() {
-  const container = document.getElementById("radar-chart-container");
-  if (!container) return;
-
-  const dims = [
-    { key: "syntax_io", label: "語法與I/O", ch: 1 },
-    { key: "strings_ascii", label: "字串與ASCII", ch: 2 },
-    { key: "containers_memory", label: "容器與記憶體", ch: 3 },
-    { key: "control_flow", label: "流程與迴圈", ch: 4 },
-    { key: "functions_scope", label: "函式與作用域", ch: 5 },
-    { key: "comprehensions_tools", label: "高效工具解析", ch: 6 }
-  ];
-
-  // 單一真實來源計算掌握度，絕不將 dStat 與 chStat 重複相加 (CHK-06)
-  const scores = dims.map(d => {
-    const dStat = (appState.dimensionStats && appState.dimensionStats[d.key]) || { correct: 0, total: 0 };
-    const total = dStat.total;
-    const correct = dStat.correct;
-    const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-    return { ...d, total, correct, pct, hasData: total > 0 };
-  });
-
-  const width = 360;
-  const height = 360;
-  const cx = width / 2;
-  const cy = height / 2;
-  const maxR = 115;
-  const levels = [0.2, 0.4, 0.6, 0.8, 1.0];
-
-  const getCoord = (angle, radius) => ({
-    x: cx + radius * Math.cos(angle),
-    y: cy + radius * Math.sin(angle)
-  });
-
-  const gridPolygons = levels.map(lvl => {
-    const pts = dims.map((_, i) => {
-      const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
-      const c = getCoord(angle, maxR * lvl);
-      return `${c.x.toFixed(1)},${c.y.toFixed(1)}`;
-    }).join(" ");
-    return `<polygon points="${pts}" fill="none" stroke="${lvl === 1.0 ? 'rgba(6, 182, 212, 0.45)' : 'rgba(71, 85, 105, 0.3)'}" stroke-width="${lvl === 1.0 ? '1.5' : '1'}" stroke-dasharray="${lvl === 1.0 ? 'none' : '3 3'}" />`;
-  }).join("");
-
-  const axisLines = dims.map((_, i) => {
-    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
-    const c = getCoord(angle, maxR);
-    return `<line x1="${cx}" y1="${cy}" x2="${c.x.toFixed(1)}" y2="${c.y.toFixed(1)}" stroke="rgba(100, 116, 139, 0.35)" stroke-width="1" />`;
-  }).join("");
-
-  const userPoints = scores.map((s, i) => {
-    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
-    const val = s.hasData ? Math.max(0.15, Math.min(1.0, s.pct / 100)) : 0.35;
-    const c = getCoord(angle, maxR * val);
-    return `${c.x.toFixed(1)},${c.y.toFixed(1)}`;
-  }).join(" ");
-
-  const vertexElements = scores.map((s, i) => {
-    const angle = -Math.PI / 2 + (i * 2 * Math.PI) / 6;
-    const val = s.hasData ? Math.max(0.15, Math.min(1.0, s.pct / 100)) : 0.35;
-    const dot = getCoord(angle, maxR * val);
-    const labelCoord = getCoord(angle, maxR + 26);
-
-    let textAnchor = "middle";
-    if (labelCoord.x > cx + 15) textAnchor = "start";
-    else if (labelCoord.x < cx - 15) textAnchor = "end";
-
-    return `
-      <circle cx="${dot.x.toFixed(1)}" cy="${dot.y.toFixed(1)}" r="4.5" fill="#06b6d4" stroke="#e0f2fe" stroke-width="1.5">
-        <animate attributeName="r" values="4;5.5;4" dur="2s" repeatCount="indefinite" />
-      </circle>
-      <text x="${labelCoord.x.toFixed(1)}" y="${labelCoord.y.toFixed(1)}" text-anchor="${textAnchor}" dominant-baseline="central" class="font-mono text-[11px] font-bold" fill="#e2e8f0">
-        ${s.label}
-        <tspan dx="3" fill="${s.hasData ? (s.pct >= 80 ? '#34d399' : s.pct >= 60 ? '#22d3ee' : '#f87171') : '#64748b'}">
-          ${s.hasData ? s.pct + '%' : '--'}
-        </tspan>
-      </text>
-    `;
-  }).join("");
-
-  container.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" class="w-full max-w-[340px] h-auto drop-shadow-[0_0_15px_rgba(6,182,212,0.15)]">
-      <defs>
-        <radialGradient id="radarGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.38" />
-          <stop offset="70%" stop-color="#3b82f6" stop-opacity="0.18" />
-          <stop offset="100%" stop-color="#1e1b4b" stop-opacity="0" />
-        </radialGradient>
-      </defs>
-      
-      <circle cx="${cx}" cy="${cy}" r="${maxR}" fill="rgba(15, 23, 42, 0.7)" />
-      ${gridPolygons}
-      ${axisLines}
-      <polygon points="${userPoints}" fill="url(#radarGlow)" stroke="#22d3ee" stroke-width="2.5" stroke-linejoin="round" />
-      ${vertexElements}
-    </svg>
-  `;
-
-  const sorted = [...scores].sort((a, b) => b.pct - a.pct);
-  const dataPresent = scores.some(s => s.hasData);
-
-  const strongEl = document.getElementById("radar-strongest-name");
-  const strongDesc = document.getElementById("radar-strongest-desc");
-  const weakEl = document.getElementById("radar-weakest-name");
-  const weakDesc = document.getElementById("radar-weakest-desc");
-
-  if (!dataPresent) {
-    if (strongEl) strongEl.textContent = "尚待累積作戰數據";
-    if (strongDesc) strongDesc.textContent = "完成至少一次突擊練習或模擬考，特務 AI 將自動繪製精準戰力多邊形並診斷強弱項。";
-    if (weakEl) weakEl.textContent = "尚待累積作戰數據";
-    if (weakDesc) weakDesc.textContent = "完成測驗後，系統將鎖定失分率最高之語法防線，提供專項強化突擊。";
-  } else {
-    const strongest = sorted[0];
-    const weakest = sorted[sorted.length - 1];
-
-    if (strongEl) strongEl.textContent = `【${strongest.label}】 (掌握度 ${strongest.pct}%)`;
-    if (strongDesc) strongDesc.textContent = `特務在此領域反應敏銳，答對率居全維度之冠！在期中考中可作為穩健奪分的基石防線。`;
-
-    if (weakEl) weakEl.textContent = `【${weakest.label}】 (掌握度 ${weakest.pct}%)`;
-    if (weakDesc) weakDesc.textContent = `此領域失分較多或對語法邊界較不熟悉，建議點擊下方按鈕立即啟動「15 題專案突擊試煉」，全面修補弱項！`;
-  }
-}
-
-function renderAnalytics() {
-  document.getElementById("stat-total-answered").textContent = appState.totalAnswered;
-  const acc = appState.totalAnswered > 0 ? Math.round((appState.totalCorrect / appState.totalAnswered) * 100) : 0;
-  document.getElementById("stat-accuracy").textContent = `${acc}%`;
-  document.getElementById("stat-max-streak").textContent = appState.maxStreak;
-
-  let totalStars = 0;
-  Object.values(appState.chapterProgress).forEach(p => {
-    totalStars += p.basicStars + p.advancedStars;
-  });
-  document.getElementById("stat-total-stars").textContent = `${totalStars} / 36`;
-
-  renderRadarChart();
-
-  const container = document.getElementById("mastery-bars-container");
-  container.innerHTML = "";
-
-  CHAPTERS_DATA.forEach(ch => {
-    const stat = appState.chapterStats[ch.id] || { correct: 0, total: 0 };
-    const chAcc = stat.total > 0 ? Math.round((stat.correct / stat.total) * 100) : 0;
-
-    const row = document.createElement("div");
-    row.className = "space-y-1.5";
-    row.innerHTML = `
-      <div class="flex items-center justify-between text-xs">
-        <span class="font-medium text-slate-200">CH 0${ch.id}：${ch.title}</span>
-        <span class="font-mono text-cyan-400 font-bold">${chAcc}% (${stat.correct}/${stat.total})</span>
-      </div>
-      <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
-        <div class="h-full rounded-full transition-all duration-500 ${
-          chAcc >= 80 ? 'bg-emerald-400' : chAcc >= 60 ? 'bg-cyan-400' : 'bg-rose-400'
-        }" style="width: ${chAcc}%"></div>
-      </div>
-    `;
-    container.appendChild(row);
-  });
-}
-
-// ==================== UTILITIES ====================
-function shuffle(arr) {
-  for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [arr[i], arr[j]] = [arr[j], arr[i]];
-  }
-  return arr;
-}
-
-function escapeHtml(text) {
-  if (!text) return "";
-  return String(text)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-// ==================== APP BOOTSTRAP ====================
-document.addEventListener("DOMContentLoaded", () => {
-  // 檢查網址是否帶有 ?sync=AGENTv2... 或 ?preview= 參數 (CHK-05, FIX-11)
-  try {
-    const params = new URLSearchParams(window.location.search);
-    const syncParam = params.get("sync");
-    if (syncParam) {
-      const incoming = decodeCompactSyncToken(syncParam);
-      if (incoming) {
-        applyIncomingSyncedState(incoming, "網址連結跨裝置同步");
-      }
-    }
-    const previewParam = params.get("preview");
-    if (previewParam && !getActiveStudentId()) {
-      switchProfile("PREVIEW_AGENT");
-    }
-  } catch (e) {
-    console.warn("URL parameter parse warning:", e);
-  }
-
-  const currentId = getActiveStudentId();
-  if (!currentId) {
-    // 未登入特務：遊戲開始前強制彈出不可關閉之學號建檔視窗
-    openProfileModal(true);
-  } else if (getCloudSyncUrl()) {
-    // 若已設定雲端中繼站，啟動時自動背景拉取合併
-    syncFromCloud(currentId, true);
-  }
-
-  updateHUD();
-  renderChapters();
-
-  // Sound toggle handler
-  const soundBtn = document.getElementById("btn-sound-toggle");
-  const soundIcon = document.getElementById("icon-sound");
-  if (soundBtn && soundIcon) {
-    if (window.soundFX && window.soundFX.muted) {
-      soundIcon.setAttribute("data-lucide", "volume-x");
-    }
-    soundBtn.onclick = () => {
-      const isMuted = window.soundFX.toggleMute();
-      soundIcon.setAttribute("data-lucide", isMuted ? "volume-x" : "volume-2");
-      lucide.createIcons();
-      showToast(isMuted ? "🔇 音效已靜音" : "🔊 音效已開啟");
+  const legend = () => `<div class="legend"><span><i style="background:var(--ok)"></i>精熟</span><span><i style="background:var(--warn)"></i>學習中</span><span><i style="background:var(--bad)"></i>最近答錯</span><span><i style="background:var(--surface-2);border:1px solid var(--line)"></i>還沒做</span></div>`;
+  function topicGrid() {
+    const tile = t => {
+      const c = topicStats(t.id), pct = k => (c[k] / (c.total || 1) * 100).toFixed(1);
+      return `<button class="topic" data-topic="${t.id}">
+        <span class="name">${esc(t.name)}</span>
+        <span class="bar" aria-hidden="true"><i class="m" style="width:${pct("m")}%"></i><i class="l" style="width:${pct("l")}%"></i><i class="w" style="width:${pct("w")}%"></i></span>
+        <span class="meta"><span>${t.scope}</span><span>${c.m}/${c.total} 精熟${c.w ? `・${c.w} 錯` : ""}</span></span>
+      </button>`;
     };
+    const old = BANK.topics.filter(t => !NEW_TOPICS.has(t.id)), neu = BANK.topics.filter(t => NEW_TOPICS.has(t.id));
+    return `<div class="group-label">EXAM 2 新範圍・W8–W11</div><div class="topics">${neu.map(tile).join("")}</div>
+            <div class="group-label">EXAM 1 範圍・W1–W5（照樣會考）</div><div class="topics">${old.map(tile).join("")}</div>`;
+  }
+  function bindTopicGrid() {
+    $app.querySelectorAll("[data-topic]").forEach(b => b.addEventListener("click", () => { location.hash = `#/study/${b.dataset.topic}`; }));
   }
 
-  // 全域 Escape 鍵無障礙關閉彈窗支援 (FIX-10)：依優先順序關閉頂層彈窗，並保護強制學號建檔視窗
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      const alarmModal = document.getElementById("tactical-alert-modal");
-      if (alarmModal && !alarmModal.classList.contains("hidden")) {
-        e.preventDefault();
-        closeAlarmModal();
-        return;
-      }
+  function viewTopics() {
+    render(`<h1>分章練習</h1><p class="sub">點主題開始練：還沒做過的題目先出，接著是到期與答錯的題目，一輪 15 題。</p>${legend()}${topicGrid()}`, "topics");
+    bindTopicGrid();
+  }
 
-      const briefingModal = document.getElementById("briefing-modal");
-      if (briefingModal && !briefingModal.classList.contains("hidden")) {
-        e.preventDefault();
-        closeBriefingModal();
-        return;
-      }
+  function topicQueue(tid, n = 15) {
+    const qs = BANK.questions.filter(q => q.topic === tid), now = Date.now();
+    const rank = q => { const r = S.q[q.id]; if (!r || !r.seen) return 0; if (r.due <= now) return 1 + r.box / 10; return 3 + r.box; };
+    return shuffle(qs).sort((a, b) => rank(a) - rank(b) || a.level - b.level).slice(0, n);
+  }
 
-      const quizModal = document.getElementById("quiz-modal");
-      if (quizModal && !quizModal.classList.contains("hidden")) {
-        e.preventDefault();
-        closeQuizModal();
-        return;
-      }
+  // ---------- study session ----------
+  function startSession(queue, title, tab) {
+    if (!queue.length) { render(`<div class="empty"><h1>這裡沒有題目了</h1><p>全部都已精熟或還沒到複習時間。</p><a class="btn primary" href="#/">回首頁</a></div>`, tab); return; }
+    const sess = { queue: queue.slice(), title, tab, i: 0, done: 0, right: 0, retried: new Set(), wrongIds: [] };
+    showQuestion(sess);
+  }
 
-      const pModal = document.getElementById("profile-modal");
-      if (pModal && !pModal.classList.contains("hidden")) {
-        if (!appState || !appState.studentId) {
-          e.preventDefault();
-          showToast("⚠️ 請先輸入特務學號以完成建檔！");
-          const input = document.getElementById("input-student-id");
-          if (input) input.focus();
-        } else {
-          e.preventDefault();
-          closeProfileModal();
-        }
+  function showQuestion(sess) {
+    const q = sess.queue[sess.i];
+    if (!q) return showSummary(sess);
+    const order = shuffle([0, 1, 2, 3]);
+    const t = topicById[q.topic];
+    const pct = sess.i / sess.queue.length * 100;
+    render(`
+      <div class="row"><b>${esc(sess.title)}</b><span class="spacer"></span><span class="muted small">${sess.i + 1} / ${sess.queue.length}</span><a class="btn ghost" href="#/">結束</a></div>
+      <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <article class="card">
+        <div class="qhead"><span class="chip">${esc(t.name)}</span><span class="chip ${q.level === 2 ? "lv2" : ""}">${q.level === 2 ? "進階" : "基礎"}</span>${S.q[q.id] && S.q[q.id].wrong ? `<span>之前錯過 ${S.q[q.id].wrong} 次</span>` : ""}</div>
+        <div class="qtext">${esc(q.q)}</div>
+        ${codeBlock(q.code)}
+        <div class="opts" role="group" aria-label="選項">
+          ${order.map((oi, k) => `<button class="opt" data-oi="${oi}"><span class="k">${LETTERS[k]}</span><span class="v ${isMono(q.opts[oi]) ? "mono" : ""}">${esc(q.opts[oi])}</span></button>`).join("")}
+        </div>
+        <div id="fb" aria-live="polite"></div>
+      </article>
+      <p class="hint keys">鍵盤：<kbd>1</kbd>–<kbd>4</kbd> 或 <kbd>A</kbd>–<kbd>D</kbd> 作答，<kbd>Enter</kbd> 下一題</p>
+    `, sess.tab);
+    const btns = [...$app.querySelectorAll(".opt")];
+    let answered = false;
+    const answer = btn => {
+      if (answered) return; answered = true;
+      const pick = +btn.dataset.oi, ok = pick === q.ans;
+      btns.forEach(b => { b.disabled = true; const oi = +b.dataset.oi; if (oi === q.ans) b.classList.add("right"); else if (b === btn) b.classList.add("wrong"); });
+      grade(q.id, ok, false);
+      sess.done++; if (ok) sess.right++;
+      let requeued = false;
+      if (!ok) {
+        sess.wrongIds.push(q.id);
+        if (!sess.retried.has(q.id)) { sess.retried.add(q.id); sess.queue.splice(Math.min(sess.i + 4, sess.queue.length), 0, q); requeued = true; }
       }
+      const concept = BANK.concepts.find(c => c.topic === q.topic && conceptMatches(c, q));
+      document.getElementById("fb").innerHTML = `
+        <div class="feedback ${ok ? "ok" : "no"}">
+          <div class="verdict">${ok ? "答對" : `答錯，正解是 ${LETTERS[order.indexOf(q.ans)]}`}</div>
+          <p>${esc(q.exp)}</p>
+          ${q.trace && q.trace.length ? `<details><summary>逐步追蹤</summary><ol>${q.trace.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>` : ""}
+          ${concept ? `<details><summary>相關觀念：${esc(concept.title)}</summary>${noteBody(concept)}</details>` : ""}
+          ${requeued ? `<p class="small muted">這題過幾題會再出一次。</p>` : ""}
+        </div>
+        <div class="actions">
+          <button class="btn primary" id="next">下一題 →</button>
+          ${ok ? `<button class="btn ghost" id="guess">其實是猜的</button>` : ""}
+        </div>`;
+      const nx = document.getElementById("next");
+      nx.focus({ preventScroll: true });
+      nx.addEventListener("click", next);
+      const g = document.getElementById("guess");
+      if (g) g.addEventListener("click", () => { grade(q.id, true, true); S.q[q.id].seen--; save(); g.disabled = true; g.textContent = "已改成「明天再考」"; });
+    };
+    const next = () => { sess.i++; cleanup(); showQuestion(sess); };
+    btns.forEach(b => b.addEventListener("click", () => answer(b)));
+    const onKey = e => {
+      if (e.target.closest("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toUpperCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
+      if (!answered && idx >= 0 && k.length === 1) { e.preventDefault(); answer(btns[idx]); }
+      else if (answered && (e.key === "Enter" || e.key === " ") && document.activeElement?.id !== "guess") { e.preventDefault(); next(); }
+    };
+    const cleanup = () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    window.addEventListener("hashchange", cleanup, { once: true });
+  }
+
+  function conceptMatches(c, q) {
+    // 以觀念卡標題裡的程式關鍵字比對題目；比對不到就不顯示，避免硬塞無關的卡
+    const words = (c.title.match(/[A-Za-z_@.][\w.@]{2,}/g) || []).map(w => w.replace(/^[.@]/, "").toLowerCase());
+    const hay = (q.q + " " + q.code).toLowerCase();
+    return words.some(w => hay.includes(w));
+  }
+
+  function showSummary(sess) {
+    const wrong = [...new Set(sess.wrongIds)];
+    render(`
+      <section class="card">
+        <h1>這輪完成</h1>
+        <p class="sub">作答 ${sess.done} 次，答對 ${sess.right} 次（重出的題目也算一次）。</p>
+        ${wrong.length ? `<h2>這輪答錯過的 ${wrong.length} 題</h2>${wrong.map(id => mistakeRow(qById[id])).join("")}` : `<p>這輪全對，明天到期的題目會再回來。</p>`}
+        <div class="actions"><a class="btn primary" href="#/study/daily">再來 20 題</a><a class="btn" href="#/">回首頁</a></div>
+      </section>`, sess.tab);
+  }
+
+  // ---------- mock exam ----------
+  function viewExamSetup() {
+    const hist = S.exams.slice(-5).reverse();
+    render(`
+      <h1>模擬考</h1>
+      <p class="sub">仿正式考試：限時、交卷前不給答案。題目一半來自 W8–W11 新範圍、一半來自 W1–W5，交卷後答錯的題目自動排進複習。</p>
+      <section class="card">
+        <div class="group-label" style="margin-top:0">題數與時間</div>
+        <div class="choice" role="radiogroup">
+          <label><input type="radio" name="n" value="20"> 20 題・17 分鐘</label>
+          <label><input type="radio" name="n" value="40" checked> 40 題・34 分鐘</label>
+          <label><input type="radio" name="n" value="60"> 60 題・50 分鐘</label>
+        </div>
+        <div class="actions"><button class="btn primary big" id="go">開始作答</button></div>
+      </section>
+      ${hist.length ? `<h2>最近成績</h2><div class="card"><table class="breakdown"><tbody>${hist.map(h => `<tr><td>${new Date(h.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td><td class="n">${h.score} / ${h.total}</td><td class="n">${Math.round(h.score / h.total * 100)}%</td></tr>`).join("")}</tbody></table></div>` : ""}
+    `, "exam");
+    document.getElementById("go").addEventListener("click", () => {
+      const n = +$app.querySelector("input[name=n]:checked").value;
+      startExam(n);
+    });
+  }
+
+  function pickExam(n) {
+    const half = Math.round(n / 2);
+    const from = (set, k) => {
+      const topics = BANK.topics.filter(t => set.has(t.id) === true);
+      const per = Math.floor(k / topics.length), extra = k - per * topics.length;
+      return shuffle(topics).flatMap((t, i) => shuffle(BANK.questions.filter(q => q.topic === t.id)).slice(0, per + (i < extra ? 1 : 0)));
+    };
+    const neu = from(NEW_TOPICS, half);
+    const oldSet = new Set(BANK.topics.map(t => t.id).filter(id => !NEW_TOPICS.has(id)));
+    return shuffle(neu.concat(from(oldSet, n - neu.length)));
+  }
+
+  function startExam(n) {
+    const qs = pickExam(n);
+    const ex = { qs, orders: qs.map(() => shuffle([0, 1, 2, 3])), picks: qs.map(() => null), i: 0, end: Date.now() + Math.round(n * 50 / 60) * 60e3 };
+    let timer;
+    const tick = () => {
+      const left = Math.max(0, ex.end - Date.now()), el = document.getElementById("timer");
+      if (el) { el.textContent = `${String(Math.floor(left / 60e3)).padStart(2, "0")}:${String(Math.floor(left / 1e3) % 60).padStart(2, "0")}`; el.classList.toggle("low", left < 5 * 60e3); }
+      if (!left) finish();
+    };
+    const onKey = e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key.toUpperCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
+      if (idx >= 0 && k.length === 1) { e.preventDefault(); ex.picks[ex.i] = ex.orders[ex.i][idx]; draw(); }
+      else if (e.key === "ArrowRight") { if (ex.i < qs.length - 1) { ex.i++; draw(); } }
+      else if (e.key === "ArrowLeft") { if (ex.i > 0) { ex.i--; draw(); } }
+    };
+    const stop = () => { clearInterval(timer); document.removeEventListener("keydown", onKey); window.removeEventListener("hashchange", leave); };
+    const leave = () => stop();
+    function draw() {
+      const q = qs[ex.i], order = ex.orders[ex.i], answered = ex.picks.filter(p => p !== null).length;
+      render(`
+        <div class="row"><b>模擬考</b><span class="spacer"></span><span class="timer" id="timer" aria-live="off">--:--</span><button class="btn" id="submit">交卷（${answered}/${qs.length}）</button></div>
+        <div class="progress" aria-hidden="true"><i style="width:${answered / qs.length * 100}%"></i></div>
+        <article class="card">
+          <div class="qhead"><span class="chip">第 ${ex.i + 1} 題</span><span class="chip">${esc(topicById[q.topic].name)}</span></div>
+          <div class="qtext">${esc(q.q)}</div>
+          ${codeBlock(q.code)}
+          <div class="opts">${order.map((oi, k) => `<button class="opt ${ex.picks[ex.i] === oi ? "picked" : ""}" data-oi="${oi}" aria-pressed="${ex.picks[ex.i] === oi}"><span class="k">${LETTERS[k]}</span><span class="v ${isMono(q.opts[oi]) ? "mono" : ""}">${esc(q.opts[oi])}</span></button>`).join("")}</div>
+          <div class="actions"><button class="btn" id="prev" ${ex.i ? "" : "disabled"}>← 上一題</button><span class="spacer"></span><button class="btn primary" id="nxt" ${ex.i < qs.length - 1 ? "" : "disabled"}>下一題 →</button></div>
+        </article>
+        <div class="grid-nav" aria-label="題號">${qs.map((_, k) => `<button data-go="${k}" class="${ex.picks[k] !== null ? "done" : ""} ${k === ex.i ? "cur" : ""}" aria-label="第 ${k + 1} 題${ex.picks[k] !== null ? "，已作答" : ""}">${k + 1}</button>`).join("")}</div>
+        <p class="hint keys"><kbd>1</kbd>–<kbd>4</kbd> 選答，<kbd>←</kbd> <kbd>→</kbd> 換題</p>
+      `, "exam");
+      tick();
+      $app.querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => { ex.picks[ex.i] = +b.dataset.oi; if (ex.i < qs.length - 1) ex.i++; draw(); }));
+      $app.querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => { ex.i = +b.dataset.go; draw(); }));
+      document.getElementById("prev").addEventListener("click", () => { ex.i--; draw(); });
+      document.getElementById("nxt").addEventListener("click", () => { ex.i++; draw(); });
+      document.getElementById("submit").addEventListener("click", () => {
+        const blank = ex.picks.filter(p => p === null).length;
+        if (!blank || confirm(`還有 ${blank} 題沒作答，確定交卷？`)) finish();
+      });
     }
-  });
-});
+    function finish() {
+      stop();
+      let score = 0;
+      const per = {};
+      qs.forEach((q, k) => {
+        const ok = ex.picks[k] === q.ans;
+        if (ok) score++;
+        grade(q.id, ok, false); // 空白也算錯
+        (per[q.topic] = per[q.topic] || { r: 0, n: 0 }).n++; if (ok) per[q.topic].r++;
+      });
+      S.exams.push({ at: Date.now(), score, total: qs.length }); save();
+      const wrong = qs.filter((q, k) => ex.picks[k] !== q.ans);
+      render(`
+        <section class="card">
+          <div class="row"><div><div class="score">${score}<span class="muted" style="font-size:24px"> / ${qs.length}</span></div><p class="sub">${Math.round(score / qs.length * 100)}%・答錯與空白的題目已排進複習</p></div></div>
+          <table class="breakdown"><thead><tr><th>主題</th><th class="n">答對</th></tr></thead><tbody>
+            ${Object.entries(per).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n).map(([t, v]) => `<tr><td>${esc(topicById[t].name)}</td><td class="n">${v.r} / ${v.n}</td></tr>`).join("")}
+          </tbody></table>
+          ${wrong.length ? `<h2>錯題檢討（${wrong.length}）</h2>${wrong.map(q => mistakeRow(q, ex.picks[qs.indexOf(q)])).join("")}` : ""}
+          <div class="actions"><a class="btn primary" href="#/study/mistakes">馬上重練錯題</a><a class="btn" href="#/exam">再考一次</a></div>
+        </section>`, "exam");
+    }
+    window.addEventListener("hashchange", leave);
+    document.addEventListener("keydown", onKey);
+    timer = setInterval(tick, 1000);
+    draw();
+  }
 
+  function mistakeRow(q, pick) {
+    return `<details class="mistake"><summary><span class="q">${esc(q.q)}</span> <span class="chip">${esc(topicById[q.topic].name)}</span></summary>
+      ${codeBlock(q.code)}
+      ${pick !== undefined && pick !== null ? `<p>你選：<span class="v mono">${esc(q.opts[pick])}</span></p>` : pick === null ? `<p class="muted">沒作答</p>` : ""}
+      <p><b>正解：</b><span class="${isMono(q.opts[q.ans]) ? "mono" : ""}" style="white-space:pre-wrap">${esc(q.opts[q.ans])}</span></p>
+      <p class="muted">${esc(q.exp)}</p></details>`;
+  }
+
+  // ---------- notes ----------
+  function noteBody(c) {
+    return `${c.points && c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${codeBlock(c.code || "")}${c.tip ? `<div class="tip">${esc(c.tip)}</div>` : ""}`;
+  }
+  function viewNotes(filter = "all", query = "") {
+    const list = BANK.concepts.filter(c => (filter === "all" || c.topic === filter) &&
+      (!query || (c.title + c.points.join("") + (c.code || "") + (c.tip || "")).toLowerCase().includes(query.toLowerCase())));
+    const order = BANK.topics.map(t => t.id);
+    list.sort((a, b) => order.indexOf(a.topic) - order.indexOf(b.topic));
+    render(`
+      <h1>觀念卡</h1>
+      <p class="sub">考前掃一遍用。每張卡最後一行是口訣。</p>
+      <input class="search" id="q" type="search" placeholder="搜尋：super、select_one、預設參數…" value="${esc(query)}" aria-label="搜尋觀念卡">
+      <div class="filterbar" role="group" aria-label="篩選主題">
+        <button data-f="all" aria-pressed="${filter === "all"}">全部</button>
+        ${BANK.topics.map(t => `<button data-f="${t.id}" aria-pressed="${filter === t.id}">${esc(t.name.split("：")[0].split("・")[0])}</button>`).join("")}
+      </div>
+      ${list.length ? list.map(c => `<article class="card note"><div class="qhead"><span class="chip">${esc(topicById[c.topic].name)}</span></div><h3>${esc(c.title)}</h3>${noteBody(c)}</article>`).join("") : `<div class="empty">找不到符合的觀念卡</div>`}
+    `, "notes");
+    const input = document.getElementById("q");
+    input.addEventListener("input", () => { const pos = input.selectionStart; viewNotes(filter, input.value); const i2 = document.getElementById("q"); i2.focus(); i2.setSelectionRange(pos, pos); });
+    $app.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => viewNotes(b.dataset.f, input.value)));
+  }
+
+  // ---------- mistakes ----------
+  function mistakeList() {
+    return BANK.questions.filter(q => { const r = S.q[q.id]; return r && r.wrong && r.box <= 2; })
+      .sort((a, b) => S.q[b.id].wrong - S.q[a.id].wrong);
+  }
+  function viewMistakes() {
+    const list = mistakeList();
+    render(`
+      <h1>錯題本</h1>
+      <p class="sub">答錯過、還沒連續答對兩次的題目。答對兩次以上就會自動畢業。</p>
+      ${list.length ? `<div class="actions" style="margin-top:0"><a class="btn primary" href="#/study/mistakes">重練全部 ${list.length} 題</a></div>
+        <div class="card" style="margin-top:14px">${list.map(q => mistakeRow(q).replace("</summary>", ` <span class="small muted">錯 ${S.q[q.id].wrong} 次</span></summary>`)).join("")}</div>`
+        : `<div class="empty"><p>目前沒有錯題。</p><a class="btn primary" href="#/study/daily">去做今日複習</a></div>`}
+    `, "mistakes");
+  }
+
+  // ---------- export / import / reset ----------
+  function footerTools() {
+    return `<footer class="tools"><button id="exp">匯出進度</button><button id="imp">匯入進度</button><button id="theme">切換深淺色</button><button id="reset">清除全部進度</button></footer>`;
+  }
+  function bindFooter() {
+    document.getElementById("exp").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(S)], { type: "application/json" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `pws-exam2-progress-${new Date().toISOString().slice(0, 10)}.json`; a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+    document.getElementById("imp").addEventListener("click", () => {
+      const f = document.createElement("input"); f.type = "file"; f.accept = "application/json,.json";
+      f.addEventListener("change", async () => {
+        try {
+          const d = JSON.parse(await f.files[0].text());
+          if (!d || typeof d.q !== "object" || !Array.isArray(d.exams)) throw new Error("格式不符");
+          // 合併：同一題保留做得比較多的那份紀錄
+          for (const [id, r] of Object.entries(d.q)) if (qById[id] && (!S.q[id] || (r.seen || 0) > S.q[id].seen)) S.q[id] = r;
+          S.exams = S.exams.concat(d.exams).sort((a, b) => a.at - b.at).filter((e, i, arr) => !i || e.at !== arr[i - 1].at);
+          save(); toast("已匯入並合併進度"); route();
+        } catch (e) { toast("匯入失敗：" + e.message); }
+      });
+      f.click();
+    });
+    document.getElementById("theme").addEventListener("click", () => {
+      const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = cur === "dark" ? "light" : "dark";
+      try { localStorage.setItem(KEY + ":theme", document.documentElement.dataset.theme); } catch { }
+    });
+    document.getElementById("reset").addEventListener("click", () => {
+      if (confirm("清除這台裝置上的所有作答紀錄與模擬考成績？無法復原，建議先匯出。")) { S = { q: {}, exams: [] }; save(); route(); }
+    });
+  }
+  try { const th = localStorage.getItem(KEY + ":theme"); if (th) document.documentElement.dataset.theme = th; } catch { }
+
+  // ---------- router ----------
+  function route() {
+    const [, page, arg] = (location.hash || "#/").split("/");
+    if (page === "study") {
+      if (arg === "daily") return startSession(dailyQueue(), "今日複習", "home");
+      if (arg === "mistakes") return startSession(shuffle(mistakeList()).slice(0, 25), "錯題重練", "mistakes");
+      if (topicById[arg]) return startSession(topicQueue(arg), topicById[arg].name, "topics");
+    }
+    if (page === "topics") return viewTopics();
+    if (page === "exam") return viewExamSetup();
+    if (page === "notes") return viewNotes();
+    if (page === "mistakes") return viewMistakes();
+    viewHome();
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
