@@ -11,14 +11,14 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "src"
 
 TOPICS = [
-    # id, short name, scope, exam-1 scope?
-    ("io", "輸出入・型態・運算子", "W1–W5"),
-    ("str", "字串・切片・ASCII", "W1–W5"),
-    ("list", "串列・別名與複製・排序", "W1–W5"),
-    ("loop", "迴圈・巢狀・break/continue", "W1–W5"),
-    ("func", "函式・預設參數・作用域", "W1–W5"),
-    ("tools", "zip・enumerate・推導式・例外・檔案", "W1–W5"),
-    ("class", "類別與物件", "W8 / W11"),
+    # id, 章節標題, 週次（依課程影片清單 W1–W5 與 W8/W11 投影片）；排列順序＝畫面上的順序
+    ("io", "輸出入・型態・運算子", "W1–W2"),
+    ("str", "字串・切片・ASCII", "W1・W3"),
+    ("loop", "條件・迴圈・巢狀・break/continue", "W2"),
+    ("list", "串列・別名與複製・排序", "W2–W3"),
+    ("func", "函式・預設參數・作用域・遞迴", "W3–W4"),
+    ("tools", "字典・zip・enumerate・推導式・例外・檔案", "W4–W5"),
+    ("class", "類別與物件", "W8"),
     ("encap", "封裝：property・classmethod・staticmethod", "W11"),
     ("inherit", "繼承・覆寫・super・多型", "W11"),
     ("http", "網路運作：網址・請求・狀態碼", "W11"),

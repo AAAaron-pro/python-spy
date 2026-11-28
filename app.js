@@ -86,7 +86,7 @@
   function dailyQueue(n = 20) {
     const now = Date.now(), qs = BANK.questions;
     const due = shuffle(qs.filter(q => { const r = S.q[q.id]; return r && r.seen && r.due <= now; })).sort((a, b) => S.q[a.id].box - S.q[b.id].box);
-    // 新題：從精熟度最低的主題輪流抽，新範圍（W8–W11）加倍權重
+    // 新題：從精熟度最低的主題輪流抽，W8、W11 主題加倍權重
     const fresh = [];
     const byTopic = BANK.topics.map(t => ({ t, list: shuffle(qs.filter(q => q.topic === t.id && !(S.q[q.id] && S.q[q.id].seen))).sort((a, b) => a.level - b.level) }))
       .filter(x => x.list.length)
@@ -112,7 +112,7 @@
       <section class="card hero">
         <div>
           <h1>今天先做 20 題</h1>
-          <p class="sub">${due ? `有 <b>${due}</b> 題到了該複習的時間，會優先出；` : ""}其餘從你最不熟的主題抽新題，第 8、11 週新範圍出現機率加倍。答錯的題目 10 分鐘內會在同一輪再出一次。</p>
+          <p class="sub">${due ? `有 <b>${due}</b> 題到了該複習的時間，會優先出；` : ""}其餘從你最不熟的主題抽新題，第 8、11 週的題目出現機率加倍。答錯的題目 10 分鐘內會在同一輪再出一次。</p>
           <div class="row">
             <a class="btn primary big" href="#/study/daily">開始今日複習</a>
             <a class="btn ghost" href="#/exam">模擬考</a>
@@ -142,9 +142,7 @@
         <span class="meta"><span>${t.scope}</span><span>${c.m}/${c.total} 精熟${c.w ? `・${c.w} 錯` : ""}</span></span>
       </button>`;
     };
-    const old = BANK.topics.filter(t => !NEW_TOPICS.has(t.id)), neu = BANK.topics.filter(t => NEW_TOPICS.has(t.id));
-    return `<div class="group-label">EXAM 2 新範圍・W8–W11</div><div class="topics">${neu.map(tile).join("")}</div>
-            <div class="group-label">EXAM 1 範圍・W1–W5（照樣會考）</div><div class="topics">${old.map(tile).join("")}</div>`;
+    return `<div class="group-label">依週次 W1–W11</div><div class="topics">${BANK.topics.map(tile).join("")}</div>`;
   }
   function bindTopicGrid() {
     $app.querySelectorAll("[data-topic]").forEach(b => b.addEventListener("click", () => { location.hash = `#/study/${b.dataset.topic}`; }));
@@ -256,7 +254,7 @@
     const hist = S.exams.slice(-5).reverse();
     render(`
       <h1>模擬考</h1>
-      <p class="sub">仿正式考試：限時、交卷前不給答案。題目一半來自 W8–W11 新範圍、一半來自 W1–W5，交卷後答錯的題目自動排進複習。</p>
+      <p class="sub">仿正式考試：限時、交卷前不給答案。題目涵蓋 W1–W11 全部主題（W1–W5 與 W8–W11 各半），交卷後答錯的題目自動排進複習。</p>
       <section class="card">
         <div class="group-label" style="margin-top:0">題數與時間</div>
         <div class="choice" role="radiogroup">
