@@ -68,7 +68,7 @@
       root.querySelector(".viz-heap").innerHTML = ids.length
         ? `<div class="hh">物件（編號相同＝同一個物件）</div>` + ids.map(n => objHtml(n, s.heap[n], p && JSON.stringify(p.heap[n]) !== JSON.stringify(s.heap[n]))).join("")
         : "";
-      root.querySelector(".viz-cap").innerHTML = s.err ? `<b class="err">${esc(s.err)}</b>` : s.cap ? esc(s.cap) : `<span class="muted">執行第 ${s.line} 行</span>`;
+      root.querySelector(".viz-cap").innerHTML = s.err ? `<b class="err">${esc(s.err)}</b>` : s.cap ? window.Emph(s.cap) : `<span class="muted">執行第 ${s.line} 行</span>`;
       root.querySelector(".viz-out").textContent = s.out || " ";
       root.querySelector(".viz-n").textContent = `${i + 1} / ${steps.length}`;
       range.value = i;

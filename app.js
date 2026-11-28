@@ -75,6 +75,26 @@
     return out.split("\n").map(l => `<span class="ln">${l}</span>`).join("");
   }
   window.PyHL = highlight;
+  // 重點自動粗體：**標記**、「引號內的詞」、程式碼片段（函式呼叫、self.x、max_hp、@property、關鍵字、'字串'）
+  const KW = "None|True|False|self|cls|super|return|break|continue|for|while|if|elif|else|def|class|import|try|except|lambda|global|setter|getter|property|classmethod|staticmethod|GET|POST|API|JSON|DOM|HTML|CSS|cookie|Cookie|Set-Cookie|User-Agent|Content-Type|robots\.txt|MRO|is-a|has-a";
+  const EMPH = new RegExp(String.raw`\*\*(.+?)\*\*|「([^」\n]{1,40})」|([A-Za-z_@][\w.@]*\([^()\s，。、]*\)|@[A-Za-z_][\w.]*|[A-Za-z_]+_[\w.]*|(?<!\w)_[A-Za-z]\w*|[A-Za-z_]\w*\.[A-Za-z_]\w*(?:\[[^\]\s]*\])?|\b(?:${KW})\b|\b\dxx\b|'[^'\n]{1,24}'|"[^"\n]{1,24}")`, "g");
+  function emph(text, lead) {
+    text = String(text).replace(/^考前\s*\d+\s*秒錦囊[：:]\s*/, "");
+    let pre = "";
+    if (lead === true) { const m = /^([^：:，。]{2,14})[：:]/.exec(text); if (m) { pre = `<b>${esc(m[1])}</b>${esc(text[m[1].length])}`; text = text.slice(m[0].length); } }
+    let out = "", last = 0, m;
+    EMPH.lastIndex = 0;
+    while ((m = EMPH.exec(text))) {
+      out += esc(text.slice(last, m.index));
+      out += m[1] ? `<b>${esc(m[1])}</b>` : m[2] ? `「<b>${esc(m[2])}</b>」` : `<b class="code">${esc(m[3])}</b>`;
+      last = EMPH.lastIndex;
+    }
+    out = pre + out + esc(text.slice(last));
+    // 口訣裡沒有可標的詞時，把第一個短句整段加粗
+    if (lead === "tip" && !out.includes("<b")) out = out.replace(/^([^，；！。,]{2,24})/, "<b>$1</b>");
+    return out;
+  }
+  window.Emph = emph;
   const codeBlock = code => code && code.trim() ? `<pre class="code" aria-label="程式碼">${highlight(code.replace(/\s+$/, ""))}</pre>` : "";
   const isMono = s => /[()[\]{}=_'"]|\n|^\s*[\d\-.,\s]+$|^[A-Za-z]+Error/.test(s) && !/[一-鿿]{4,}/.test(s);
 
@@ -204,8 +224,8 @@
       document.getElementById("fb").innerHTML = `
         <div class="feedback ${ok ? "ok" : "no"}">
           <div class="verdict">${ok ? "答對" : `答錯，正解是 ${LETTERS[order.indexOf(q.ans)]}`}</div>
-          <p>${esc(q.exp)}</p>
-          ${q.trace && q.trace.length ? `<details><summary>逐步追蹤</summary><ol>${q.trace.map(s => `<li>${esc(s)}</li>`).join("")}</ol></details>` : ""}
+          <p>${emph(q.exp)}</p>
+          ${q.trace && q.trace.length ? `<details><summary>逐步追蹤</summary><ol>${q.trace.map(s => `<li>${emph(s)}</li>`).join("")}</ol></details>` : ""}
           ${concept ? `<details><summary>相關觀念：${esc(concept.title)}</summary>${noteBody(concept)}</details>` : ""}
           ${requeued ? `<p class="small muted">這題過幾題會再出一次。</p>` : ""}
         </div>
@@ -361,12 +381,12 @@
       ${codeBlock(q.code)}
       ${pick !== undefined && pick !== null ? `<p>你選：<span class="v mono">${esc(q.opts[pick])}</span></p>` : pick === null ? `<p class="muted">沒作答</p>` : ""}
       <p><b>正解：</b><span class="${isMono(q.opts[q.ans]) ? "mono" : ""}" style="white-space:pre-wrap">${esc(q.opts[q.ans])}</span></p>
-      <p class="muted">${esc(q.exp)}</p></details>`;
+      <p class="muted">${emph(q.exp)}</p></details>`;
   }
 
   // ---------- notes ----------
   function noteBody(c) {
-    return `${c.points && c.points.length ? `<ul>${c.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${codeBlock(c.code || "")}${c.tip ? `<div class="tip">${esc(c.tip)}</div>` : ""}`;
+    return `${c.points && c.points.length ? `<ul>${c.points.map(p => `<li>${emph(p, true)}</li>`).join("")}</ul>` : ""}${codeBlock(c.code || "")}${c.tip ? `<div class="tip">${emph(c.tip, "tip")}</div>` : ""}`;
   }
   const shortName = t => t.name.split("：")[0].split("・").slice(0, 2).join("・");
   function viewNotes(topic, query = "") {
@@ -377,7 +397,7 @@
     const card = c => `<article class="card note">
         ${q ? `<div class="qhead"><span class="chip">${esc(topicById[c.topic].name)}</span></div>` : ""}
         <h3>${esc(c.title)}</h3>
-        <div class="tip">${esc(c.tip || c.points[0] || "")}</div>
+        <div class="tip">${emph(c.tip || c.points[0] || "", "tip")}</div>
         <details><summary>展開重點與範例</summary>${noteBody({ ...c, tip: "" })}</details></article>`;
     if (q) {
       const hits = BANK.concepts.filter(c => (c.title + c.points.join("") + (c.code || "") + (c.tip || "")).toLowerCase().includes(q));
@@ -397,7 +417,7 @@
       ${demos.length ? `<div class="sec-h">看它怎麼跑 <span class="muted small">按「播放」或用 ← → 一步步看，程式真的執行過</span></div>
         <div class="chips demo-tabs" role="tablist">${demos.map((d, k) => `<button role="tab" data-d="${d.id}" aria-selected="${k === 0}">${esc(d.title)}</button>`).join("")}</div>
         <div id="player"></div>` : ""}
-      ${labs.length ? `<div class="sec-h">自己動手玩</div><div id="labs"></div>` : ""}
+      ${labs.length ? `<div class="sec-h">自己試試看</div><div id="labs"></div>` : ""}
       ${cards.length ? `<div class="sec-h">重點卡 <span class="muted small">先看口訣，不懂再展開</span></div>${cards.map(card).join("")}` : ""}
       <div class="actions"><a class="btn primary" href="#/study/${topic}">練這個主題的題目</a></div>
     `, "notes");
