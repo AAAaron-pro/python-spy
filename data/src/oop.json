@@ -3,7 +3,6 @@
   {
    "id": "class_01",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\na = Pokemon(\"伊布\", 55)\nb = Pokemon(\"胖丁\", 115)\na.hp = a.hp - 20\nprint(a.hp, b.hp)",
    "opts": [
@@ -14,12 +13,12 @@
    ],
    "ans": 0,
    "exp": "a 和 b 是同一個類別建立的兩個實例，self.hp 是實例屬性，每隻各自一份。修改 a.hp 不會影響 b.hp，所以 b 仍是 115。以為兩隻共用 HP 就會選錯。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_02",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\np = Pokemon(\"可達鴨\", 100)\np.take_damage(30)\np.heal(50)\nprint(p.hp)\np.take_damage(150)\nprint(p.hp)",
    "opts": [
@@ -30,12 +29,12 @@
    ],
    "ans": 3,
    "exp": "100 − 30 = 70，回血 70 + 50 = 120，但 min(120, 100) 把它壓回最大值 100。之後 100 − 150 = −50，max(−50, 0) 讓 HP 停在 0。忘了 min / max 的上下限就會選到 120 或負數。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_03",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n\n    def __str__(self):\n        return f\"{self.name}({self.ptype}) HP {self.hp}/{self.max_hp}\"\n\np = Pokemon(\"卡比獸\", \"一般\", 160)\np.hp -= 40\nprint(p)",
    "opts": [
@@ -46,12 +45,12 @@
    ],
    "ans": 2,
    "exp": "print(物件) 會呼叫 __str__，用它回傳的字串當作輸出。max_hp 只在 __init__ 設定一次，之後 hp 改成 120 也不會連動 max_hp，所以是 120/160。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_04",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def heal(self, amount):\n        self.hp += amount\n\np = Pokemon(\"喵喵\", 40)\np.heal(5)\nPokemon.heal(p, 10)\nprint(p.hp)",
    "opts": [
@@ -62,12 +61,12 @@
    ],
    "ans": 0,
    "exp": "p.heal(5) 等於 Pokemon.heal(p, 5)：Python 會把點前方的物件自動當成 self 傳進去。所以 Pokemon.heal(p, 10) 是合法寫法，self 就是 p，兩次共回 15，40 + 15 = 55。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_05",
    "topic": "class",
-   "level": 1,
    "q": "呼叫 squirtle.heal(10) 時，heal 方法裡的 self 指的是什麼？",
    "code": "",
    "opts": [
@@ -78,12 +77,12 @@
    ],
    "ans": 3,
    "exp": "self 是點前方的物件，由 Python 自動傳入第一個參數，所以 squirtle.heal(10) 等於 Pokemon.heal(squirtle, 10)。10 是第二個參數 amount；第一個參數是類別本身的是 @classmethod 的 cls。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "class_06",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    beats = {\"火\": \"草\", \"草\": \"水\", \"水\": \"火\"}\n\n    def __init__(self, name, ptype):\n        self.name = name\n        self.ptype = ptype\n\na = Pokemon(\"火球鼠\", \"火\")\nb = Pokemon(\"小鋸鱷\", \"水\")\nprint(a.beats[b.ptype])\nprint(a.beats is b.beats)",
    "opts": [
@@ -94,12 +93,12 @@
    ],
    "ans": 0,
    "exp": "beats 寫在 class 內、方法之外，是類別屬性，所有實例共用同一份，所以 a.beats is b.beats 是 True。b.ptype 是 \"水\"，beats[\"水\"] 是 \"火\"（水剋火）。拿 a.ptype 去查才會得到 \"草\"。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_07",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    beats = {\"電\": \"水\"}\n\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\np = Pokemon(\"皮丘\", 60)\nprint(\"beats\" in vars(p), \"hp\" in vars(p))\nprint(len(vars(p)))",
    "opts": [
@@ -110,12 +109,12 @@
    ],
    "ans": 1,
    "exp": "vars(物件) 只列出物件本身的屬性，也就是 __init__ 裡 self.x = ... 設定的 name 和 hp，共 2 個。beats 屬於類別，不在實例的 vars 裡；p.beats 讀得到，是因為實例找不到時會改到類別中查找。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_08",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    level_cap = 50\n\n    def __init__(self, name):\n        self.name = name\n\na = Pokemon(\"波波\")\nb = Pokemon(\"小拉達\")\na.level_cap = 70\nPokemon.level_cap = 60\nprint(a.level_cap, b.level_cap, Pokemon.level_cap)",
    "opts": [
@@ -126,12 +125,12 @@
    ],
    "ans": 2,
    "exp": "a.level_cap = 70 是在 a 身上新增一個實例屬性，不會改到類別。Pokemon.level_cap = 60 才是改類別屬性。讀 a.level_cap 先找到 a 自己的 70；b 本身沒有，改查類別得到 60。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "class_09",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    beats = {\"火\": \"草\"}\n\n    def __init__(self, name, ptype):\n        self.name = name\n        self.ptype = ptype\n\na = Pokemon(\"小火馬\", \"火\")\nb = Pokemon(\"走路草\", \"草\")\na.beats[\"水\"] = \"火\"\nprint(len(b.beats), \"beats\" in vars(a))",
    "opts": [
@@ -142,12 +141,12 @@
    ],
    "ans": 0,
    "exp": "a.beats[\"水\"] = \"火\" 是先讀到類別的那個字典再修改內容，沒有替 a 建立新屬性。字典只有一份，所以 b.beats 也變成 2 個鍵，而 vars(a) 裡仍然沒有 beats。注意和 a.beats = {...}（整個重新賦值）不同。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "class_10",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    beats = {\"火\": \"草\", \"草\": \"水\", \"水\": \"火\", \"電\": \"水\"}\n\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.atk = atk\n\n    def attack(self, other):\n        damage = self.atk\n        if self.beats.get(self.ptype) == other.ptype:\n            damage = damage * 2\n        other.hp -= damage\n        print(self.name, \"->\", other.name, damage)\n\na = Pokemon(\"菊草葉\", \"草\", 90, 30)\nb = Pokemon(\"小鋸鱷\", \"水\", 100, 40)\na.attack(b)\nb.attack(a)\nprint(a.hp, b.hp)",
    "opts": [
@@ -158,12 +157,12 @@
    ],
    "ans": 3,
    "exp": "a 攻擊時 beats.get(\"草\") 是 \"水\"，等於 b 的系別，傷害加倍為 60。b 攻擊時 beats.get(\"水\") 是 \"火\"，不等於 \"草\"，不加倍，傷害 40。最後 a 剩 90 − 40 = 50，b 剩 100 − 60 = 40。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "class_11",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def roar():\n        print(\"吼！\")\n\np = Pokemon(\"卡比獸\")\np.roar()",
    "opts": [
@@ -174,12 +173,12 @@
    ],
    "ans": 1,
    "exp": "p.roar() 等於 Pokemon.roar(p)，Python 會自動把 p 當第一個參數傳入。roar 定義時沒寫 self，一個參數都不收，因此發生 TypeError。方法的第一個參數一定要留給 self。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "class_12",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        hp = hp\n\np = Pokemon(\"胖丁\", 115)\nprint(p.name)\nprint(p.hp)",
    "opts": [
@@ -190,12 +189,12 @@
    ],
    "ans": 1,
    "exp": "hp = hp 只是把區域變數指定給自己，函式結束就消失，沒有存進物件。要寫 self.hp = hp 才會成為實例屬性。第一行 p.name 正常印出，讀 p.hp 時才發生 AttributeError。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "class_13",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nclass Trainer:\n    def __init__(self, name):\n        self.name = name\n        self.team = []\n\n    def add(self, pokemon):\n        self.team.append(pokemon)\n\n    def total_hp(self):\n        return sum(p.hp for p in self.team)\n\nmisty = Trainer(\"小霞\")\nmisty.add(Pokemon(\"海星星\", 30))\nmisty.add(Pokemon(\"寶石海星\", 60))\nprint(len(misty.team), misty.total_hp())",
    "opts": [
@@ -206,12 +205,12 @@
    ],
    "ans": 0,
    "exp": "Trainer 的 team 串列裡存的是 Pokemon 物件，訓練家擁有寶可夢，這是組合（has-a）。add 兩次後 team 有 2 隻，total_hp 把每隻的 hp 加總：30 + 60 = 90。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_14",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nclass Trainer:\n    def __init__(self, name):\n        self.name = name\n        self.team = []\n\n    def add(self, pokemon):\n        self.team.append(pokemon)\n\neevee = Pokemon(\"伊布\", 55)\nash = Trainer(\"小智\")\ngary = Trainer(\"小茂\")\nash.add(eevee)\ngary.add(eevee)\neevee.hp -= 15\nprint(ash.team[0].hp, gary.team[0].hp)\nprint(ash.team is gary.team)",
    "opts": [
@@ -222,12 +221,15 @@
    ],
    "ans": 2,
    "exp": "兩個訓練家的串列裡放的是同一個 eevee 物件（參照，不是複製），所以從哪邊讀 hp 都是 40。但 self.team = [] 寫在 __init__ 裡，每位訓練家各有一個新串列，兩個串列本身不是同一個，is 為 False。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "list"
+   ]
   },
   {
    "id": "class_15",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Trainer:\n    team = []\n\n    def __init__(self, name):\n        self.name = name\n\n    def add(self, p):\n        self.team.append(p)\n\na = Trainer(\"小剛\")\nb = Trainer(\"小霞\")\na.add(\"小拳石\")\nb.add(\"可達鴨\")\nprint(a.team)",
    "opts": [
@@ -238,12 +240,15 @@
    ],
    "ans": 0,
    "exp": "team = [] 寫在 class 內、方法之外，是類別屬性，所有訓練家共用同一個串列。self.team.append 修改的是那唯一的串列，所以兩個名字都進了同一個隊伍。投影片的 Trainer 把 self.team = [] 寫在 __init__ 裡，就是為了每人各一份。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "list"
+   ]
   },
   {
    "id": "class_16",
    "topic": "class",
-   "level": 1,
    "q": "關於類別（class）與實例（instance），下列敘述何者正確？",
    "code": "",
    "opts": [
@@ -254,12 +259,12 @@
    ],
    "ans": 1,
    "exp": "類別是設計圖，實例是依設計圖做出來的物件，可以建立任意多個。int 是類別，3、42 是它的實例。self.hp 是實例屬性，每個實例各自一份，共用的只有類別屬性。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "class_17",
    "topic": "class",
-   "level": 1,
    "q": "下列類別中，哪一個是「類別屬性」？",
    "code": "class Pokemon:\n    region = \"關都\"\n\n    def __init__(self, name):\n        self.name = name\n        self.level = 5",
    "opts": [
@@ -270,12 +275,12 @@
    ],
    "ans": 2,
    "exp": "寫在 class 內、方法之外的 region 是類別屬性，整個類別共用一份。name、level 是在 __init__ 裡以 self.x = ... 設定的實例屬性，即使 level 的值固定是 5，仍是每隻各自一份。self 只是參數名稱，不是屬性。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "class_18",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def is_alive(self):\n        return self.hp > 0\n\n    def attack(self, other):\n        other.take_damage(self.atk)\n\na = Pokemon(\"大岩蛇\", 80, 25)\nb = Pokemon(\"喇叭芽\", 50, 10)\nturn = 0\nwhile a.is_alive() and b.is_alive():\n    a.attack(b)\n    if b.is_alive():\n        b.attack(a)\n    turn += 1\nprint(turn, a.hp, b.hp)",
    "opts": [
@@ -286,12 +291,15 @@
    ],
    "ans": 3,
    "exp": "第 1 輪：b 剩 25，b 還活著所以反擊，a 剩 70。第 2 輪：b 剩 0，if b.is_alive() 不成立，不反擊。迴圈結束時 turn 是 2。以為倒下後還會反擊，就會算成 a 剩 60。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "loop"
+   ]
   },
   {
    "id": "class_19",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def __str__(self):\n        return self.name + \"!\"\n\nteam = [Pokemon(\"呆呆獸\", 90), Pokemon(\"呆殼獸\", 95)]\nfor p in team:\n    print(p, p.hp)",
    "opts": [
@@ -302,12 +310,12 @@
    ],
    "ans": 1,
    "exp": "print(p, p.hp) 有兩個引數：p 透過 __str__ 變成「名字!」，p.hp 是數字，兩者之間用預設的空格隔開。__str__ 只決定物件本身怎麼印，不會影響後面的 hp。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_20",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def heal(self, amount):\n        self.hp += amount\n\np = Pokemon(\"吉利蛋\", 250)\nPokemon.heal(p, 5)\nPokemon.heal(10)\nprint(p.hp)",
    "opts": [
@@ -318,12 +326,12 @@
    ],
    "ans": 3,
    "exp": "用類別呼叫方法時，Python 不會自動補 self，要自己傳入物件。Pokemon.heal(p, 5) 正確；Pokemon.heal(10) 只給一個引數，10 被當成 self，amount 沒有值，在執行內容之前就發生 TypeError。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 2
   },
   {
    "id": "class_21",
    "topic": "class",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, level=5):\n        self.name = name\n        self.level = level\n\n    def level_up(self):\n        self.level += 1\n\na = Pokemon(\"綠毛蟲\")\nb = Pokemon(\"鐵甲蛹\", 7)\na.level_up()\nb.level_up()\nb.level_up()\nprint(a.level, b.level)",
    "opts": [
@@ -334,12 +342,12 @@
    ],
    "ans": 2,
    "exp": "a 沒傳 level，使用預設值 5，升級一次變 6。b 傳入 7，升級兩次變 9。每個實例的 level 各自獨立，互不影響。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "class_22",
    "topic": "class",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def is_alive(self):\n        return self.hp > 0\n\n    def __str__(self):\n        return f\"{self.name}:{self.hp}\"\n\nclass Trainer:\n    def __init__(self, name):\n        self.name = name\n        self.team = []\n\n    def add(self, p):\n        self.team.append(p)\n\n    def alive_team(self):\n        return [str(p) for p in self.team if p.is_alive()]\n\nbrock = Trainer(\"小剛\")\nfor name, hp in [(\"小拳石\", 40), (\"大岩蛇\", 0), (\"隆隆石\", 55)]:\n    brock.add(Pokemon(name, hp))\nbrock.team[0].hp -= 40\nprint(brock.alive_team())",
    "opts": [
@@ -350,12 +358,373 @@
    ],
    "ans": 1,
    "exp": "team[0] 是小拳石物件，扣 40 後 hp 為 0。alive_team 只留下 is_alive() 為 True（hp > 0）的寶可夢，並用 str(p) 呼叫 __str__ 轉成字串。小拳石與大岩蛇都是 0，只剩隆隆石。",
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "tools",
+    "loop"
+   ]
+  },
+  {
+   "id": "class_n01",
+   "topic": "class",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        Pokemon.count += 1\n\na = Pokemon(\"小火龍\")\nb = Pokemon(\"傑尼龜\")\nc = Pokemon(\"妙蛙種子\")\nprint(Pokemon.count, a.count)",
+   "opts": [
+    "1 1",
+    "3 1",
+    "3 3",
+    "1 3"
+   ],
+   "ans": 2,
+   "exp": "count 是類別屬性，只有一份；__init__ 裡寫的是 Pokemon.count += 1，改的是類別本身，建立三隻就加三次。a.count 在實例上找不到 count，會往類別找，所以也讀到 3。以為每隻各自計數就會選 1。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n02",
+   "topic": "class",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp=50):\n        self.name = name\n        self.hp = hp\n\np = Pokemon(\"小磁怪\")\np.nickname = \"磁磁\"\nprint(p.hp, p.nickname, len(vars(p)))",
+   "opts": [
+    "50 磁磁 2",
+    "None 磁磁 3",
+    "AttributeError: 'Pokemon' object has no attribute 'nickname'",
+    "50 磁磁 3"
+   ],
+   "ans": 3,
+   "exp": "沒傳 hp 時用預設值 50。Python 的實例可以在 __init__ 之外再加新屬性，p.nickname = ... 會直接存進這個實例，所以 vars(p) 有 name、hp、nickname 三個鍵。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n03",
+   "topic": "class",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        print(\"建立\", name)\n        self.name = name\n\nprint(\"開始\")\na = Pokemon(\"小拳石\")\nb = a\nprint(b.name)",
+   "opts": [
+    "建立 小拳石\n開始\n小拳石",
+    "開始\n建立 小拳石\n建立 小拳石\n小拳石",
+    "開始\n建立 小拳石\n小拳石",
+    "開始\n小拳石"
+   ],
+   "ans": 2,
+   "exp": "定義 class 時不會執行 __init__，要等到 Pokemon(...) 建立實例才會自動執行一次。b = a 只是讓 b 指向同一個物件，不會再建立新實例，所以「建立」只印一次。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n04",
+   "topic": "class",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\na = Pokemon(\"百變怪\", 48)\nb = Pokemon(\"百變怪\", 48)\nc = a\nc.hp = 10\nprint(a == b, a is c, a.hp, b.hp)",
+   "opts": [
+    "False True 10 48",
+    "True True 10 48",
+    "False True 10 10",
+    "True False 48 48"
+   ],
+   "ans": 0,
+   "exp": "a 與 b 是兩次建立的不同實例，沒有自訂比較方法時 == 比的是「是不是同一個物件」，所以是 False。c = a 讓 c 與 a 指向同一個物件，改 c.hp 就是改 a.hp；b 是另一隻，仍是 48。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n05",
+   "topic": "class",
+   "diff": 2,
+   "mix": [
+    "func"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def heal(self, amount):\n        self.hp += amount\n\np = Pokemon(\"吉利蛋\", 100)\nresult = p.heal(20)\nprint(result, p.hp)",
+   "opts": [
+    "120 120",
+    "None 120",
+    "None 100",
+    "120 100"
+   ],
+   "ans": 1,
+   "exp": "heal 修改了 self.hp，但沒有 return，函式沒寫 return 就回傳 None，所以 result 是 None。物件本身已被修改，p.hp 變成 120。把「改屬性」和「回傳值」混為一談就會選 120 120。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n06",
+   "topic": "class",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.count += 1\n\na = Pokemon(\"小鋸鱷\")\nb = Pokemon(\"火球鼠\")\nprint(a.count, b.count, Pokemon.count)",
+   "opts": [
+    "1 2 2",
+    "2 2 2",
+    "0 0 0",
+    "1 1 0"
+   ],
+   "ans": 3,
+   "exp": "self.count += 1 等於 self.count = self.count + 1：右邊先從類別讀到 0，左邊卻是在實例上建立新的 count = 1。類別屬性 Pokemon.count 從頭到尾沒被改，仍是 0。要累計全體數量必須寫 Pokemon.count += 1。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n07",
+   "topic": "class",
+   "diff": 2,
+   "mix": [
+    "list"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nteam = [Pokemon(\"鬼斯\", 30), Pokemon(\"鬼斯通\", 45), Pokemon(\"耿鬼\", 60)]\nteam[0].hp += 40\nbest = sorted(team, key=lambda p: p.hp, reverse=True)\nprint([p.name for p in best][:2])",
+   "opts": [
+    "['耿鬼', '鬼斯通']",
+    "['鬼斯通', '鬼斯']",
+    "['鬼斯', '耿鬼']",
+    "['耿鬼', '鬼斯']"
+   ],
+   "ans": 2,
+   "exp": "team[0] 是鬼斯，HP 30 + 40 = 70。sorted 用 key=lambda p: p.hp 依 HP 排序，reverse=True 由大到小：鬼斯 70、耿鬼 60、鬼斯通 45，取前兩個名字。忘了 += 40 就會以為耿鬼第一。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n08",
+   "topic": "class",
+   "diff": 2,
+   "mix": [
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, ptype):\n        self.name = name\n        self.ptype = ptype\n\ndex = {}\nfor name, t in [(\"小火龍\", \"火\"), (\"傑尼龜\", \"水\"), (\"六尾\", \"火\")]:\n    dex[name] = Pokemon(name, t)\ndex[\"六尾\"].ptype = \"冰\"\nfire = [n for n, p in dex.items() if p.ptype == \"火\"]\nprint(len(dex), fire)",
+   "opts": [
+    "3 ['小火龍', '六尾']",
+    "3 ['小火龍']",
+    "2 ['小火龍']",
+    "3 []"
+   ],
+   "ans": 1,
+   "exp": "字典的值是 Pokemon 物件，dex[\"六尾\"] 取到的就是那隻物件本身，改 ptype 會直接改到字典裡的那隻。推導式逐一檢查 items()，只剩小火龍是火系；字典仍有 3 筆。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n09",
+   "topic": "class",
+   "diff": 2,
+   "q": "執行下列程式碼，會發生什麼事？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def learn(self, move):\n        self.move = move\n\n    def use(self):\n        print(self.name, \"使出\", self.move)\n\np = Pokemon(\"可達鴨\")\nq = Pokemon(\"哥達鴨\")\np.learn(\"念力\")\np.use()\nq.use()",
+   "opts": [
+    "印出 可達鴨 使出 念力 後發生 AttributeError（q 從沒呼叫 learn，沒有 move 屬性）",
+    "可達鴨 使出 念力\n哥達鴨 使出 念力",
+    "可達鴨 使出 念力\n哥達鴨 使出 None",
+    "NameError: name 'move' is not defined"
+   ],
+   "ans": 0,
+   "exp": "self.move 是在 learn 裡才建立的實例屬性，只有呼叫過 learn 的 p 才有。q 是另一個實例，從沒執行過 self.move = ...，讀 self.move 時發生 AttributeError。實例屬性不會在同類別的物件間共享。",
+   "verify": "error"
+  },
+  {
+   "id": "class_n10",
+   "topic": "class",
+   "diff": 2,
+   "mix": [
+    "str"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\n    def __str__(self):\n        return f\"{self.name}Lv{self.level}\"\n\nteam = [Pokemon(\"拉達\", 20), Pokemon(\"大嘴雀\", 25)]\nfor p in team:\n    p.level += 5\nprint(\" / \".join(str(p) for p in team))",
+   "opts": [
+    "拉達Lv20 / 大嘴雀Lv25",
+    "拉達Lv25大嘴雀Lv30",
+    "拉達 / 大嘴雀",
+    "拉達Lv25 / 大嘴雀Lv30"
+   ],
+   "ans": 3,
+   "exp": "迴圈變數 p 指向串列中的物件本身，p.level += 5 會真的改到每隻寶可夢。str(p) 會呼叫 __str__ 得到「名字Lv等級」，再用 \" / \".join 串起來。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n11",
+   "topic": "class",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def cry(self):\n        return self.name + \"!\"\n\np = Pokemon(\"皮皮\")\nprint(p.cry())\np.cry = \"噗噗\"\nprint(p.cry)\nprint(Pokemon(\"寶石海星\").cry())",
+   "opts": [
+    "皮皮!\n噗噗\n噗噗",
+    "皮皮!\n皮皮!\n寶石海星!",
+    "皮皮!\n噗噗\n寶石海星!",
+    "皮皮!\n噗噗\n寶石海星"
+   ],
+   "ans": 2,
+   "exp": "p.cry = \"噗噗\" 在 p 這個實例上建立了同名的實例屬性，查找時實例優先，所以 p.cry 變成字串。方法定義在類別上沒被改動，新建立的寶石海星仍能正常呼叫 cry()。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n12",
+   "topic": "class",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    beats = {\"火\": \"草\", \"草\": \"水\", \"水\": \"火\"}\n\n    def __init__(self, name, ptype, atk):\n        self.name = name\n        self.ptype = ptype\n        self.atk = atk\n\n    def damage_to(self, other):\n        if self.beats.get(self.ptype) == other.ptype:\n            return self.atk * 2\n        if other.beats.get(other.ptype) == self.ptype:\n            return self.atk // 2\n        return self.atk\n\na = Pokemon(\"火稚雞\", \"火\", 60)\nb = Pokemon(\"木守宮\", \"草\", 45)\nc = Pokemon(\"水躍魚\", \"水\", 70)\nprint(a.damage_to(b), a.damage_to(c), b.damage_to(c), c.damage_to(Pokemon(\"皮卡丘\", \"電\", 55)))",
+   "opts": [
+    "120 60 90 70",
+    "120 30 22 70",
+    "120 30 90 35",
+    "120 30 90 70"
+   ],
+   "ans": 3,
+   "exp": "火剋草 → 60×2 = 120；水剋火，所以火打水減半 60 // 2 = 30；草剋水 → 45×2 = 90。電不在 beats 裡，get 回傳 None，兩個條件都不成立，水躍魚照原攻擊力 70。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n13",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "list",
+    "func"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Trainer:\n    badges = []\n\n    def __init__(self, name, team=None):\n        self.name = name\n        self.team = team if team else []\n\n    def win(self, badge):\n        self.badges.append(badge)\n\n    def catch(self, p):\n        self.team.append(p)\n\nshared = [\"皮卡丘\"]\na = Trainer(\"小智\", shared)\nb = Trainer(\"小茂\", shared)\nc = Trainer(\"小霞\")\na.catch(\"比雕\")\nc.catch(\"海星星\")\na.win(\"灰色徽章\")\nc.badges = [\"藍色徽章\"]\nb.win(\"彩虹徽章\")\nprint(b.team, len(c.team))\nprint(a.badges, c.badges)",
+   "opts": [
+    "['皮卡丘', '比雕'] 1\n['灰色徽章', '彩虹徽章'] ['藍色徽章']",
+    "['皮卡丘'] 1\n['灰色徽章', '彩虹徽章'] ['藍色徽章']",
+    "['皮卡丘', '比雕'] 1\n['灰色徽章'] ['藍色徽章']",
+    "['皮卡丘', '比雕'] 1\n['灰色徽章', '彩虹徽章'] ['灰色徽章', '彩虹徽章', '藍色徽章']"
+   ],
+   "ans": 0,
+   "exp": "a、b 的 team 都指向同一個 shared 串列（別名），a 抓到比雕，b.team 也看得到；c 沒傳 team 而拿到自己的新串列。badges 是類別層級串列，a.win 與 b.win 都 append 到同一份；c.badges = [...] 是賦值，只在 c 身上建立實例屬性，不影響類別那份。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n14",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "loop"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def attack(self, other):\n        other.hp = max(other.hp - self.atk, 0)\n        return other.hp == 0\n\na = Pokemon(\"穿山鼠\", 50, 20)\nb = Pokemon(\"阿柏蛇\", 35, 15)\nlog = []\nwhile True:\n    if a.attack(b):\n        log.append(a.name)\n        break\n    if b.attack(a):\n        log.append(b.name)\n        break\n    a, b = b, a\nprint(log, a.name, a.hp, b.hp)",
+   "opts": [
+    "['穿山鼠'] 穿山鼠 20 0",
+    "['穿山鼠'] 阿柏蛇 0 20",
+    "['阿柏蛇'] 阿柏蛇 0 20",
+    "['穿山鼠'] 阿柏蛇 0 35"
+   ],
+   "ans": 1,
+   "exp": "第 1 輪：穿山鼠打阿柏蛇 35→15，阿柏蛇打穿山鼠 50→35，然後 a、b 互換名字所指的物件。第 2 輪 a 是阿柏蛇：打穿山鼠 35→20；b（穿山鼠）反擊 15−20 → 0，記下穿山鼠並 break。此時 a 指向阿柏蛇（HP 0），b 指向穿山鼠（HP 20）；忘了 a, b = b, a 就會把名字對調。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n15",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "str",
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, level):\n        self.name = name\n        self.level = level\n\nclass Trainer:\n    def __init__(self, name):\n        self.name = name\n        self.team = []\n\n    def load(self, text):\n        for line in text.split(\";\"):\n            try:\n                name, lv = line.split(\":\")\n                self.team.append(Pokemon(name.strip(), int(lv)))\n            except ValueError:\n                print(\"略過\", line)\n\n    def avg(self):\n        return sum(p.level for p in self.team) // len(self.team)\n\nt = Trainer(\"小剛\")\nt.load(\"小拳石:12; 大岩蛇:14 ;隆隆石:x;鐵甲貝\")\nprint(len(t.team), t.avg())",
+   "opts": [
+    "略過 隆隆石:x\n2 13",
+    "略過 大岩蛇:14 \n略過 隆隆石:x\n略過 鐵甲貝\n1 12",
+    "略過 隆隆石:x\n略過 鐵甲貝\n2 13",
+    "略過 隆隆石:x\n略過 鐵甲貝\n4 6"
+   ],
+   "ans": 2,
+   "exp": "split(\";\") 得到 4 段。\" 大岩蛇:14 \" 的名字用 strip 去空白，int(\"14 \") 能容忍前後空白，所以成功。int(\"x\") 是 ValueError；\"鐵甲貝\" 沒有冒號，拆成 2 個變數時也是 ValueError（not enough values to unpack），兩者都被 except 接住印出略過。隊伍只有 2 隻，(12 + 14) // 2 = 13。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n16",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "dom",
+    "crawl"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\n\nhtml = \"\"\"\n<ul id=\"dex\">\n  <li class=\"poke\" data-hp=\"45\">妙蛙種子</li>\n  <li class=\"poke fire\" data-hp=\"39\">小火龍</li>\n  <li class=\"item\">傷藥</li>\n  <li class=\"poke\" data-hp=\"44\">傑尼龜</li>\n</ul>\n\"\"\"\n\nclass Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nsoup = BeautifulSoup(html, \"html.parser\")\nteam = [Pokemon(li.text, int(li[\"data-hp\"])) for li in soup.select(\"li.poke\")]\nteam[1].hp += 10\nprint(len(team), max(team, key=lambda p: p.hp).name)",
+   "opts": [
+    "3 小火龍",
+    "2 妙蛙種子",
+    "3 妙蛙種子",
+    "4 小火龍"
+   ],
+   "ans": 0,
+   "exp": "CSS 選擇器 li.poke 選出 class 含 poke 的 li，class=\"poke fire\" 也算，傷藥被排除，共 3 隻。li[\"data-hp\"] 取屬性字串再 int 轉成整數建立物件。team[1] 是小火龍，39 + 10 = 49，比妙蛙種子 45 高，max 依 hp 取到小火龍。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n17",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "list"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\nclass Trainer:\n    def __init__(self, name, team):\n        self.name = name\n        self.team = team\n\n    def trade(self, other, i, j):\n        self.team[i], other.team[j] = other.team[j], self.team[i]\n\nbase = [Pokemon(\"凱西\", 25), Pokemon(\"腕力\", 70)]\na = Trainer(\"小智\", base)\nb = Trainer(\"小茂\", base[:])\na.trade(b, 0, 1)\na.team[0].hp -= 5\nprint([p.name for p in base], [p.name for p in b.team])\nprint(b.team[1].hp, base[0].hp)",
+   "opts": [
+    "['凱西', '腕力'] ['凱西', '腕力']\n25 65",
+    "['腕力', '腕力'] ['凱西', '凱西']\n25 65",
+    "['腕力', '腕力'] ['凱西', '凱西']\n20 65",
+    "['腕力', '腕力'] ['凱西', '凱西']\n25 70"
+   ],
+   "ans": 1,
+   "exp": "a.team 就是 base（別名），b.team 是 base[:] 的淺複製：串列不同，裡面卻是同樣兩個物件。交換後 a.team[0] 變成腕力、b.team[1] 變成凱西，所以兩個串列各有兩個相同名字。a.team[0].hp −= 5 改的是腕力物件 70→65，凱西仍是 25。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n18",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "list"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    cap = 50\n    moves = []\n\n    def __init__(self, name):\n        self.name = name\n\n    def learn(self, m):\n        if len(self.moves) < 2:\n            self.moves.append(m)\n        else:\n            self.moves = self.moves[1:] + [m]\n\na = Pokemon(\"小火龍\")\nb = Pokemon(\"火恐龍\")\na.learn(\"抓\")\nb.learn(\"火花\")\na.learn(\"煙幕\")\nb.learn(\"龍息\")\na.cap += 10\nprint(a.moves, b.moves)\nprint(a.cap, Pokemon.cap, \"moves\" in vars(b))",
+   "opts": [
+    "['抓', '火花', '煙幕', '龍息'] ['抓', '火花', '煙幕', '龍息']\n60 60 False",
+    "['火花', '煙幕'] ['煙幕', '龍息']\n60 50 True",
+    "['火花', '煙幕'] ['火花', '龍息']\n60 60 False",
+    "['火花', '煙幕'] ['火花', '龍息']\n60 50 True"
+   ],
+   "ans": 3,
+   "exp": "前兩次 learn 用 append 改到類別層級的 moves，變成 ['抓', '火花']。第三次 a 走 else，self.moves = ... 是賦值，在 a 身上建立實例屬性 ['火花', '煙幕']；第四次 b 仍讀到類別那份（長度 2），同樣在 b 身上建立 ['火花', '龍息']。a.cap += 10 也只在 a 建立實例屬性 60，類別仍是 50。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n19",
+   "topic": "class",
+   "diff": 3,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def drain(self, other):\n        dmg = min(self.atk, other.hp)\n        other.hp -= dmg\n        self.hp += dmg // 2\n        return dmg\n\na = Pokemon(\"超音蝠\", 40, 30)\nb = Pokemon(\"大嘴蝠\", 75, 50)\nx = a.drain(b)\ny = b.drain(a)\nz = a.drain(b)\nc = b\nw = c.drain(b)\nprint(x, y, z, w)\nprint(a.hp, b.hp)",
+   "opts": [
+    "30 50 30 40\n20 40",
+    "30 50 30 40\n20 0",
+    "30 50 30 40\n20 20",
+    "30 50 30 50\n20 20"
+   ],
+   "ans": 2,
+   "exp": "x：b 75→45，a 40→55。y：min(50, 55) = 50，a 55→5，b 45→70。z：b 70→40，a 5→20。c = b 只是別名，c.drain(b) 中 self 與 other 是同一隻：dmg = min(50, 40) = 40，先扣到 0 再回 20。以為 c 是複製品就會得到 b 仍是 40。",
+   "verify": "output"
+  },
+  {
+   "id": "class_n20",
+   "topic": "class",
+   "diff": 3,
+   "mix": [
+    "func",
+    "list"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\ndef heal_all(team, amount):\n    for p in team:\n        p.hp += amount\n    team = []\n    return len(team)\n\ndef replace(p):\n    p = Pokemon(\"百變怪\", 1)\n    p.hp = 99\n\nparty = [Pokemon(\"鯉魚王\", 20), Pokemon(\"暴鯉龍\", 95)]\nn = heal_all(party, 10)\nreplace(party[0])\nparty[1] = Pokemon(party[1].name, party[1].hp * 2)\nprint(n, len(party), party[0].name, party[0].hp, party[1].hp)",
+   "opts": [
+    "2 2 鯉魚王 30 210",
+    "0 2 鯉魚王 30 210",
+    "0 2 百變怪 99 210",
+    "0 2 鯉魚王 20 190"
+   ],
+   "ans": 1,
+   "exp": "heal_all 透過參數改到物件本身（HP 30、105），之後 team = [] 只是讓區域變數指向新串列，party 不受影響，回傳的是新空串列長度 0。replace 裡 p = Pokemon(...) 同樣只改區域名稱，原本的鯉魚王不變。最後用 105 × 2 = 210 建立新物件放回 party[1]。",
    "verify": "output"
   },
   {
    "id": "encap_01",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n\np = Pokemon(\"小磁怪\", 25)\np._hp = -30\nprint(p._hp)",
    "opts": [
@@ -366,12 +735,12 @@
    ],
    "ans": 1,
    "exp": "名稱前加底線 _hp 只是慣例，表示「供類別內部使用，外部不應直接存取」，Python 不會阻止。這裡沒有任何 setter 檢查，所以 -30 照樣存進去。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_02",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\np = Pokemon(\"拉達\", 55)\nprint(p.hp)\np.hp = 10\nprint(p.hp)",
    "opts": [
@@ -382,12 +751,12 @@
    ],
    "ans": 2,
    "exp": "@property 讓 p.hp 不加括號就能讀取（getter），所以第一行印出 55。但只有 getter、沒有 @hp.setter，p.hp = 10 會發生 AttributeError: property 'hp' of 'Pokemon' object has no setter。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "encap_03",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\np = Pokemon(\"小火馬\", 65)\np.hp = 100\nprint(p.hp)\np.hp = -20\nprint(p.hp)\np.hp = 30\nprint(p.hp)",
    "opts": [
@@ -398,12 +767,12 @@
    ],
    "ans": 2,
    "exp": "p.hp = 值 看起來是賦值，實際上會呼叫 @hp.setter。100 > max_hp 65，改存 65；-20 < 0，改存 0；30 在範圍內照存。setter 讓 HP 永遠落在 0 到 max_hp 之間。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_04",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\n    def heal(self, amount):\n        self.hp += amount\n\n    def take_damage(self, amount):\n        self.hp -= amount\n\np = Pokemon(\"喵喵\", 40)\np.take_damage(55)\nprint(p.hp)\np.heal(25)\np.heal(25)\nprint(p.hp)",
    "opts": [
@@ -414,12 +783,12 @@
    ],
    "ans": 3,
    "exp": "self.hp -= amount 會先透過 getter 讀出 hp，算完再透過 setter 寫回，所以每次都會被檢查。40 − 55 = −15 被壓成 0；回血 25 得 25，再回 25 得 50，被上限壓回 40。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "encap_05",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    @property\n    def power(self):\n        return self.hp + self.atk * 3\n\np = Pokemon(\"烈雀\", 40, 60)\nprint(p.power)\np.hp = 10\nprint(p.power)",
    "opts": [
@@ -430,12 +799,12 @@
    ],
    "ans": 2,
    "exp": "power 是計算屬性，每次讀取時才用當下的 hp、atk 重新計算，不需另外儲存。40 + 60 × 3 = 220；hp 改成 10 後再讀，10 + 180 = 190。先乘除後加減，不是 (40 + 60) × 3。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_06",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\n    def heal(self, amount):\n        self.hp += amount\n\n    def take_damage(self, amount):\n        self.hp -= amount\n\n    @property\n    def hp_percent(self):\n        return round(self.hp / self.max_hp * 100)\n\np = Pokemon(\"妙蛙草\", 60)\np.take_damage(25)\nprint(p.hp_percent)\np.take_damage(100)\nprint(p.hp_percent)",
    "opts": [
@@ -446,12 +815,12 @@
    ],
    "ans": 1,
    "exp": "35 / 60 × 100 ≈ 58.33，round 四捨五入到整數得 58（不是 58.33）。再扣 100 時 setter 把 −65 壓成 0，百分比也跟著變 0。忘了 setter 的下限會算出 −108；42 是誤算成已損失的比例。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "encap_07",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    @property\n    def power(self):\n        return self.hp + self.atk * 2\n\np = Pokemon(\"穿山鼠\", 50, 75)\nprint(p.power())",
    "opts": [
@@ -462,12 +831,12 @@
    ],
    "ans": 3,
    "exp": "加了 @property 後，p.power 本身就已經算出整數 200。再加括號等於 200()，對整數做呼叫，因此發生 TypeError。property 的用法和 name、hp 相同，不加括號。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "encap_08",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.atk = atk\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, ptype, hp, atk = line.split(\",\")\n        return cls(name, ptype, int(hp), int(atk))\n\np = Pokemon.from_csv_line(\"走路草,草,45,50\")\nprint(p.name, p.hp + p.atk)",
    "opts": [
@@ -478,12 +847,12 @@
    ],
    "ans": 2,
    "exp": "split(\",\") 把字串切成 4 段並拆包給 name、ptype、hp、atk。cls 就是 Pokemon，cls(...) 等於 Pokemon(...)，而 hp、atk 已用 int() 轉成整數，所以 45 + 50 = 95。沒轉 int 才會變成字串相接的 4550。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_09",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.atk = atk\n\n    def take_damage(self, amount):\n        self.hp -= amount\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, ptype, hp, atk = line.split(\",\")\n        return cls(name, ptype, hp, atk)\n\np = Pokemon.from_csv_line(\"小拳石,岩,40,80\")\nprint(p.name)\np.take_damage(15)\nprint(p.hp)",
    "opts": [
@@ -494,12 +863,15 @@
    ],
    "ans": 0,
    "exp": "split 切出來的每一段都是字串，這裡忘了 int()，hp 存的是 '40'。建立物件與印名字都不會出錯，要到 self.hp -= 15 才發生 TypeError: unsupported operand type(s) for -=: 'str' and 'int'。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 2,
+   "mix": [
+    "io"
+   ]
   },
   {
    "id": "encap_10",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.atk = atk\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, ptype, hp, atk = line.split(\",\")\n        return cls(name, ptype, int(hp), int(atk))\n\np = Pokemon.from_csv_line(\"雷丘,電,60,90,30\")\nprint(p.name)",
    "opts": [
@@ -510,12 +882,12 @@
    ],
    "ans": 1,
    "exp": "這行文字有 5 個逗號分隔的欄位，split 得到 5 個元素，卻要拆包給 4 個變數，因此在 classmethod 裡就發生 ValueError，根本還沒呼叫 cls(...)。拆包時左右數量必須相同。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "encap_11",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    @staticmethod\n    def is_valid_type(ptype):\n        return ptype in (\"火\", \"水\", \"草\", \"電\")\n\nprint(Pokemon.is_valid_type(\"草\"), Pokemon.is_valid_type(\"龍\"))\nprint(Pokemon.is_valid_type(\"水草\"))",
    "opts": [
@@ -526,12 +898,12 @@
    ],
    "ans": 0,
    "exp": "@staticmethod 沒有 self 也沒有 cls，就是放在類別裡的一般工具函式，用類別名稱呼叫。in 對 tuple 是逐一比對整個元素，\"水草\" 不等於其中任何一個字串，所以是 False；只有對字串做 in 才是找子字串。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_12",
    "topic": "encap",
-   "level": 1,
    "q": "要寫一個方法，從一行 CSV 文字（如 \"皮卡丘,電,120,55\"）建立一隻新的寶可夢，依課程的判斷方式最適合寫成哪一種？",
    "code": "",
    "opts": [
@@ -542,12 +914,12 @@
    ],
    "ans": 0,
    "exp": "建立物件時寶可夢還不存在，沒有 self 可用，要請類別建立一隻，所以用 @classmethod，cls(...) 就等於 Pokemon(...)。需要某一隻的資料才寫一般方法；兩者都不需要才寫 staticmethod。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "encap_13",
    "topic": "encap",
-   "level": 1,
    "q": "關於 @staticmethod，下列敘述何者正確？",
    "code": "",
    "opts": [
@@ -558,12 +930,12 @@
    ],
    "ans": 3,
    "exp": "三種方法的比較：一般方法第一個參數是 self，可存取實例與類別；@classmethod 是 cls，可存取類別，常用來另外建立物件；@staticmethod 兩者都沒有，只是放在類別裡便於管理的工具函式。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "encap_14",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    @classmethod\n    def from_text(cls, text):\n        name, hp = text.split(\"/\")\n        return cls(name, int(hp))\n\nclass WaterPokemon(Pokemon):\n    pass\n\nw = WaterPokemon.from_text(\"海刺龍/55\")\nprint(type(w).__name__, w.hp * 2)",
    "opts": [
@@ -574,12 +946,16 @@
    ],
    "ans": 3,
    "exp": "cls 是「呼叫這個方法的類別」。用 WaterPokemon.from_text 呼叫時 cls 就是 WaterPokemon，所以建立的是 WaterPokemon 實例。hp 已用 int() 轉換，55 × 2 = 110；沒轉才會是字串重複的 5555。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "inherit",
+    "str"
+   ]
   },
   {
    "id": "encap_15",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\np = Pokemon(\"大舌頭\", 90)\nprint(p.hp)",
    "opts": [
@@ -590,12 +966,12 @@
    ],
    "ans": 0,
    "exp": "__init__ 裡 self.hp = hp 會觸發 setter，setter 要和 self.max_hp 比較，但 max_hp 下一行才設定，因此發生 AttributeError。投影片的做法是在 __init__ 直接存 self._hp，或至少先設定 max_hp。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 2
   },
   {
    "id": "encap_16",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\n    def heal(self, amount):\n        self.hp += amount\n\n    def take_damage(self, amount):\n        self.hp -= amount\n\np = Pokemon(\"胖可丁\", 140)\np.take_damage(50)\np.heal(80)\np.take_damage(30)\nprint(p.hp)",
    "opts": [
@@ -606,12 +982,12 @@
    ],
    "ans": 1,
    "exp": "140 − 50 = 90；回血 90 + 80 = 170，被 setter 壓回上限 140；再扣 30 得 110。若沒有上限檢查會算成 170 − 30 = 140。每次 += / -= 都經過 setter，檢查只寫在一個地方。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "encap_17",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype):\n        self.name = name\n        self.ptype = ptype\n\n    @property\n    def label(self):\n        return f\"[{self.ptype}]{self.name}\"\n\np = Pokemon(\"小火龍\", \"火\")\np.name = \"火恐龍\"\nprint(p.label)",
    "opts": [
@@ -622,12 +998,12 @@
    ],
    "ans": 3,
    "exp": "label 是 @property 計算屬性，沒有事先存好，每次讀取才用當下的 name、ptype 組字串。name 改成火恐龍之後再讀，結果自動更新，這正是不另存成屬性的好處。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_18",
    "topic": "encap",
-   "level": 1,
    "q": "在 @property 底下定義了 def hp(self)，接著要寫修改用的 setter。@xxx.setter 中的 xxx 與 setter 函式名稱應該怎麼寫？",
    "code": "",
    "opts": [
@@ -638,12 +1014,12 @@
    ],
    "ans": 2,
    "exp": "@hp.setter 的 hp 要跟 def hp 同名，而且 setter 要寫在 getter 後面。它附加在第一個 hp 上，所以兩個 def hp 不會互相覆蓋。_hp 是實際存資料的地方，不是 property 的名字。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "encap_19",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, ptype, hp = line.split(\",\")\n        return cls(name, ptype, int(hp))\n\n    @staticmethod\n    def is_valid_type(ptype):\n        return ptype in (\"火\", \"水\", \"草\", \"電\")\n\nlines = [\"迷你龍,龍,41\", \"蚊香蝌蚪,水,40\", \"臭臭花,草,60\"]\nteam = [Pokemon.from_csv_line(s) for s in lines]\nok = [p.name for p in team if Pokemon.is_valid_type(p.ptype)]\nprint(ok, sum(p.hp for p in team))",
    "opts": [
@@ -654,12 +1030,16 @@
    ],
    "ans": 0,
    "exp": "classmethod 把三行文字都建成物件，staticmethod 只篩選名字：龍不在合法系別中被排除。但 sum 加總的是整個 team（沒有篩選），41 + 40 + 60 = 141。把篩選誤套到加總上會得到 100。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "tools",
+    "str"
+   ]
   },
   {
    "id": "encap_20",
    "topic": "encap",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        Pokemon.count += 1\n\n    @classmethod\n    def make_egg(cls):\n        return cls(\"蛋\")\n\na = Pokemon(\"百變怪\")\nb = Pokemon.make_egg()\nprint(Pokemon.count, b.name)",
    "opts": [
@@ -670,12 +1050,12 @@
    ],
    "ans": 0,
    "exp": "cls(\"蛋\") 等於 Pokemon(\"蛋\")，一樣會執行 __init__，所以 count 再加 1，共 2。classmethod 只是另一種建立物件的入口，最後仍由 __init__ 設定資料。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "encap_21",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    beats = {\"火\": \"草\", \"草\": \"水\", \"水\": \"火\", \"電\": \"水\"}\n\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self._hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\n    @property\n    def hp_percent(self):\n        return round(self.hp / self.max_hp * 100)\n\n    def heal(self, amount):\n        self.hp += amount\n\n    def take_damage(self, amount):\n        self.hp -= amount\n\n    def is_alive(self):\n        return self.hp > 0\n\n    def attack(self, other):\n        damage = self.atk\n        if self.beats.get(self.ptype) == other.ptype:\n            damage = damage * 2\n        print(f\"{self.name} 攻擊 {other.name}，傷害 {damage}\")\n        other.take_damage(damage)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, ptype, hp, atk = line.split(\",\")\n        return cls(name, ptype, int(hp), int(atk))\n\na = Pokemon.from_csv_line(\"小鋸鱷,水,50,65\")\nb = Pokemon(\"火球鼠\", \"火\", 39, 52)\na.attack(b)\nprint(b, b.is_alive())\nb.heal(10)\nprint(b.hp_percent)",
    "opts": [
@@ -686,12 +1066,12 @@
    ],
    "ans": 1,
    "exp": "水剋火，傷害 65 × 2 = 130。39 − 130 被 setter 壓成 0，is_alive() 為 False。回血 10 後 10 / 39 × 100 ≈ 25.64，round 得 26。這題同時考相剋表、setter 下限與 round。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 3
   },
   {
    "id": "encap_22",
    "topic": "encap",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        if value < 0:\n            value = 0\n        elif value > self.max_hp:\n            value = self.max_hp\n        self._hp = value\n\np = Pokemon(\"鯉魚王\", 20)\np._hp = 999\nprint(p.hp)\np.hp = p.hp\nprint(p.hp)",
    "opts": [
@@ -702,12 +1082,357 @@
    ],
    "ans": 1,
    "exp": "直接改 _hp 會繞過 setter（底線只是慣例），getter 照實回傳 999。p.hp = p.hp 先讀出 999，再經 setter 寫回，999 > max_hp 20，被壓成 20。這說明外部應一律透過 hp 存取，檢查才有效。",
+   "verify": "output",
+   "diff": 2
+  },
+  {
+   "id": "encap_n01",
+   "topic": "encap",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    @staticmethod\n    def damage(atk, times):\n        return atk * times\n\np = Pokemon(\"大針蜂\")\nprint(Pokemon.damage(25, 2), p.damage(10, 3))",
+   "opts": [
+    "25 10",
+    "50 None",
+    "50 30",
+    "TypeError: damage() takes 2 positional arguments but 3 were given"
+   ],
+   "ans": 2,
+   "exp": "@staticmethod 沒有 self 也沒有 cls，不論用類別或實例呼叫，Python 都不會自動多塞一個參數，所以 p.damage(10, 3) 也正常回傳 30。以為實例呼叫會自動傳入 self 才會選 TypeError。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n02",
+   "topic": "encap",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    @property\n    def fainted(self):\n        return self.hp <= 0\n\np = Pokemon(\"綠毛蟲\", 45)\nprint(p.fainted)\np.hp = 0\nprint(p.fainted)",
+   "opts": [
+    "False\nFalse",
+    "True\nTrue",
+    "False\nNone",
+    "False\nTrue"
+   ],
+   "ans": 3,
+   "exp": "@property 讓 fainted 用「讀屬性」的寫法（不加括號）觸發方法，每次讀都重新計算。HP 改成 0 後再讀，0 <= 0 為 True。計算屬性不會停在第一次算出的值。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n03",
+   "topic": "encap",
+   "diff": 1,
+   "q": "屬性名稱前加一個底線（例如 self._hp），在 Python 中代表什麼？",
+   "code": "",
+   "opts": [
+    "Python 會禁止類別外部讀取，讀取時發生 AttributeError",
+    "代表類別屬性，所有實例共用同一份",
+    "約定俗成的「內部使用」提示，Python 不會真的阻止外部讀寫",
+    "代表這個屬性是唯讀的，指定新值會發生錯誤"
+   ],
+   "ans": 2,
+   "exp": "單一底線只是給人看的慣例，表示「請透過 property 或方法存取」；Python 並不會阻擋 p._hp = -30 這種寫法。真正擋住不合理數值的是 @hp.setter 裡的檢查，不是底線本身。",
+   "verify": "none"
+  },
+  {
+   "id": "encap_n04",
+   "topic": "encap",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    region = \"關都\"\n\n    def __init__(self, name):\n        self.name = name\n\n    @classmethod\n    def info(cls):\n        return cls.__name__ + \"@\" + cls.region\n\np = Pokemon(\"烈雀\")\nprint(Pokemon.info(), p.info())",
+   "opts": [
+    "Pokemon@關都 烈雀@關都",
+    "cls@關都 cls@關都",
+    "Pokemon@關都 None",
+    "Pokemon@關都 Pokemon@關都"
+   ],
+   "ans": 3,
+   "exp": "@classmethod 的第一個參數 cls 是類別本身；即使用實例 p.info() 呼叫，傳進去的也是 p 的類別 Pokemon，不是 p。cls.__name__ 是類別名稱字串，cls.region 讀類別屬性。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n05",
+   "topic": "encap",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp, max_hp):\n        self.name = name\n        self.max_hp = max_hp\n        self.hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        self._hp = max(0, min(value, self.max_hp))\n\na = Pokemon(\"沙瓦朗\", 80, 50)\nb = Pokemon(\"艾比朗\", -5, 50)\nprint(a.hp, b.hp, \"_hp\" in vars(a), \"hp\" in vars(a))",
+   "opts": [
+    "50 0 True False",
+    "80 -5 True False",
+    "50 0 False True",
+    "50 0 True True"
+   ],
+   "ans": 0,
+   "exp": "__init__ 裡寫 self.hp = hp 也會經過 setter，所以初始值就被限制在 0～50。setter 真正存進實例的是 _hp，hp 是定義在類別上的 property，不會出現在 vars(a) 裡。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n06",
+   "topic": "encap",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n        self.max_hp = hp\n\n    @property\n    def hp(self):\n        print(\"讀\")\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        print(\"寫\")\n        self._hp = max(0, min(value, self.max_hp))\n\np = Pokemon(\"瑪力露\", 70)\np.hp -= 30",
+   "opts": [
+    "寫",
+    "讀\n寫",
+    "讀",
+    "寫\n讀"
+   ],
+   "ans": 1,
+   "exp": "p.hp -= 30 等於 p.hp = p.hp - 30：先算右邊，要讀一次 p.hp（觸發 getter 印「讀」），再把結果指定回去（觸發 setter 印「寫」）。__init__ 直接存 self._hp，不經過 setter，所以建立時不會印任何東西。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n07",
+   "topic": "encap",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, exp):\n        self.name = name\n        self._exp = exp\n\n    @property\n    def level(self):\n        return self._exp // 100 + 1\n\n    def gain(self, n):\n        self._exp += n\n\np = Pokemon(\"小磁怪\", 250)\nprint(p.level)\np.gain(60)\nprint(p.level)\np.gain(95)\nprint(p.level, p._exp)",
+   "opts": [
+    "3\n3\n4 405",
+    "2\n3\n4 405",
+    "3\n4\n5 405",
+    "3\n4\n5 5"
+   ],
+   "ans": 2,
+   "exp": "level 是計算屬性，每次讀取都用目前的 _exp 重新計算：250 // 100 + 1 = 3；310 → 4；405 → 5。_exp 是實際存放的資料，gain 直接累加它。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n08",
+   "topic": "encap",
+   "diff": 2,
+   "q": "執行下列程式碼，會發生什麼事？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        self.hp = max(value, 0)\n\np = Pokemon(\"百變怪\", 48)\nprint(p.hp)\np.hp = 10\nprint(p.hp)",
+   "opts": [
+    "印出 48 後發生 RecursionError（setter 裡的 self.hp = ... 又呼叫 setter 自己）",
+    "48\n10",
+    "48\n48",
+    "印出 48 後發生 AttributeError: can't set attribute 'hp'"
+   ],
+   "ans": 0,
+   "exp": "讀取 p.hp 只走 getter，回傳 _hp 沒問題。但 setter 裡寫 self.hp = ...，又會觸發 hp 的 setter，無限呼叫自己直到 RecursionError。setter 內必須寫入底線版本 self._hp。",
+   "verify": "error"
+  },
+  {
+   "id": "encap_n09",
+   "topic": "encap",
+   "diff": 2,
+   "mix": [
+    "tools",
+    "str"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, hp = line.split(\",\")\n        return cls(name, int(hp))\n\nlines = [\"呆呆獸,90\", \"呆殼獸,ninety\", \"可達鴨,50,水\", \"哥達鴨,80\"]\nteam = []\nfor s in lines:\n    try:\n        team.append(Pokemon.from_csv_line(s))\n    except ValueError:\n        team.append(None)\nprint(len(team), sum(p.hp for p in team if p))",
+   "opts": [
+    "2 170",
+    "4 170",
+    "4 220",
+    "4 90"
+   ],
+   "ans": 1,
+   "exp": "int(\"ninety\") 是 ValueError；\"可達鴨,50,水\" 拆出 3 段卻只用 2 個變數接，也是 ValueError（too many values to unpack）。兩筆都被 except 接住並放入 None，所以串列仍有 4 個元素；加總時 if p 跳過 None，只有 90 + 80。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n10",
+   "topic": "encap",
+   "diff": 3,
+   "mix": [
+    "inherit"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n\n    @classmethod\n    def create(cls, name):\n        cls.count += 1\n        return cls(name)\n\nclass FirePokemon(Pokemon):\n    pass\n\nPokemon.create(\"胖丁\")\nFirePokemon.create(\"小火龍\")\nFirePokemon.create(\"火恐龍\")\nprint(Pokemon.count, FirePokemon.count)",
+   "opts": [
+    "3 3",
+    "1 2",
+    "0 2",
+    "1 3"
+   ],
+   "ans": 3,
+   "exp": "用 FirePokemon 呼叫 classmethod 時 cls 是 FirePokemon。第一次 cls.count += 1 先從父類別讀到 1，再把 2 寫成 FirePokemon 自己的類別屬性；第二次讀自己的 2 寫成 3。Pokemon.count 只被胖丁那次加到 1。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n11",
+   "topic": "encap",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, ptype):\n        self.name = name\n        self.ptype = ptype if Pokemon.is_valid_type(ptype) else \"一般\"\n\n    @staticmethod\n    def is_valid_type(ptype):\n        return ptype in (\"火\", \"水\", \"草\", \"電\")\n\na = Pokemon(\"伊布\", \"妖精\")\nb = Pokemon(\"雷精靈\", \"電\")\nprint(a.ptype, b.ptype, Pokemon.is_valid_type(a.ptype))",
+   "opts": [
+    "妖精 電 False",
+    "一般 電 True",
+    "一般 電 False",
+    "一般 一般 False"
+   ],
+   "ans": 2,
+   "exp": "is_valid_type 是工具函式，不需要 self 或 cls，適合 @staticmethod。__init__ 用它檢查：「妖精」不在清單內，被改成「一般」；「電」合法保留。最後檢查的是 a.ptype（已變成「一般」），仍不在清單中。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n12",
+   "topic": "encap",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, max_hp):\n        self.name = name\n        self.max_hp = max_hp\n        self.hp = max_hp\n\n    @property\n    def percent(self):\n        return self.hp * 100 // self.max_hp\n\n    @percent.setter\n    def percent(self, value):\n        self.hp = self.max_hp * value // 100\n\np = Pokemon(\"拉普拉斯\", 130)\np.percent = 50\nprint(p.hp, p.percent)\np.hp -= 1\nprint(p.percent)",
+   "opts": [
+    "65 50\n50",
+    "65 50\n49",
+    "50 50\n49",
+    "65 50.0\n49.23"
+   ],
+   "ans": 1,
+   "exp": "percent 的 setter 把百分比換算成 HP：130 × 50 // 100 = 65。讀 percent 時再由 HP 反算：6500 // 130 = 50。HP 減 1 成 64 後，6400 // 130 = 49（整數除法無條件捨去）。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n13",
+   "topic": "encap",
+   "diff": 2,
+   "mix": [
+    "list"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Trainer:\n    def __init__(self, name):\n        self.name = name\n        self._team = []\n\n    @property\n    def team(self):\n        return self._team\n\n    def add(self, p):\n        if len(self._team) < 2:\n            self._team.append(p)\n\nt = Trainer(\"小剛\")\nt.add(\"小拳石\")\nt.team.append(\"大岩蛇\")\nt.team.append(\"隆隆石\")\nt.add(\"鬼斯\")\nprint(t.team, len(t._team))",
+   "opts": [
+    "['小拳石', '大岩蛇', '隆隆石'] 3",
+    "['小拳石'] 1",
+    "['小拳石', '鬼斯'] 2",
+    "['小拳石', '大岩蛇', '隆隆石', '鬼斯'] 4"
+   ],
+   "ans": 0,
+   "exp": "沒有 setter 的 property 只擋住 t.team = ... 這種重新指定，getter 回傳的仍是 _team 這個串列本身。t.team.append 直接改到內部串列，繞過 add 的 2 隻上限；之後 add 檢查長度已是 3，鬼斯加不進去。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n14",
+   "topic": "encap",
+   "diff": 3,
+   "q": "執行下列程式碼，會發生什麼事？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self._hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def set_hp(self, value):\n        self._hp = max(value, 0)\n\np = Pokemon(\"小拉達\", 30)\np.set_hp = -10\nprint(p.hp)\np.hp = 5\nprint(p.hp)",
+   "opts": [
+    "0\n5",
+    "-10\n5",
+    "印出 30 後發生 TypeError（set_hp 不能被指定）",
+    "印出 0 後發生 AttributeError（hp 這個 property 沒有 setter）"
+   ],
+   "ans": 3,
+   "exp": "@hp.setter 底下的函式名稱必須也叫 hp。這裡取名 set_hp，結果是另外產生一個名為 set_hp、具備 getter 與 setter 的新 property，hp 本身仍是唯讀。p.set_hp = -10 走 setter 把 _hp 設成 0；p.hp = 5 則因 hp 沒有 setter 發生 AttributeError。",
+   "verify": "error"
+  },
+  {
+   "id": "encap_n15",
+   "topic": "encap",
+   "diff": 2,
+   "mix": [
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, level=5):\n        self.name = name\n        self.level = level\n\n    @classmethod\n    def from_dict(cls, d):\n        return cls(d[\"name\"], d.get(\"level\", 1))\n\na = Pokemon.from_dict({\"name\": \"穿山王\", \"level\": 30})\nb = Pokemon.from_dict({\"name\": \"穿山鼠\"})\nc = Pokemon(\"小穿\")\nprint(a.level, b.level, c.level)",
+   "opts": [
+    "30 5 5",
+    "30 None 5",
+    "30 1 5",
+    "30 1 1"
+   ],
+   "ans": 2,
+   "exp": "from_dict 是另一種建立物件的方式，用 cls(...) 呼叫 __init__。b 的字典沒有 level，d.get(\"level\", 1) 回傳 1 並明確傳入，所以 __init__ 的預設值 5 用不到；c 直接建立沒傳 level，才用到預設 5。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n16",
+   "topic": "encap",
+   "diff": 3,
+   "mix": [
+    "loop",
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.max_hp = hp\n        self._hp = hp\n        self.atk = atk\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        self._hp = max(0, min(value, self.max_hp))\n\n    @classmethod\n    def from_csv_line(cls, line):\n        name, ptype, hp, atk = line.split(\",\")\n        return cls(name, ptype, int(hp), int(atk))\n\ndata = \"胡地,超能,55,50\\n-30\\n+40\\nabc\\n-80\\n25\"\nlines = data.split(\"\\n\")\np = Pokemon.from_csv_line(lines[0])\nout = []\nfor s in lines[1:]:\n    try:\n        p.hp += int(s)\n    except ValueError:\n        continue\n    out.append(p.hp)\nprint(out)",
+   "opts": [
+    "[25, 65, -15, 10]",
+    "[25, 55, 55, 0, 25]",
+    "[25, 0, 25]",
+    "[25, 55, 0, 25]"
+   ],
+   "ans": 3,
+   "exp": "這是 Practice 11-1 的變化：第一行用 from_csv_line 建立 HP 55 的胡地，之後每行 p.hp += n 都經過 setter 夾在 0～55。55−30 = 25；int(\"+40\") 合法，65 被壓回 55；\"abc\" 觸發 ValueError，continue 跳過 append；55−80 被壓成 0；再 +25。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n17",
+   "topic": "encap",
+   "diff": 3,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    cap = 100\n\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        self._hp = max(0, min(value, self.cap))\n\na = Pokemon(\"卡比獸\", 160)\nb = Pokemon(\"胖丁\", 115)\nPokemon.cap = 200\na.hp += 50\nb.cap = 120\nb.hp = b.hp + 30\nprint(a.hp, b.hp, Pokemon.cap)",
+   "opts": [
+    "150 120 200",
+    "210 145 200",
+    "150 130 200",
+    "150 120 120"
+   ],
+   "ans": 0,
+   "exp": "建立時 self.hp = hp 走 setter，當時 cap 是 100，兩隻都被壓成 100。之後類別屬性改成 200，a.hp += 50 得 150 未超過上限。b.cap = 120 只在 b 身上建立實例屬性，setter 裡的 self.cap 優先讀到 120，所以 130 被壓成 120；Pokemon.cap 仍是 200。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n18",
+   "topic": "encap",
+   "diff": 3,
+   "mix": [
+    "list",
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp, max_hp):\n        self.name = name\n        self.max_hp = max_hp\n        self._hp = hp\n\n    @property\n    def hp(self):\n        return self._hp\n\n    @hp.setter\n    def hp(self, value):\n        self._hp = max(0, min(value, self.max_hp))\n\n    @property\n    def ratio(self):\n        return self.hp / self.max_hp\n\nbox = {\n    \"噴火龍\": Pokemon(\"噴火龍\", 78, 78),\n    \"水箭龜\": Pokemon(\"水箭龜\", 40, 79),\n    \"妙蛙花\": Pokemon(\"妙蛙花\", 50, 80),\n}\nfor p in box.values():\n    p.hp -= 30\nbox[\"水箭龜\"].hp += 100\norder = sorted(box, key=lambda k: box[k].ratio)\nprint(order[0], box[order[-1]].hp)",
+   "opts": [
+    "水箭龜 110",
+    "妙蛙花 79",
+    "妙蛙花 110",
+    "噴火龍 79"
+   ],
+   "ans": 1,
+   "exp": "每隻先扣 30：噴火龍 48、水箭龜 10、妙蛙花 20。水箭龜 +100 經 setter 壓在 max_hp 79。sorted(字典) 排的是鍵，key 用 ratio：妙蛙花 0.25、噴火龍約 0.62、水箭龜 1.0，最小是妙蛙花、最大是水箭龜，其 HP 為 79。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n19",
+   "topic": "encap",
+   "diff": 3,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, level):\n        self.name = name\n        self._level = 1\n        self.level = level\n\n    @staticmethod\n    def clamp(v, lo, hi):\n        return max(lo, min(v, hi))\n\n    @property\n    def level(self):\n        return self._level\n\n    @level.setter\n    def level(self, value):\n        self._level = Pokemon.clamp(value, self._level, 100)\n\n    @property\n    def stage(self):\n        return \"幼\" if self.level < 16 else \"成\"\n\np = Pokemon(\"小火龍\", 14)\np.level -= 5\nprint(p.level, p.stage)\np.level += 200\nprint(p.level, p.stage)\nq = Pokemon(\"百變怪\", 0)\nprint(q.level)",
+   "opts": [
+    "9 幼\n100 成\n1",
+    "14 幼\n214 成\n0",
+    "14 幼\n100 成\n1",
+    "9 幼\n100 成\n0"
+   ],
+   "ans": 2,
+   "exp": "setter 用 staticmethod clamp 把新等級夾在「目前等級」與 100 之間，所以等級只能升不能降。14 − 5 = 9 被拉回下限 14；14 + 200 被壓到 100，stage 依目前等級即時算出。百變怪建立時 _level 先設 1，再指定 0 也被拉回 1。",
+   "verify": "output"
+  },
+  {
+   "id": "encap_n20",
+   "topic": "encap",
+   "diff": 3,
+   "mix": [
+    "dom",
+    "crawl"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\n\nhtml = \"\"\"\n<table>\n  <tr><td>小鋸鱷</td><td>水</td><td>50</td></tr>\n  <tr><td>火球鼠</td><td>火</td><td>?</td></tr>\n  <tr><td>菊草葉</td><td>草</td><td>45</td></tr>\n</table>\n\"\"\"\n\nclass Pokemon:\n    def __init__(self, name, ptype, hp):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n\n    @classmethod\n    def from_row(cls, tr):\n        name, ptype, hp = [td.text for td in tr.find_all(\"td\")]\n        try:\n            hp = int(hp)\n        except ValueError:\n            hp = 1\n        return cls(name, ptype, hp)\n\nsoup = BeautifulSoup(html, \"html.parser\")\nteam = [Pokemon.from_row(tr) for tr in soup.find_all(\"tr\")]\nprint(len(team), [p.hp for p in team], type(team[0]).__name__)",
+   "opts": [
+    "3 [50, 1, 45] Pokemon",
+    "2 [50, 45] Pokemon",
+    "3 ['50', '?', '45'] Pokemon",
+    "3 [50, 1, 45] Tag"
+   ],
+   "ans": 0,
+   "exp": "find_all(\"tr\") 找到 3 列，每列的 3 個 td 用 .text 取文字後拆給 3 個變數。classmethod 內 int(\"?\") 失敗被 except 改成 1，所以沒有任何一列被丟掉，HP 都是整數。cls(...) 建立的是 Pokemon 物件，不是 BeautifulSoup 的 Tag。",
    "verify": "output"
   },
   {
    "id": "inherit_01",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass WaterPokemon(Pokemon):\n    pass\n\nw = WaterPokemon(\"蚊香蝌蚪\", \"水\", 90, 50)\nw.take_damage(40)\nw.heal(15)\nprint(w)",
    "opts": [
@@ -718,12 +1443,12 @@
    ],
    "ans": 3,
    "exp": "class WaterPokemon(Pokemon): pass 即使內容是空的，也已具備 Pokemon 的 __init__、heal、take_damage、__str__。90 − 40 = 50，回 15 得 65。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_02",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass GrassPokemon(Pokemon):\n    def leech(self, other):\n        other.take_damage(self.atk)\n        self.heal(10)\n\noddish = GrassPokemon(\"走路草\", \"草\", 45, 50)\nrattata = Pokemon(\"小拉達\", \"一般\", 30, 56)\noddish.leech(rattata)\nrattata.leech(oddish)",
    "opts": [
@@ -734,12 +1459,12 @@
    ],
    "ans": 3,
    "exp": "leech 只加在子類別 GrassPokemon 上。子類別可以用父類別的方法，但父類別不能用子類別的方法，rattata 是一般 Pokemon，呼叫 leech 會發生 AttributeError。第一行 oddish.leech 則正常執行。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "inherit_03",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass GrassPokemon(Pokemon):\n    def heal(self, amount):\n        self.hp = min(self.hp + amount * 3, self.max_hp)\n\ng = GrassPokemon(\"毽子草\", \"草\", 70, 35)\nn = Pokemon(\"小拉達\", \"一般\", 70, 35)\ng.take_damage(50)\nn.take_damage(50)\ng.heal(10)\nn.heal(10)\nprint(g.hp, n.hp)",
    "opts": [
@@ -750,12 +1475,12 @@
    ],
    "ans": 0,
    "exp": "GrassPokemon 定義了同名的 heal，覆寫父類別版本。Python 先在子類別找，所以 g 回 10 × 3 = 30，20 + 30 = 50。n 是一般 Pokemon，用原本的 heal，20 + 10 = 30。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_04",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass WaterPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        self.wet = True\n\nw = WaterPokemon(\"傑尼龜\", 127, 48)\nprint(w.wet)\nprint(w)",
    "opts": [
@@ -766,12 +1491,12 @@
    ],
    "ans": 1,
    "exp": "子類別自己寫了 __init__，就完全取代父類別的 __init__，而這裡沒呼叫 super().__init__，name、hp 等都沒被設定。w.wet 正常印出 True，print(w) 呼叫 __str__ 讀 self.name 時才出錯。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 2
   },
   {
    "id": "inherit_05",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass ElectricPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"電\", hp, atk)\n        self.charge = 3\n\ne = ElectricPokemon(\"電擊獸\", 65, 83)\nprint(e)\nprint(e.charge, e.atk)",
    "opts": [
@@ -782,12 +1507,12 @@
    ],
    "ans": 2,
    "exp": "super().__init__(name, \"電\", hp, atk) 先執行父類別的 __init__，系別固定為 \"電\"，name、hp、max_hp、atk 都設定好；super() 會自動傳入 self。之後再加上子類別獨有的 charge。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_06",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass FirePokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"火\", hp, atk)\n        self.burn = 15\n\n    def __str__(self):\n        return super().__str__() + f\" 燃燒 {self.burn}\"\n\nf = FirePokemon(\"火球鼠\", 39, 52)\nf.take_damage(9)\nprint(f)",
    "opts": [
@@ -798,12 +1523,12 @@
    ],
    "ans": 1,
    "exp": "這是擴充：super().__str__() 先取得父類別 Pokemon 的字串，再接上燃燒值。覆寫是完全取代，擴充是先呼叫父類別的版本再加入新功能。take_damage 繼承自 Pokemon，39 − 9 = 30。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_07",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass FirePokemon(Pokemon):\n    pass\n\nclass WaterPokemon(Pokemon):\n    pass\n\na = FirePokemon(\"六尾\", \"火\", 38, 41)\nb = Pokemon(\"胖丁\", \"一般\", 115, 45)\nprint(isinstance(a, Pokemon), isinstance(b, FirePokemon))\nprint(isinstance(a, WaterPokemon), type(a) == Pokemon)",
    "opts": [
@@ -814,12 +1539,12 @@
    ],
    "ans": 3,
    "exp": "六尾是 FirePokemon，也是 Pokemon（is-a），isinstance(a, Pokemon) 為 True；反過來一般 Pokemon 不是 FirePokemon。FirePokemon 與 WaterPokemon 是兄弟，彼此不相干。type(a) 只回傳最精確的類別 FirePokemon，所以 == Pokemon 為 False。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_08",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass FirePokemon(Pokemon):\n    pass\n\na = FirePokemon(\"小火馬\", \"火\", 50, 85)\nprint(type(a))\nprint(type(a) is FirePokemon, isinstance(a, object))",
    "opts": [
@@ -830,12 +1555,12 @@
    ],
    "ans": 0,
    "exp": "type() 回傳物件實際建立時用的類別，也就是子類別 FirePokemon，不是父類別。所有類別最終都繼承自 object（__mro__ 的最後一個），所以 isinstance(a, object) 也是 True。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_09",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass FirePokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"火\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk + 10)\n\nclass WaterPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"水\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk + 20)\n\nclass GrassPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"草\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk)\n        self.heal(15)\n\nteam = [\n    FirePokemon(\"火球鼠\", 39, 52),\n    WaterPokemon(\"小鋸鱷\", 50, 65),\n    GrassPokemon(\"菊草葉\", 45, 49),\n]\ndummy = Pokemon(\"沙包\", \"無\", 300, 0)\nfor p in team:\n    p.special_attack(dummy)\n    print(dummy.hp)",
    "opts": [
@@ -846,12 +1571,12 @@
    ],
    "ans": 1,
    "exp": "同一句 p.special_attack(dummy)，火、水、草各自執行自己的版本，這是多型。火 52 + 10 = 62，水 65 + 20 = 85，草 49；300 依序扣成 238、153、104。草系的 heal(15) 是回自己的血，不是沙包的。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "inherit_10",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass FirePokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"火\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk + 10)\n\nclass WaterPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"水\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk + 20)\n\nclass GrassPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"草\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk)\n        self.heal(15)\n\ng = GrassPokemon(\"妙蛙種子\", 45, 49)\ng.take_damage(10)\ndummy = Pokemon(\"沙包\", \"無\", 200, 0)\ng.special_attack(dummy)\ng.special_attack(dummy)\nprint(g.hp, dummy.hp)",
    "opts": [
@@ -862,12 +1587,12 @@
    ],
    "ans": 3,
    "exp": "妙蛙種子先剩 35。第一招回 15 得 50，被父類別 heal 的 min 壓回 max_hp 45；第二招再回也還是 45。沙包被扣兩次 49：200 − 98 = 102。GrassPokemon 沒覆寫 heal，所以用的是 Pokemon 的有上限版本。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2
   },
   {
    "id": "inherit_11",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass WaterPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"水\", hp, atk)\n\n    def special_attack(self, other):\n        other.take_damage(self.atk + 20)\n\nclass Squirtle(WaterPokemon):\n    def __init__(self, name=\"傑尼龜\", hp=44, atk=48):\n        super().__init__(name, hp, atk)\n\nclass Wartortle(Squirtle):\n    def __init__(self, name=\"卡咪龜\", hp=59, atk=63):\n        super().__init__(name, hp, atk)\n\n    def bite(self, other):\n        other.take_damage(self.atk + 5)\n\nclass Blastoise(Wartortle):\n    def __init__(self, name=\"水箭龜\", hp=79, atk=83):\n        super().__init__(name, hp, atk)\n\ndummy = Pokemon(\"沙包\", \"無\", 500, 0)\nb = Blastoise()\nb.bite(dummy)\nb.special_attack(dummy)\nprint(b)\nprint(dummy.hp)",
    "opts": [
@@ -878,12 +1603,12 @@
    ],
    "ans": 0,
    "exp": "Blastoise() 用自己的預設值，並把 name、hp、atk 一路用 super() 往上傳，最後由 Pokemon 存下 83。bite 來自 Wartortle（83 + 5 = 88），special_attack 來自 WaterPokemon（83 + 20 = 103），500 − 191 = 309。進化後原本的招式全部保留，數值用的是自己這一隻的 atk。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 3
   },
   {
    "id": "inherit_12",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass Squirtle(Pokemon):\n    def __init__(self, name=\"傑尼龜\", hp=44, atk=48):\n        super().__init__(name, \"水\", hp, atk)\n\nclass Wartortle(Squirtle):\n    def __init__(self, name=\"卡咪龜\", hp=59, atk=63):\n        super().__init__(name, hp, atk)\n\n    def bite(self, other):\n        other.take_damage(self.atk + 5)\n\ndummy = Pokemon(\"沙包\", \"無\", 500, 0)\nWartortle().bite(dummy)\nSquirtle().bite(dummy)\nprint(dummy.hp)",
    "opts": [
@@ -894,12 +1619,12 @@
    ],
    "ans": 2,
    "exp": "bite 定義在進化後的 Wartortle。方法查找只會由子類別往父類別找，Squirtle 往上只有 Pokemon、object，找不到 bite，因此發生 AttributeError。繼承不是變身，Squirtle() 不會因為有子類別就學會新招。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 1
   },
   {
    "id": "inherit_13",
    "topic": "inherit",
-   "level": 1,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    pass\n\nclass FirePokemon(Pokemon):\n    pass\n\nclass Vulpix(FirePokemon):\n    pass\n\nclass Ninetales(Vulpix):\n    pass\n\nprint([c.__name__ for c in Ninetales.__mro__])",
    "opts": [
@@ -910,12 +1635,12 @@
    ],
    "ans": 0,
    "exp": "__mro__ 依方法查找的順序列出類別：從自己（最下層）開始，逐層往父類別，最後一定是 object。Python 呼叫方法時就照這個順序尋找，找到第一個就使用。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 1
   },
   {
    "id": "inherit_14",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def cry(self):\n        return \"...\"\n\n    def intro(self):\n        return \"我是\" + self.cry()\n\nclass Electric(Pokemon):\n    def cry(self):\n        return \"啾\"\n\nclass Pikachu(Electric):\n    pass\n\nclass Raichu(Pikachu):\n    def cry(self):\n        return \"萊\" + super().cry()\n\nfor p in [Pokemon(), Pikachu(), Raichu()]:\n    print(p.intro())",
    "opts": [
@@ -926,12 +1651,12 @@
    ],
    "ans": 0,
    "exp": "intro 只寫在 Pokemon，但裡面的 self.cry() 會從 self 實際的類別開始查找。Pikachu 自己沒有 cry，往上在 Electric 找到「啾」。Raichu 的 super().cry() 從下一層 Pikachu 開始往上找，也是 Electric 的「啾」，不是 Pokemon 的「...」。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 3
   },
   {
    "id": "inherit_15",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass ElectricPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"電\", hp, atk)\n\n    def special_attack(self, other):\n        damage = self.atk * 2\n        print(f\"{self.name} 十萬伏特，傷害 {damage}\")\n        other.take_damage(damage)\n\nclass Pichu(ElectricPokemon):\n    def __init__(self, name=\"皮丘\", hp=20, atk=40):\n        super().__init__(name, hp, atk)\n\nclass Pikachu(Pichu):\n    def __init__(self, name=\"皮卡丘\", hp=35, atk=55):\n        super().__init__(name, hp, atk)\n\n    def special_attack(self, other):\n        super().special_attack(other)\n        print(f\"{self.name} 追加電擊，傷害 15\")\n        other.take_damage(15)\n\ndummy = Pokemon(\"沙包\", \"無\", 400, 0)\nPichu().special_attack(dummy)\nPikachu().special_attack(dummy)\nprint(dummy.hp)",
    "opts": [
@@ -942,12 +1667,12 @@
    ],
    "ans": 1,
    "exp": "Pikachu 的 special_attack 是擴充：先用 super() 使出父類別的十萬伏特，再追加 15。父類別方法裡的 self 仍是皮卡丘，所以名字是皮卡丘、傷害是 55 × 2 = 110。沙包 400 − 80 − 110 − 15 = 195。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 3
   },
   {
    "id": "inherit_16",
    "topic": "inherit",
-   "level": 1,
    "q": "battle(a, b) 函式只呼叫 a.attack(b) 與 is_alive()，完全不需要知道傷害怎麼計算、相剋怎麼判斷。這體現了 OOP 的哪一個概念？",
    "code": "",
    "opts": [
@@ -958,12 +1683,12 @@
    ],
    "ans": 2,
    "exp": "抽象是指使用者只需知道物件「能做什麼」，不用管怎麼做到，課程例子正是 battle() 只呼叫 attack()。繼承是子類別沿用父類別；多型是同一呼叫各自執行不同版本；組合（has-a）不是 OOP 四個概念之一。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "inherit_17",
    "topic": "inherit",
-   "level": 1,
    "q": "for p in team: p.special_attack(dummy) 這一句，火、水、草系各自執行自己的 special_attack 版本，新增電系時迴圈也不用改。這稱為什麼？",
    "code": "",
    "opts": [
@@ -974,12 +1699,12 @@
    ],
    "ans": 1,
    "exp": "同一個呼叫產生不同行為就是多型。只要新的子類別也有 special_attack，就能直接加入 team，迴圈完全不需修改。封裝指的是 _hp 加 setter 把檢查藏在類別內。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "inherit_18",
    "topic": "inherit",
-   "level": 1,
    "q": "依課程「何時應該使用 class」的建議，下列哪一種情境寫函式就夠了，不必寫成 class？",
    "code": "",
    "opts": [
@@ -990,12 +1715,12 @@
    ],
    "ans": 2,
    "exp": "只需計算一個結果、資料只用一次時，寫成 class 反而降低可讀性。大量同結構資料、需要保護的資料（如 HP）、相似但有差異（各系寶可夢）才適合 class。多個函式反覆傳遞同一組資料時，就該考慮改寫成 class。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "inherit_19",
    "topic": "inherit",
-   "level": 1,
    "q": "Trainer 物件有一個 team 串列存放寶可夢物件；FirePokemon 是 Pokemon 的子類別。這兩組關係分別是什麼？",
    "code": "",
    "opts": [
@@ -1006,12 +1731,12 @@
    ],
    "ans": 0,
    "exp": "訓練家「擁有」寶可夢，但訓練家不是一種寶可夢，所以是 has-a 組合。火系寶可夢「是一種」寶可夢，用 class FirePokemon(Pokemon) 繼承，是 is-a。可用 isinstance(火系, Pokemon) 為 True 來驗證 is-a。",
-   "verify": "none"
+   "verify": "none",
+   "diff": 1
   },
   {
    "id": "inherit_20",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\n    def attack(self, other):\n        other.take_damage(self.atk)\n\nclass FirePokemon(Pokemon):\n    def special_attack(self, other):\n        other.take_damage(self.atk + 10)\n\nclass WaterPokemon(Pokemon):\n    def special_attack(self, other):\n        other.take_damage(self.atk + 20)\n\nteam = [\n    FirePokemon(\"火球鼠\", \"火\", 39, 52),\n    WaterPokemon(\"小鋸鱷\", \"水\", 50, 65),\n    Pokemon(\"胖丁\", \"一般\", 115, 45),\n]\ndummy = Pokemon(\"沙包\", \"無\", 300, 0)\nfor p in team:\n    if isinstance(p, FirePokemon):\n        p.special_attack(dummy)\n    else:\n        p.attack(dummy)\nprint(dummy.hp, sum(isinstance(p, Pokemon) for p in team))",
    "opts": [
@@ -1022,12 +1747,15 @@
    ],
    "ans": 1,
    "exp": "只有火球鼠是 FirePokemon，用招式 62；小鋸鱷不是 FirePokemon，走 else 用繼承來的普通 attack 65（不是水槍 85）；胖丁 45。300 − 172 = 128。三隻都是 Pokemon 或其子類別，isinstance 全為 True，加總 3。",
-   "verify": "output"
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "tools"
+   ]
   },
   {
    "id": "inherit_21",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼，會發生什麼事？",
    "code": "class Pokemon:\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.max_hp = hp\n        self.atk = atk\n\n    def heal(self, amount):\n        self.hp = min(self.hp + amount, self.max_hp)\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def __str__(self):\n        return f\"{self.name}（{self.ptype}） HP {self.hp}/{self.max_hp}\"\n\nclass GrassPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"草\", hp, atk)\n\ng = GrassPokemon(\"喇叭芽\", \"草\", 50, 75)\nprint(g)",
    "opts": [
@@ -1038,12 +1766,12 @@
    ],
    "ans": 2,
    "exp": "建立子類別實例時呼叫的是子類別自己的 __init__(self, name, hp, atk)，系別已固定在 super() 裡傳 \"草\"，外部不必也不能再傳系別。多傳一個引數就發生 TypeError，連 super().__init__ 都還沒執行。",
-   "verify": "error"
+   "verify": "error",
+   "diff": 2
   },
   {
    "id": "inherit_22",
    "topic": "inherit",
-   "level": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
    "code": "class Pokemon:\n    beats = {\"火\": \"草\", \"草\": \"水\", \"水\": \"火\", \"電\": \"水\"}\n\n    def __init__(self, name, ptype, hp, atk):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n        self.atk = atk\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\n    def is_alive(self):\n        return self.hp > 0\n\n    def attack(self, other):\n        damage = self.atk\n        if self.beats.get(self.ptype) == other.ptype:\n            damage = damage * 2\n        other.take_damage(damage)\n\nclass GrassPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"草\", hp, atk)\n\nclass WaterPokemon(Pokemon):\n    def __init__(self, name, hp, atk):\n        super().__init__(name, \"水\", hp, atk)\n\ndef battle(a, b):\n    turn = 1\n    while a.is_alive() and b.is_alive():\n        a.attack(b)\n        if b.is_alive():\n            b.attack(a)\n        turn += 1\n    winner = a if a.is_alive() else b\n    return winner.name, turn - 1, winner.hp\n\nprint(battle(GrassPokemon(\"菊草葉\", 90, 30), WaterPokemon(\"小鋸鱷\", 100, 40)))",
    "opts": [
@@ -1054,6 +1782,336 @@
    ],
    "ans": 3,
    "exp": "草剋水，菊草葉每次打 60；水剋火不剋草，小鋸鱷每次打 40。第 1 回合：小鋸鱷剩 40、菊草葉剩 50；第 2 回合小鋸鱷歸 0，不反擊。迴圈結束時 turn 已多加 1 變 3，所以回傳 turn − 1 = 2。忘了相剋會算成小鋸鱷獲勝。",
+   "verify": "output",
+   "diff": 2,
+   "mix": [
+    "loop",
+    "func"
+   ]
+  },
+  {
+   "id": "inherit_n01",
+   "topic": "inherit",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def cry(self):\n        return self.name + \"叫了一聲\"\n\nclass BugPokemon(Pokemon):\n    def spin(self):\n        return self.name + \"吐絲\"\n\nb = BugPokemon(\"獨角蟲\")\nprint(b.cry())\nprint(b.spin())",
+   "opts": [
+    "Pokemon叫了一聲\n獨角蟲吐絲",
+    "獨角蟲叫了一聲",
+    "獨角蟲叫了一聲\n獨角蟲吐絲",
+    "叫了一聲\n吐絲"
+   ],
+   "ans": 2,
+   "exp": "BugPokemon 沒寫 __init__ 與 cry，會沿用父類別的版本，所以 name 有被設定、cry 也能用。spin 是子類別新增的方法。self 永遠是點前面的那隻獨角蟲。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n02",
+   "topic": "inherit",
+   "diff": 1,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    ptype = \"一般\"\n\nclass FirePokemon(Pokemon):\n    ptype = \"火\"\n\nclass Vulpix(FirePokemon):\n    pass\n\nprint(Pokemon.ptype, Vulpix.ptype, Vulpix().ptype)",
+   "opts": [
+    "一般 一般 一般",
+    "一般 火 一般",
+    "火 火 火",
+    "一般 火 火"
+   ],
+   "ans": 3,
+   "exp": "查找屬性時從自己的類別往父類別找（__mro__ 順序）：Vulpix 沒有 ptype，先找到 FirePokemon 的「火」就停下。子類別定義同名類別屬性不會改到父類別，Pokemon.ptype 仍是「一般」。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n03",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, ptype=\"一般\"):\n        self.name = name\n        self.ptype = ptype\n\nclass IcePokemon(Pokemon):\n    def __init__(self, name):\n        self.ptype = \"冰\"\n        super().__init__(name)\n\np = IcePokemon(\"雪童子\")\nprint(p.name, p.ptype)",
+   "opts": [
+    "雪童子 冰",
+    "雪童子 None",
+    "雪童子 一般",
+    "AttributeError: 'IcePokemon' object has no attribute 'name'"
+   ],
+   "ans": 2,
+   "exp": "子類別先設 self.ptype = \"冰\"，接著 super().__init__(name) 執行父類別的 __init__，沒傳 ptype 就用預設「一般」覆蓋掉。順序很重要：子類別自己的設定要寫在 super().__init__ 之後，或直接把「冰」傳給 super()。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n04",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def __str__(self):\n        return f\"{self.name} HP{self.hp}\"\n\nclass Shiny(Pokemon):\n    def __str__(self):\n        return \"★\" + super().__str__() + \"★\"\n\nclass ShinyMega(Shiny):\n    def __str__(self):\n        return \"Mega \" + super().__str__()\n\nprint(ShinyMega(\"暴鯉龍\", 95))\nprint(Shiny(\"鯉魚王\", 20))",
+   "opts": [
+    "★Mega 暴鯉龍 HP95★\n★鯉魚王 HP20★",
+    "Mega ★暴鯉龍 HP95★\n★鯉魚王 HP20★",
+    "Mega 暴鯉龍 HP95\n★鯉魚王 HP20★",
+    "Mega ★暴鯉龍 HP95★\nMega ★鯉魚王 HP20★"
+   ],
+   "ans": 1,
+   "exp": "延伸 __str__：ShinyMega 先取得 super()（Shiny）的結果「★暴鯉龍 HP95★」，再在前面加 Mega。Shiny 的 super() 是 Pokemon，產生基本字串後前後加星號。父類別 Shiny 的實例不會用到子類別 ShinyMega 的版本。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n05",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, atk):\n        self.name = name\n        self.atk = atk\n\n    def power(self):\n        return self.atk\n\nclass FirePokemon(Pokemon):\n    def power(self):\n        return self.atk + 10\n\nclass WaterPokemon(Pokemon):\n    def power(self):\n        return self.atk * 2\n\nclass Magikarp(WaterPokemon):\n    def power(self):\n        return 0\n\nteam = [FirePokemon(\"火爆猴\", 80), WaterPokemon(\"蚊香君\", 50), Magikarp(\"鯉魚王\", 10), Pokemon(\"胖丁\", 45)]\nprint([p.power() for p in team])",
+   "opts": [
+    "[90, 100, 0, 45]",
+    "[90, 100, 20, 45]",
+    "[80, 50, 10, 45]",
+    "[90, 100, 0, 55]"
+   ],
+   "ans": 0,
+   "exp": "多型：同一句 p.power()，各物件執行自己類別（或最近的祖先）的版本。Magikarp 覆寫成 0，不會沿用 WaterPokemon 的 ×2；胖丁是一般 Pokemon，用父類別原版 45。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n06",
+   "topic": "inherit",
+   "diff": 2,
+   "mix": [
+    "loop"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def take_damage(self, amount):\n        self.hp = max(self.hp - amount, 0)\n\nclass RapidPokemon(Pokemon):\n    def combo(self, other, times):\n        hits = 0\n        for i in range(times):\n            if other.hp == 0:\n                break\n            other.take_damage(self.atk)\n            hits += 1\n        return hits\n\na = RapidPokemon(\"飛天螳螂\", 70, 25)\nb = Pokemon(\"大岩蛇\", 60, 45)\nprint(a.combo(b, 5), b.hp)",
+   "opts": [
+    "5 0",
+    "3 -15",
+    "2 10",
+    "3 0"
+   ],
+   "ans": 3,
+   "exp": "子類別新增的 combo 呼叫繼承來的 take_damage。60→35→10→0（被 max 擋在 0），第 4 次迴圈開頭發現 HP 已是 0 就 break，所以只打中 3 下。take_damage 用 max 保底，HP 不會變負數。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n07",
+   "topic": "inherit",
+   "diff": 2,
+   "mix": [
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\nclass FirePokemon(Pokemon):\n    pass\n\nclass WaterPokemon(Pokemon):\n    pass\n\nclass Charmander(FirePokemon):\n    pass\n\nteam = [Charmander(\"小火龍\"), WaterPokemon(\"傑尼龜\"), FirePokemon(\"六尾\"), Pokemon(\"伊布\")]\ncount = {}\nfor p in team:\n    key = \"火\" if isinstance(p, FirePokemon) else type(p).__name__\n    count[key] = count.get(key, 0) + 1\nprint(count)",
+   "opts": [
+    "{'Charmander': 1, 'WaterPokemon': 1, '火': 1, 'Pokemon': 1}",
+    "{'火': 2, 'WaterPokemon': 1}",
+    "{'火': 2, 'WaterPokemon': 1, 'Pokemon': 1}",
+    "{'火': 3, 'WaterPokemon': 1}"
+   ],
+   "ans": 2,
+   "exp": "isinstance 會把子孫類別也算進去：Charmander 繼承 FirePokemon，所以小火龍也算火系。type(p).__name__ 只看物件實際的類別名稱。用 dict.get(key, 0) + 1 計數，字典依第一次出現的順序排列。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n08",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    pass\n\nclass ElectricPokemon(Pokemon):\n    pass\n\nclass Pikachu(ElectricPokemon):\n    pass\n\np = Pikachu()\nprint(type(p) == ElectricPokemon, isinstance(p, ElectricPokemon))\nprint(Pikachu.__mro__[2].__name__, isinstance(Pokemon(), Pikachu))",
+   "opts": [
+    "True True\nPokemon False",
+    "False True\nElectricPokemon False",
+    "False True\nPokemon True",
+    "False True\nPokemon False"
+   ],
+   "ans": 3,
+   "exp": "type(p) 只回傳實際類別 Pikachu，不等於父類別；isinstance 認得整條繼承鏈。__mro__ 是 (Pikachu, ElectricPokemon, Pokemon, object)，索引 2 是 Pokemon。反過來父類別的實例不是子類別的實例。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n09",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼，會發生什麼事？",
+   "code": "class Pokemon:\n    def __init__(self, name, ptype, hp):\n        self.name = name\n        self.ptype = ptype\n        self.hp = hp\n\nclass GrassPokemon(Pokemon):\n    def __init__(self, name, hp):\n        super().__init__(name, \"草\", hp)\n\nclass Bulbasaur(GrassPokemon):\n    def __init__(self):\n        super().__init__(\"妙蛙種子\", \"草\", 45)\n\ng = GrassPokemon(\"走路草\", 45)\nprint(g.ptype)\nb = Bulbasaur()\nprint(b.name)",
+   "opts": [
+    "印出 草 後發生 TypeError（GrassPokemon 的 __init__ 只收 name 與 hp）",
+    "草\n妙蛙種子",
+    "草\n草",
+    "印出 草 後發生 AttributeError: 'Bulbasaur' object has no attribute 'name'"
+   ],
+   "ans": 0,
+   "exp": "super() 指的是直接的父類別。Bulbasaur 的 super() 是 GrassPokemon，它的 __init__ 只收 name、hp（系別已自己補上），卻被傳入 3 個參數，所以 TypeError。多層繼承時要照「上一層」的參數表傳，不是最上層 Pokemon 的。",
+   "verify": "error"
+  },
+  {
+   "id": "inherit_n10",
+   "topic": "inherit",
+   "diff": 3,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, atk):\n        self.name = name\n        self.atk = atk\n\n    def bonus(self):\n        return 0\n\n    def attack(self):\n        return self.atk + self.bonus()\n\nclass FirePokemon(Pokemon):\n    def bonus(self):\n        return 10\n\nclass Ponyta(FirePokemon):\n    def bonus(self):\n        return super().bonus() + 5\n\n    def attack(self):\n        return super().attack() * 2\n\nprint(Pokemon(\"拉達\", 56).attack(), FirePokemon(\"六尾\", 41).attack(), Ponyta(\"小火馬\", 85).attack())",
+   "opts": [
+    "56 51 190",
+    "56 51 200",
+    "56 41 200",
+    "56 51 180"
+   ],
+   "ans": 1,
+   "exp": "attack 定義在父類別，但裡面的 self.bonus() 依 self 實際的類別找：六尾用 FirePokemon 的 10 → 51。小火馬：Ponyta.attack 呼叫 super().attack()（Pokemon 版），其中 self.bonus() 仍是 Ponyta 版 = 10 + 5 = 15，85 + 15 = 100，再 ×2 = 200。以為父類別方法只會呼叫父類別的 bonus 就會算錯。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n11",
+   "topic": "inherit",
+   "diff": 1,
+   "q": "子類別覆寫了 __init__，又想保留父類別 __init__ 設定 name、hp 的程式，應該怎麼做？",
+   "code": "",
+   "opts": [
+    "什麼都不用做，Python 會先自動執行父類別的 __init__",
+    "把子類別的方法改名為 __init2__，兩個都會被自動呼叫",
+    "在子類別 __init__ 裡呼叫 super().__init__(...)，再設定自己獨有的屬性",
+    "在類別外面寫一次 Pokemon.__init__()，所有子類別都會套用"
+   ],
+   "ans": 2,
+   "exp": "子類別定義了自己的 __init__ 就會覆寫父類別版本，Python 不會自動再執行父類別的 __init__。要保留父類別設定 name、hp 的程式，就在子類別裡呼叫 super().__init__(...)，再加上獨有屬性。",
+   "verify": "none"
+  },
+  {
+   "id": "inherit_n12",
+   "topic": "inherit",
+   "diff": 2,
+   "mix": [
+    "func",
+    "loop"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp, atk):\n        self.name = name\n        self.hp = hp\n        self.atk = atk\n\n    def attack(self, other):\n        other.hp -= self.atk\n\nclass Healer(Pokemon):\n    def attack(self, other):\n        super().attack(other)\n        self.hp += 5\n\ndef battle(a, b, rounds=2):\n    for _ in range(rounds):\n        a.attack(b)\n        b.attack(a)\n    return a.hp, b.hp\n\nprint(battle(Healer(\"吉利蛋\", 50, 10), Pokemon(\"怪力\", 60, 20)))\nprint(battle(Pokemon(\"腕力\", 70, 15), Healer(\"幸福蛋\", 40, 5), 1))",
+   "opts": [
+    "(20, 40)\n(65, 30)",
+    "(10, 40)\n(65, 25)",
+    "(20, 40)\n(65, 25)",
+    "(30, 40)\n(65, 30)"
+   ],
+   "ans": 0,
+   "exp": "battle 只呼叫 attack，不管對方是哪一類（抽象＋多型）。Healer 的 attack 先用 super() 打人再回 5：吉利蛋每輪 +5 −20，兩輪 50→20；怪力被打兩次 60→40。第二場只打 1 輪（覆蓋預設值）：幸福蛋 40−15 = 25，反擊後回 5 變 30；腕力 70−5 = 65。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n13",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def move(self):\n        return \"撞擊\"\n\nclass FirePokemon(Pokemon):\n    def move(self):\n        return \"火花\"\n\nclass Trainer:\n    def __init__(self, name):\n        self.name = name\n        self.team = []\n\n    def command(self):\n        return [p.name + \":\" + p.move() for p in self.team]\n\nt = Trainer(\"小智\")\nt.team.append(FirePokemon(\"小火龍\"))\nt.team.append(Pokemon(\"比比鳥\"))\nprint(t.command(), isinstance(t, Pokemon))",
+   "opts": [
+    "['小火龍:撞擊', '比比鳥:撞擊'] False",
+    "['小火龍:火花', '比比鳥:撞擊'] False",
+    "['小火龍:火花', '比比鳥:撞擊'] True",
+    "['小火龍:火花', '比比鳥:火花'] False"
+   ],
+   "ans": 1,
+   "exp": "Trainer 擁有（has-a）一串寶可夢，但它本身不是寶可夢（不是 is-a），所以 isinstance(t, Pokemon) 為 False。command 對每隻呼叫 move()，火系用覆寫版「火花」，一般寶可夢用父類別的「撞擊」。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n14",
+   "topic": "inherit",
+   "diff": 2,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    multiplier = 1\n\n    def __init__(self, name, atk):\n        self.name = name\n        self.atk = atk\n\n    def damage(self):\n        return self.atk * self.multiplier\n\nclass Legendary(Pokemon):\n    multiplier = 3\n\na = Legendary(\"急凍鳥\", 20)\nb = Pokemon(\"瓦斯彈\", 30)\nb.multiplier = 2\nPokemon.multiplier = 5\nprint(a.damage(), b.damage())",
+   "opts": [
+    "100 60",
+    "60 150",
+    "20 60",
+    "60 60"
+   ],
+   "ans": 3,
+   "exp": "self.multiplier 依「實例 → 自己的類別 → 父類別」順序找。急凍鳥在 Legendary 找到 3，父類別改成 5 不影響它：20×3 = 60。瓦斯彈有自己的實例屬性 2，優先於類別屬性：30×2 = 60。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n15",
+   "topic": "inherit",
+   "diff": 3,
+   "mix": [
+    "str",
+    "tools"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def special(self):\n        return 0\n\n    @classmethod\n    def from_line(cls, line):\n        name, hp = line.split(\":\")\n        return cls(name, int(hp))\n\nclass FirePokemon(Pokemon):\n    def special(self):\n        return 30\n\nclass WaterPokemon(Pokemon):\n    def special(self):\n        return super().special() + 20\n\nkinds = {\"火\": FirePokemon, \"水\": WaterPokemon}\nlines = [\"火 火伊布:65\", \"水 水伊布:130\", \"電 雷伊布:65\", \"火 火伊布:x\"]\ntotal = 0\nfor s in lines:\n    k, rest = s.split()\n    try:\n        p = kinds.get(k, Pokemon).from_line(rest)\n    except ValueError:\n        print(\"壞資料\", rest)\n        continue\n    total += p.special()\n    print(type(p).__name__, p.hp)\nprint(total)",
+   "opts": [
+    "Pokemon 65\nPokemon 130\nPokemon 65\n壞資料 火伊布:x\n0",
+    "FirePokemon 65\nWaterPokemon 130\n壞資料 雷伊布:65\n壞資料 火伊布:x\n50",
+    "FirePokemon 65\nWaterPokemon 130\nPokemon 65\n壞資料 火伊布:x\n50",
+    "FirePokemon 65\nWaterPokemon 130\nPokemon 65\n壞資料 火伊布:x\n30"
+   ],
+   "ans": 2,
+   "exp": "字典的值是類別本身，kinds.get(k, Pokemon) 找不到「電」就退回 Pokemon；from_line 是 classmethod，cls 就是被呼叫的那個類別，因此建出對應子類別。水系 special 是 super() 的 0 再加 20，總計 30 + 20 + 0 = 50；int(\"x\") 的 ValueError 被接住後 continue。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n16",
+   "topic": "inherit",
+   "diff": 3,
+   "mix": [
+    "list"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    moves = []\n\n    def __init__(self, name):\n        self.name = name\n\n    def learn(self, m):\n        self.moves.append(m)\n\nclass FirePokemon(Pokemon):\n    pass\n\nclass WaterPokemon(Pokemon):\n    moves = [\"水槍\"]\n\na = FirePokemon(\"小火龍\")\nb = WaterPokemon(\"傑尼龜\")\nc = Pokemon(\"伊布\")\na.learn(\"火花\")\nb.learn(\"泡沫\")\nc.learn(\"撞擊\")\nprint(c.moves, len(b.moves))\nprint(FirePokemon.moves is Pokemon.moves)",
+   "opts": [
+    "['撞擊'] 2\nFalse",
+    "['火花', '撞擊'] 2\nTrue",
+    "['火花', '泡沫', '撞擊'] 3\nTrue",
+    "['火花', '撞擊'] 1\nFalse"
+   ],
+   "ans": 1,
+   "exp": "FirePokemon 沒定義 moves，self.moves 找到的是 Pokemon 的那一份串列，append 會改到父類別，伊布也看得到「火花」。WaterPokemon 自己定義了 moves，傑尼龜 append 到的是 ['水槍'] 那份，長度 2。FirePokemon.moves 與 Pokemon.moves 是同一個物件。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n17",
+   "topic": "inherit",
+   "diff": 3,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        print(\"P\", name, hp)\n        self.name = name\n        self.hp = hp\n\nclass Charmander(Pokemon):\n    def __init__(self, name=\"小火龍\", hp=39):\n        super().__init__(name, hp)\n        print(\"C\", self.hp)\n\nclass Charmeleon(Charmander):\n    def __init__(self, name=\"火恐龍\", hp=58):\n        super().__init__(name, hp + 2)\n        self.hp *= 2\n        print(\"M\", self.hp)\n\nclass Charizard(Charmeleon):\n    def __init__(self):\n        super().__init__(\"噴火龍\")\n        print(\"Z\", self.name, self.hp)\n\nCharizard()",
+   "opts": [
+    "P 噴火龍 60\nC 60\nM 120\nZ 噴火龍 120",
+    "Z 噴火龍 120\nM 120\nC 60\nP 噴火龍 60",
+    "P 噴火龍 58\nC 58\nM 116\nZ 噴火龍 116",
+    "P 小火龍 39\nC 39\nM 78\nZ 噴火龍 78"
+   ],
+   "ans": 0,
+   "exp": "Charizard 只傳名字，hp 用 Charmeleon 的預設 58，往上傳 58 + 2 = 60；Charmander 收到明確的 \"噴火龍\" 與 60，不用自己的預設值。super().__init__ 寫在各層最前面，所以最上層 Pokemon 先印，再一路回到下層：P → C → M（hp ×2 = 120）→ Z。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n18",
+   "topic": "inherit",
+   "diff": 3,
+   "mix": [
+    "dom",
+    "crawl"
+   ],
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "from bs4 import BeautifulSoup\n\nhtml = \"\"\"\n<div class=\"card fire\" data-atk=\"52\">小火龍</div>\n<div class=\"card water\" data-atk=\"48\">傑尼龜</div>\n<div class=\"card\" data-atk=\"45\">皮卡丘</div>\n<div class=\"card fire\" data-atk=\"41\">六尾</div>\n\"\"\"\n\nclass Pokemon:\n    def __init__(self, name, atk):\n        self.name = name\n        self.atk = atk\n\n    def power(self):\n        return self.atk\n\nclass FirePokemon(Pokemon):\n    def power(self):\n        return super().power() + 10\n\nclass WaterPokemon(Pokemon):\n    def power(self):\n        return self.atk * 2\n\nsoup = BeautifulSoup(html, \"html.parser\")\nteam = []\nfor div in soup.select(\"div.card\"):\n    cls = Pokemon\n    if \"fire\" in div[\"class\"]:\n        cls = FirePokemon\n    elif \"water\" in div[\"class\"]:\n        cls = WaterPokemon\n    team.append(cls(div.text, int(div[\"data-atk\"])))\nbest = max(team, key=lambda p: p.power())\nprint(best.name, best.power(), sum(isinstance(p, FirePokemon) for p in team))",
+   "opts": [
+    "小火龍 62 2",
+    "傑尼龜 96 4",
+    "小火龍 52 2",
+    "傑尼龜 96 2"
+   ],
+   "ans": 3,
+   "exp": "div[\"class\"] 在 BeautifulSoup 中是串列（如 ['card', 'fire']），用 in 判斷是否含 fire / water 來決定要建立哪個類別。power 多型：小火龍 52 + 10 = 62、傑尼龜 48×2 = 96、皮卡丘 45、六尾 51，最大是傑尼龜。isinstance 數到 2 隻火系。",
+   "verify": "output"
+  },
+  {
+   "id": "inherit_n19",
+   "topic": "inherit",
+   "diff": 3,
+   "q": "執行下列程式碼後，輸出結果為何？",
+   "code": "class Pokemon:\n    def __init__(self, name, atk):\n        self.name = name\n        self.atk = atk\n\n    def bonus(self):\n        return 5\n\n    def special_attack(self):\n        return self.atk + self.bonus()\n\nclass Pikachu(Pokemon):\n    def bonus(self):\n        return super().bonus() * 2\n\n    def special_attack(self):\n        return super().special_attack() + 1\n\nclass Raichu(Pikachu):\n    def bonus(self):\n        return 100\n\n    def special_attack(self):\n        return super().special_attack() * 2\n\nprint(Pikachu(\"皮卡丘\", 55).special_attack())\nprint(Raichu(\"雷丘\", 90).special_attack())",
+   "opts": [
+    "61\n192",
+    "66\n202",
+    "66\n382",
+    "66\n380"
+   ],
+   "ans": 2,
+   "exp": "皮卡丘：Pokemon 版算 55 + self.bonus()，self 是 Pikachu，bonus = 5×2 = 10 → 65，再 +1 = 66。雷丘：Raichu → super() 到 Pikachu → super() 到 Pokemon，一路往上，但 self.bonus() 永遠從 Raichu 開始找，得到 100：90 + 100 = 190，回到 Pikachu +1 = 191，回到 Raichu ×2 = 382。",
    "verify": "output"
   }
  ],

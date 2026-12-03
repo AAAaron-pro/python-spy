@@ -292,3 +292,21 @@ table.kv td { word-break: break-all; }
 b, strong { font-weight: 750; }
 b.code { font: 700 .93em var(--mono); color: var(--brand); background: color-mix(in srgb, var(--brand) 9%, transparent); padding: 0 3px; border-radius: 4px; }
 .feedback b.code, .note b.code { word-break: break-word; }
+
+/* 難度與單元標籤、刷題設定 */
+.chip.d1 { background: var(--ok-soft); color: var(--ok); }
+.chip.d2 { background: color-mix(in srgb, var(--warn) 16%, transparent); color: var(--warn); }
+.chip.d3 { background: var(--bad-soft); color: var(--bad); }
+.chip.mixq { background: var(--accent-soft); color: var(--accent); }
+.reveal { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0 8px; }
+a.chip.unit { text-decoration: none; border: 1px solid var(--brand); color: var(--brand); background: var(--surface); }
+a.chip.unit:hover { background: var(--brand); color: var(--brand-ink); }
+.unit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px; margin-top: 8px; }
+.unit-grid label { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 8px 12px; min-height: 44px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: var(--surface); font-size: 15px; }
+.unit-grid label:has(input:checked) { border-color: var(--brand); background: var(--surface-2); }
+.unit-grid input, .choice input[type=checkbox] { accent-color: var(--brand); width: 18px; height: 18px; }
+.unit-grid .wk { font: 600 11px var(--mono); color: var(--muted); margin-right: 6px; }
+.back-drill { margin-bottom: 4px; }
+
+/* 程式碼不要連字（//= 之類會被合成一個符號） */
+pre.code, .mono, .v.mono, b.code, code, .viz-out, .tree, .slice-expr { font-variant-ligatures: none; font-feature-settings: "liga" 0, "calt" 0; }

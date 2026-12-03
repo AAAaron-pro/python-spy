@@ -2,6 +2,7 @@
 
 Usage:  python tools/build.py              # validate + verify all, write data/bank.js
         python tools/build.py --check FILE # validate + verify one source file only, write nothing
+        add --strict to fail when a topic misses its easy/normal/hard quota or mixed-question minimum
 Needs a Python that has bs4 installed (web questions parse HTML locally).
 """
 import json, re, subprocess, sys
@@ -26,6 +27,11 @@ TOPICS = [
     ("crawl", "爬蟲實作：requests・BeautifulSoup・API", "W11"),
 ]
 TOPIC_IDS = {t[0] for t in TOPICS}
+# 每個單元的題數配額（容易, 普通, 困難）：合計 500 = 200 / 200 / 100
+QUOTA = {t: (17, 17, 8) for t in ("io", "str", "loop", "tools", "class", "encap", "http", "dom")}
+QUOTA.update({t: (16, 16, 9) for t in ("list", "func", "inherit", "crawl")})
+MIN_MIX = 2  # 每單元在「普通」與「困難」各至少幾題混合單元大題
+DIFF_NAME = {1: "容易", 2: "普通", 3: "困難"}
 
 
 def norm(s):
@@ -44,7 +50,7 @@ def run(code):
 
 def check_question(q, seen):
     errs = []
-    need = ["id", "topic", "level", "q", "code", "opts", "ans", "exp", "verify"]
+    need = ["id", "topic", "diff", "q", "code", "opts", "ans", "exp", "verify"]
     for k in need:
         if k not in q:
             errs.append(f"missing field {k}")
@@ -55,8 +61,16 @@ def check_question(q, seen):
     seen.add(q["id"])
     if q["topic"] not in TOPIC_IDS:
         errs.append(f"unknown topic {q['topic']}")
-    if q["level"] not in (1, 2):
-        errs.append("level must be 1 or 2")
+    if "level" in q:
+        errs.append("use diff (1/2/3), not level")
+    if q["diff"] not in (1, 2, 3):
+        errs.append("diff must be 1, 2 or 3")
+    mix = q.get("mix", [])
+    if mix:
+        if not isinstance(mix, list) or any(m not in TOPIC_IDS or m == q["topic"] for m in mix) or len(set(mix)) != len(mix):
+            errs.append("mix must list other known topic ids")
+        if q["diff"] == 1:
+            errs.append("mixed-unit questions must be diff 2 or 3")
     opts = q["opts"]
     if not (isinstance(opts, list) and len(opts) == 4 and all(isinstance(o, str) and o.strip() for o in opts)):
         errs.append("opts must be 4 non-empty strings")
@@ -99,13 +113,24 @@ def load(path):
 
 def main():
     check = len(sys.argv) > 2 and sys.argv[1] == "--check"
+    sys.argv = [a for a in sys.argv if a != "--strict"] + (["--strict"] if "--strict" in sys.argv else [])
     files = [Path(sys.argv[2])] if check else sorted(SRC.glob("*.json"))
     questions, concepts, bad, seen = [], [], 0, set()
     stats = {"output": 0, "error": 0, "none": 0}
     for f in files:
         qs, cs = load(f)
+        # run every question's code in parallel; duplicate-id check stays sequential
+        from concurrent.futures import ThreadPoolExecutor
+        dup = set()
         for q in qs:
-            e = check_question(q, seen)
+            if q.get("id") in seen:
+                dup.add(q.get("id"))
+            seen.add(q.get("id"))
+        with ThreadPoolExecutor(8) as ex:
+            results = list(ex.map(lambda q: check_question(q, set()), qs))
+        for q, e in zip(qs, results):
+            if q.get("id") in dup:
+                e = e + ["duplicate id"]
             if e:
                 bad += 1
                 print(f"[FAIL] {f.name} {q.get('id')}: " + "; ".join(e))
@@ -117,9 +142,23 @@ def main():
                 print(f"[FAIL] {f.name} concept {c.get('id')}: needs id/topic/title/points with a known topic")
         questions += qs
         concepts += cs
-    by_topic = {t[0]: sum(q["topic"] == t[0] for q in questions) for t in TOPICS}
     print(f"{len(questions)} questions, {len(concepts)} concepts, verified by execution: {stats}")
-    print("per topic:", by_topic)
+    print("topic     容易  普通  困難  | 目標        | 混合(普通/困難)")
+    quota_bad = []
+    for tid, _, _ in TOPICS:
+        got = [sum(q.get("topic") == tid and q.get("diff") == d for q in questions) for d in (1, 2, 3)]
+        mixn = [sum(q.get("topic") == tid and q.get("diff") == d and bool(q.get("mix")) for q in questions) for d in (2, 3)]
+        if sum(got) == 0:
+            continue
+        ok = tuple(got) == QUOTA[tid] and min(mixn) >= MIN_MIX
+        if not ok:
+            quota_bad.append(tid)
+        print(f"{tid:8} {got[0]:4} {got[1]:5} {got[2]:5}  | {QUOTA[tid]!s:11} | {mixn[0]}/{mixn[1]} {'OK' if ok else '<-- 未達配額'}")
+    tot = [sum(q.get("diff") == d for q in questions) for d in (1, 2, 3)]
+    print(f"合計 {sum(tot)} 題：容易 {tot[0]} / 普通 {tot[1]} / 困難 {tot[2]}（目標 500：200 / 200 / 100）")
+    if quota_bad and "--strict" in sys.argv:
+        print("quota not met:", quota_bad)
+        sys.exit(1)
     if bad:
         print(f"{bad} problem(s) — bank.js not written")
         sys.exit(1)

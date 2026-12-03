@@ -10,6 +10,10 @@
   const topicById = Object.fromEntries(BANK.topics.map(t => [t.id, t]));
   const qById = Object.fromEntries(BANK.questions.map(q => [q.id, q]));
   const NEW_TOPICS = new Set(["class", "encap", "inherit", "http", "dom", "crawl"]);
+  const DIFF = { 1: "容易", 2: "普通", 3: "困難" };
+  const diffChip = q => `<span class="chip d${q.diff}">${DIFF[q.diff]}</span>`;
+  const unitsOf = q => [q.topic, ...(q.mix || [])];
+  let drill = null; // 進行中的刷題：跳去觀念頁複習後可以接著刷
 
   // ---------- storage (per-browser convenience; export/import for moving devices) ----------
   function load() {
@@ -109,7 +113,7 @@
     const due = shuffle(qs.filter(q => { const r = S.q[q.id]; return r && r.seen && r.due <= now; })).sort((a, b) => S.q[a.id].box - S.q[b.id].box);
     // 新題：從精熟度最低的主題輪流抽，W8、W11 主題加倍權重
     const fresh = [];
-    const byTopic = BANK.topics.map(t => ({ t, list: shuffle(qs.filter(q => q.topic === t.id && !(S.q[q.id] && S.q[q.id].seen))).sort((a, b) => a.level - b.level) }))
+    const byTopic = BANK.topics.map(t => ({ t, list: shuffle(qs.filter(q => q.topic === t.id && !(S.q[q.id] && S.q[q.id].seen))).sort((a, b) => a.diff - b.diff) }))
       .filter(x => x.list.length)
       .sort((a, b) => { const sa = topicStats(a.t.id), sb = topicStats(b.t.id); return (sa.m / sa.total) - (sb.m / sb.total); });
     let round = 0;
@@ -136,7 +140,7 @@
           <p class="sub">${due ? `有 <b>${due}</b> 題到了該複習的時間，會優先出；` : ""}其餘從你最不熟的主題抽新題，第 8、11 週的題目出現機率加倍。答錯的題目 10 分鐘內會在同一輪再出一次。</p>
           <div class="row">
             <a class="btn primary big" href="#/study/daily">開始今日複習</a>
-            <a class="btn ghost" href="#/exam">模擬考</a>
+            <a class="btn ghost" href="#/exam">無限刷題</a>
           </div>
         </div>
         <div class="count" aria-label="距離 Exam 2 天數"><b>${daysLeft()}</b>天後 Exam 2<br><span class="small">12/8（二）</span></div>
@@ -177,7 +181,7 @@
   function topicQueue(tid, n = 15) {
     const qs = BANK.questions.filter(q => q.topic === tid), now = Date.now();
     const rank = q => { const r = S.q[q.id]; if (!r || !r.seen) return 0; if (r.due <= now) return 1 + r.box / 10; return 3 + r.box; };
-    return shuffle(qs).sort((a, b) => rank(a) - rank(b) || a.level - b.level).slice(0, n);
+    return shuffle(qs).sort((a, b) => rank(a) - rank(b) || a.diff - b.diff).slice(0, n);
   }
 
   // ---------- study session ----------
@@ -188,16 +192,16 @@
   }
 
   function showQuestion(sess) {
+    if (sess.endless && sess.i >= sess.queue.length) { const nq = nextDrill(sess); if (nq) sess.queue.push(nq); }
     const q = sess.queue[sess.i];
-    if (!q) return showSummary(sess);
+    if (!q) return sess.endless && !sess.done ? render(`<div class="empty"><h1>沒有符合條件的題目</h1><a class="btn primary" href="#/exam">改一下單元或難度</a></div>`, sess.tab) : showSummary(sess);
     const order = shuffle([0, 1, 2, 3]);
-    const t = topicById[q.topic];
     const pct = sess.i / sess.queue.length * 100;
     render(`
-      <div class="row"><b>${esc(sess.title)}</b><span class="spacer"></span><span class="muted small">${sess.i + 1} / ${sess.queue.length}</span><a class="btn ghost" href="#/">結束</a></div>
-      <div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>
+      <div class="row"><b>${esc(sess.title)}</b><span class="spacer"></span><span class="muted small">${sess.endless ? `第 ${sess.i + 1} 題・答對 ${sess.right} / ${sess.done}` : `${sess.i + 1} / ${sess.queue.length}`}</span><button class="btn ghost" id="quit">結束</button></div>
+      ${sess.endless ? `<div class="progress" aria-hidden="true"></div>` : `<div class="progress" aria-hidden="true"><i style="width:${pct}%"></i></div>`}
       <article class="card">
-        <div class="qhead"><span class="chip">${esc(t.name)}</span><span class="chip ${q.level === 2 ? "lv2" : ""}">${q.level === 2 ? "進階" : "基礎"}</span>${S.q[q.id] && S.q[q.id].wrong ? `<span>之前錯過 ${S.q[q.id].wrong} 次</span>` : ""}</div>
+        <div class="qhead">${diffChip(q)}${q.mix ? `<span class="chip mixq">混合大題</span>` : ""}${S.q[q.id] && S.q[q.id].wrong ? `<span>之前錯過 ${S.q[q.id].wrong} 次</span>` : ""}</div>
         <div class="qtext">${esc(q.q)}</div>
         ${codeBlock(q.code)}
         <div class="opts" role="group" aria-label="選項">
@@ -210,11 +214,12 @@
     const btns = [...$app.querySelectorAll(".opt")];
     let answered = false;
     const answer = btn => {
-      if (answered) return; answered = true;
+      if (answered) return; answered = true; sess.answeredIdx = sess.i;
       const pick = +btn.dataset.oi, ok = pick === q.ans;
       btns.forEach(b => { b.disabled = true; const oi = +b.dataset.oi; if (oi === q.ans) b.classList.add("right"); else if (b === btn) b.classList.add("wrong"); });
       grade(q.id, ok, false);
       sess.done++; if (ok) sess.right++;
+      if (sess.log) sess.log.push([q.id, ok]);
       let requeued = false;
       if (!ok) {
         sess.wrongIds.push(q.id);
@@ -224,6 +229,7 @@
       document.getElementById("fb").innerHTML = `
         <div class="feedback ${ok ? "ok" : "no"}">
           <div class="verdict">${ok ? "答對" : `答錯，正解是 ${LETTERS[order.indexOf(q.ans)]}`}</div>
+          <div class="reveal"><span class="muted small">${q.mix ? "考的單元" : "單元"}</span>${unitsOf(q).map(u => `<a class="chip unit" href="#/notes/${u}" title="去觀念頁複習">${esc(topicById[u].scope)}・${esc(shortName(topicById[u]))}</a>`).join("")}</div>
           <p>${emph(q.exp)}</p>
           ${q.trace && q.trace.length ? `<details><summary>逐步追蹤</summary><ol>${q.trace.map(s => `<li>${emph(s)}</li>`).join("")}</ol></details>` : ""}
           ${concept ? `<details><summary>相關觀念：${esc(concept.title)}</summary>${noteBody(concept)}</details>` : ""}
@@ -231,6 +237,7 @@
         </div>
         <div class="actions">
           <button class="btn primary" id="next">下一題 →</button>
+          <a class="btn" href="#/notes/${q.topic}">複習這個單元</a>
           ${ok ? `<button class="btn ghost" id="guess">其實是猜的</button>` : ""}
         </div>`;
       const nx = document.getElementById("next");
@@ -241,6 +248,7 @@
     };
     const next = () => { sess.i++; cleanup(); showQuestion(sess); };
     btns.forEach(b => b.addEventListener("click", () => answer(b)));
+    document.getElementById("quit").addEventListener("click", () => { cleanup(); if (sess.endless) { if (sess.answeredIdx === sess.i) sess.i++; showSummary(sess); } else location.hash = "#/"; });
     const onKey = e => {
       if (e.target.closest("input, textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
       const k = e.key.toUpperCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : LETTERS.indexOf(k);
@@ -263,30 +271,78 @@
     const wrong = [...new Set(sess.wrongIds)];
     render(`
       <section class="card">
-        <h1>這輪完成</h1>
-        <p class="sub">作答 ${sess.done} 次，答對 ${sess.right} 次（重出的題目也算一次）。</p>
-        ${wrong.length ? `<h2>這輪答錯過的 ${wrong.length} 題</h2>${wrong.map(id => mistakeRow(qById[id])).join("")}` : `<p>這輪全對，明天到期的題目會再回來。</p>`}
-        <div class="actions"><a class="btn primary" href="#/study/daily">再來 20 題</a><a class="btn" href="#/">回首頁</a></div>
+        <h1>${sess.endless ? "刷題紀錄" : "這輪完成"}</h1>
+        <p class="sub">作答 ${sess.done} 次，答對 ${sess.right} 次${sess.done ? `（${Math.round(sess.right / sess.done * 100)}%）` : ""}，重出的題目也算一次。</p>
+        ${sess.endless && sess.done ? unitBreakdown(sess) : ""}
+        ${wrong.length ? `<h2>答錯過的 ${wrong.length} 題</h2>${wrong.map(id => mistakeRow(qById[id])).join("")}` : sess.done ? `<p>全對，明天到期的題目會再回來。</p>` : ""}
+        <div class="actions">${sess.endless ? `<a class="btn primary" href="#/drill">繼續刷</a><a class="btn" href="#/exam">改單元或難度</a>` : `<a class="btn primary" href="#/study/daily">再來 20 題</a><a class="btn" href="#/">回首頁</a>`}</div>
       </section>`, sess.tab);
+  }
+
+  function unitBreakdown(sess) {
+    const per = {};
+    sess.log.forEach(([id, ok]) => { for (const u of unitsOf(qById[id])) { const r = per[u] = per[u] || { r: 0, n: 0 }; r.n++; if (ok) r.r++; } });
+    return `<table class="breakdown"><thead><tr><th>單元（混合大題每個單元都算）</th><th class="n">答對</th><th></th></tr></thead><tbody>${Object.entries(per).sort((a, b) => a[1].r / a[1].n - b[1].r / b[1].n)
+      .map(([u, v]) => `<tr><td>${esc(topicById[u].scope)}・${esc(topicById[u].name)}</td><td class="n">${v.r} / ${v.n}</td><td class="n"><a href="#/notes/${u}">複習</a></td></tr>`).join("")}</tbody></table>`;
+  }
+
+  // ---------- endless drill ----------
+  const drillCfg = () => Object.assign({ units: BANK.topics.map(t => t.id), diffs: [1, 2, 3] }, S.drill || {});
+  const drillPool = cfg => BANK.questions.filter(q => cfg.units.includes(q.topic) && cfg.diffs.includes(q.diff));
+  function nextDrill(sess) {
+    const pool = drillPool(sess.cfg), now = Date.now();
+    if (!pool.length) return null;
+    const k = Math.min(20, pool.length - 1);
+    const recent = new Set(k > 0 ? sess.queue.slice(-k).map(q => q.id) : []);
+    const cand = pool.filter(q => !recent.has(q.id));
+    // 先出到期的錯題，再出沒做過的，最後是最不熟的
+    const rank = q => { const r = S.q[q.id]; if (!r || !r.seen) return 1; if (r.due <= now) return r.wrong && r.box <= 1 ? 0 : 2; return 3 + r.box; };
+    const list = cand.length ? cand : pool, best = Math.min(...list.map(rank)), top = list.filter(q => rank(q) === best);
+    return top[Math.floor(Math.random() * top.length)];
+  }
+  function startDrill(cfg) {
+    drill = { queue: [], title: "刷題", tab: "exam", i: 0, done: 0, right: 0, retried: new Set(), wrongIds: [], log: [], endless: true, cfg };
+    showQuestion(drill);
   }
 
   // ---------- mock exam ----------
   function viewExamSetup() {
-    const hist = S.exams.slice(-5).reverse();
+    const hist = S.exams.slice(-5).reverse(), cfg = drillCfg();
+    const nOf = pred => BANK.questions.filter(pred).length;
     render(`
-      <h1>模擬考</h1>
-      <p class="sub">仿正式考試：限時、交卷前不給答案。題目涵蓋 W1–W11 全部主題（W1–W5 與 W8–W11 各半），交卷後答錯的題目自動排進複習。</p>
+      <h1>刷題</h1>
+      <p class="sub">選好單元和難度就一直刷，沒有題數上限。每題先只看得到難度，作答後才揭曉考的是哪個單元，點單元就能直接去複習。</p>
       <section class="card">
-        <div class="group-label" style="margin-top:0">題數與時間</div>
+        <div class="row"><div class="group-label" style="margin:0">單元</div><span class="spacer"></span><button class="btn ghost" data-sel="all">全選</button><button class="btn ghost" data-sel="none">清除</button></div>
+        <div class="unit-grid">${BANK.topics.map(t => `<label><input type="checkbox" name="u" value="${t.id}" ${cfg.units.includes(t.id) ? "checked" : ""}><span><span class="wk">${t.scope}</span>${esc(shortName(t))}</span><span class="muted small">${nOf(q => q.topic === t.id)}</span></label>`).join("")}</div>
+        <div class="group-label">難度</div>
+        <div class="choice">${[1, 2, 3].map(d => `<label><input type="checkbox" name="d" value="${d}" ${cfg.diffs.includes(d) ? "checked" : ""}><span class="chip d${d}">${DIFF[d]}</span><span class="muted small">${nOf(q => q.diff === d)} 題</span></label>`).join("")}</div>
+        <p class="small muted">混合單元的觀念大題只出現在「普通」和「困難」，依它主要考的單元篩選。</p>
+        <div class="actions"><button class="btn primary big" id="drill">開始刷題</button><span class="muted" id="pooln"></span>${drill && drill.done ? `<a class="btn" href="#/drill">接著剛剛刷（已做 ${drill.done} 題）</a>` : ""}</div>
+      </section>
+      <h2>限時模擬考</h2>
+      <section class="card">
+        <p class="sub" style="margin-top:0">仿正式考試：限時、交卷前不給答案，W1–W5 與 W8–W11 各半。交卷後答錯的題目自動排進複習。</p>
         <div class="choice" role="radiogroup">
           <label><input type="radio" name="n" value="20"> 20 題・17 分鐘</label>
           <label><input type="radio" name="n" value="40" checked> 40 題・34 分鐘</label>
           <label><input type="radio" name="n" value="60"> 60 題・50 分鐘</label>
         </div>
-        <div class="actions"><button class="btn primary big" id="go">開始作答</button></div>
+        <div class="actions"><button class="btn" id="go">開始模擬考</button></div>
       </section>
-      ${hist.length ? `<h2>最近成績</h2><div class="card"><table class="breakdown"><tbody>${hist.map(h => `<tr><td>${new Date(h.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td><td class="n">${h.score} / ${h.total}</td><td class="n">${Math.round(h.score / h.total * 100)}%</td></tr>`).join("")}</tbody></table></div>` : ""}
+      ${hist.length ? `<h2>最近模擬考成績</h2><div class="card"><table class="breakdown"><tbody>${hist.map(h => `<tr><td>${new Date(h.at).toLocaleString("zh-TW", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" })}</td><td class="n">${h.score} / ${h.total}</td><td class="n">${Math.round(h.score / h.total * 100)}%</td></tr>`).join("")}</tbody></table></div>` : ""}
     `, "exam");
+    const read = () => ({ units: [...$app.querySelectorAll("input[name=u]:checked")].map(x => x.value), diffs: [...$app.querySelectorAll("input[name=d]:checked")].map(x => +x.value) });
+    const upd = () => {
+      const c = read(), n = drillPool(c).length;
+      S.drill = c; save();
+      document.getElementById("pooln").textContent = n ? `${n} 題可出` : "至少選一個單元和一個難度";
+      document.getElementById("drill").disabled = !n;
+    };
+    $app.querySelectorAll("input[name=u], input[name=d]").forEach(x => x.addEventListener("change", upd));
+    $app.querySelectorAll("[data-sel]").forEach(b => b.addEventListener("click", () => { $app.querySelectorAll("input[name=u]").forEach(x => { x.checked = b.dataset.sel === "all"; }); upd(); }));
+    upd();
+    document.getElementById("drill").addEventListener("click", () => { history.replaceState(null, "", "#/drill"); startDrill(read()); });
     document.getElementById("go").addEventListener("click", () => {
       const n = +$app.querySelector("input[name=n]:checked").value;
       startExam(n);
@@ -329,7 +385,7 @@
         <div class="row"><b>模擬考</b><span class="spacer"></span><span class="timer" id="timer" aria-live="off">--:--</span><button class="btn" id="submit">交卷（${answered}/${qs.length}）</button></div>
         <div class="progress" aria-hidden="true"><i style="width:${answered / qs.length * 100}%"></i></div>
         <article class="card">
-          <div class="qhead"><span class="chip">第 ${ex.i + 1} 題</span><span class="chip">${esc(topicById[q.topic].name)}</span></div>
+          <div class="qhead"><span class="chip">第 ${ex.i + 1} 題</span>${diffChip(q)}${q.mix ? `<span class="chip mixq">混合大題</span>` : ""}</div>
           <div class="qtext">${esc(q.q)}</div>
           ${codeBlock(q.code)}
           <div class="opts">${order.map((oi, k) => `<button class="opt ${ex.picks[ex.i] === oi ? "picked" : ""}" data-oi="${oi}" aria-pressed="${ex.picks[ex.i] === oi}"><span class="k">${LETTERS[k]}</span><span class="v ${isMono(q.opts[oi]) ? "mono" : ""}">${esc(q.opts[oi])}</span></button>`).join("")}</div>
@@ -377,11 +433,11 @@
   }
 
   function mistakeRow(q, pick) {
-    return `<details class="mistake"><summary><span class="q">${esc(q.q)}</span> <span class="chip">${esc(topicById[q.topic].name)}</span></summary>
+    return `<details class="mistake"><summary><span class="q">${esc(q.q)}</span> ${diffChip(q)} ${unitsOf(q).map(u => `<span class="chip">${esc(shortName(topicById[u]))}</span>`).join(" ")}</summary>
       ${codeBlock(q.code)}
       ${pick !== undefined && pick !== null ? `<p>你選：<span class="v mono">${esc(q.opts[pick])}</span></p>` : pick === null ? `<p class="muted">沒作答</p>` : ""}
       <p><b>正解：</b><span class="${isMono(q.opts[q.ans]) ? "mono" : ""}" style="white-space:pre-wrap">${esc(q.opts[q.ans])}</span></p>
-      <p class="muted">${emph(q.exp)}</p></details>`;
+      <p class="muted">${emph(q.exp)}</p><p><a href="#/notes/${q.topic}">複習「${esc(shortName(topicById[q.topic]))}」→</a></p></details>`;
   }
 
   // ---------- notes ----------
@@ -393,6 +449,7 @@
     try { topic = topic || localStorage.getItem(KEY + ":topic"); } catch { }
     if (!topicById[topic]) topic = BANK.topics[0].id;
     try { localStorage.setItem(KEY + ":topic", topic); } catch { }
+    if (!query) history.replaceState(null, "", `#/notes/${topic}`);
     const q = query.trim().toLowerCase();
     const card = c => `<article class="card note">
         ${q ? `<div class="qhead"><span class="chip">${esc(topicById[c.topic].name)}</span></div>` : ""}
@@ -408,6 +465,7 @@
     const t = topicById[topic], demos = (BANK.demos || []).filter(d => d.topic === topic), labs = (window.Viz && Viz.labs[topic]) || [];
     const cards = BANK.concepts.filter(c => c.topic === topic);
     render(`
+      ${drill && drill.done ? `<a class="btn back-drill" href="#/drill">← 回到刷題（已做 ${drill.done} 題）</a>` : ""}
       <h1>觀念</h1>
       ${searchBox("")}
       <div class="filterbar" role="group" aria-label="選擇主題">
@@ -495,7 +553,12 @@
     }
     if (page === "topics") return viewTopics();
     if (page === "exam") return viewExamSetup();
-    if (page === "notes") return viewNotes();
+    if (page === "drill") {
+      if (!drill) return viewExamSetup();
+      if (drill.answeredIdx === drill.i) drill.i++;
+      return showQuestion(drill);
+    }
+    if (page === "notes") return viewNotes(arg && decodeURIComponent(arg));
     if (page === "mistakes") return viewMistakes();
     viewHome();
   }

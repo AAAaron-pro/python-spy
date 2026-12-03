@@ -3,92 +3,85 @@
   {
    "id": "ch1_b1",
    "topic": "io",
-   "level": 1,
    "q": "執行下列 Python 程式碼後，終端機的輸出結果為何？",
    "code": "print(\"Alpha\", \"Beta\", \"Gamma\", sep=\" -> \", end=\"!\\n\")",
    "opts": [
     "Alpha Beta Gamma -> !",
-    "Alpha -> Beta -> Gamma!",
     "Alpha -> Beta -> Gamma -> !",
+    "Alpha -> Beta -> Gamma!",
     "AlphaBetaGamma!"
    ],
-   "ans": 1,
+   "ans": 2,
    "exp": "print 函式中的 sep 參數指定多個引數之間的分隔字元（此處為 ' -> '），end 參數指定最後印出的結尾字元（此處為 '!' 加上換行）。因此三個單字之間會被 ' -> ' 串接，末尾加上 '!'。",
    "verify": "output",
    "trace": [
     "準備輸出引數：'Alpha', 'Beta', 'Gamma'",
     "以 sep 串聯各字元：'Alpha -> Beta -> Gamma'",
     "末端接上 end 字元並換行，印出最終字串"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b2",
    "topic": "io",
-   "level": 1,
    "q": "若使用者在鍵盤輸入數字 7，下列程式碼印出的結果為何？",
    "code": "num = input(\"請輸入數值: \")\nprint(num * 2)",
    "opts": [
     "14",
-    "77",
     "7 * 2",
-    "TypeError: can't multiply sequence by non-int of type 'str'"
+    "TypeError: can't multiply sequence by non-int of type 'str'",
+    "77"
    ],
-   "ans": 1,
+   "ans": 3,
    "exp": "input() 函式取得的輸入內容其型態永遠是字串（str），即使使用者輸入純數字也是字串 '7'。當字串乘上整數時（'7' * 2），Python 會執行字串重複操作，得到 '77'。",
    "verify": "none",
    "trace": [
     "input() 接收使用者鍵盤輸入 '7'（型態為 str）",
     "計算 num * 2，字串乘整數代表重複兩次：'7' * 2 = '77'",
     "print 印出 77"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b3",
    "topic": "io",
-   "level": 1,
    "q": "下列程式碼的輸出結果是什麼？",
    "code": "a = 19 // 4\nb = 19 % 4\nprint(a, b)",
    "opts": [
     "4.75 3",
-    "4 3",
     "4 4",
+    "4 3",
     "5 3"
    ],
-   "ans": 1,
+   "ans": 2,
    "exp": "// 為整數除法（floor division），19 除以 4 等於 4.75，向下取整為 4；% 為取餘數運算子（modulo），19 除以 4 的餘數為 3。因此印出 4 3。",
    "verify": "output",
    "trace": [
     "計算整數除法：19 // 4 = 4",
     "計算餘數：19 % 4 = 3",
     "預設空格分隔輸出：4 3"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b4",
    "topic": "io",
-   "level": 1,
-   "q": "執行下列程式碼會印出什麼？",
-   "code": "print(bool(0), bool(10), bool(\"\"), bool(\" \"))",
+   "diff": 2,
+   "q": "執行下列連續的複合指定運算後，印出的 x 為何？",
+   "code": "x = 17\nx %= 5\nx **= 3\nx //= 2\nprint(x)",
    "opts": [
-    "False True False False",
-    "False True False True",
-    "True True False True",
-    "False True True True"
+    "4.0",
+    "3",
+    "4",
+    "13"
    ],
-   "ans": 1,
-   "exp": "在 Python 中，數值 0、空字串 ''、空容器與 None 被 bool() 轉換時均為 False；非零數值 10 為 True，且包含一個空白鍵的字串 ' ' 不是空字串（長度為 1），因此為 True！故印出 False True False True。",
-   "verify": "output",
-   "trace": [
-    "bool(0) 為數值 0，評估為 False",
-    "bool(10) 為非零數值，評估為 True",
-    "bool('') 為長度 0 的空字串，評估為 False",
-    "bool(' ') 包含空白字元（長度1），評估為 True"
-   ]
+   "ans": 2,
+   "exp": "依序計算：17 % 5 = 2（取餘數），2 ** 3 = 8（次方），8 // 2 = 4（地板除，int 對 int 仍是 int）。把 %= 當成取商會得到 3 → 27 → 13；把 //= 當成 / 會得到 4.0。",
+   "verify": "output"
   },
   {
    "id": "ch1_b5",
    "topic": "io",
-   "level": 1,
    "q": "執行下列 Python 程式碼後，x 與 y 的值分別為何？",
    "code": "x = 10\ny = 25\nx, y = y + 5, x * 2\nprint(x, y)",
    "opts": [
@@ -106,21 +99,21 @@
     "評估等號右側表達式：(25 + 5, 10 * 2) = (30, 20)",
     "解包賦值：x = 30, y = 20",
     "印出 30 20"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch1_a1",
    "topic": "io",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "val1 = float(\"4.5\")\nval2 = int(3.9)\nval3 = str(int(\"10\") + 5)\nprint(val1 + val2, val3)",
    "opts": [
     "8.4 15",
-    "7.5 15",
     "8.5 15",
-    "7.5 '15'"
+    "7.5 '15'",
+    "7.5 15"
    ],
-   "ans": 1,
+   "ans": 3,
    "exp": "1. float('4.5') 轉為 4.5；\n2. int(3.9) 是無條件捨去小數部分，得到整數 3（不是四捨五入成4！）；\n3. int('10') + 5 = 15，經 str() 轉為字串 '15'；\n4. val1 + val2 = 4.5 + 3 = 7.5。print(7.5, '15') 輸出 7.5 15。",
    "verify": "output",
    "trace": [
@@ -128,12 +121,12 @@
     "int(3.9) 直接無條件截斷小數，取得 3",
     "計算 10 + 5 = 15 並轉為字串 '15'",
     "4.5 + 3 = 7.5，印出 7.5 15"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch1_a2",
    "topic": "io",
-   "level": 2,
    "q": "依據投影片所介紹的 PEP 8 與 Python 變數命名標準，下列何者符合良好的 Coding Style？",
    "code": "",
    "opts": [
@@ -148,21 +141,21 @@
    "trace": [
     "檢查各選項語法與 PEP 8 風格",
     "total = score_a + score_b 符合運算子兩側留空格與蛇形命名法規範"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_a3",
    "topic": "io",
-   "level": 2,
    "q": "執行下列程式碼會印出什麼？",
    "code": "pi_val = 3.1415926\nlabel = \"PI\"\nprint(f\"{label}:{pi_val:.3f}:{type(pi_val).__name__}\")",
    "opts": [
-    "PI:3.141:float",
     "PI:3.142:float",
+    "PI:3.141:float",
     "PI:3.141:<class 'float'>",
     "PI:3.14:float"
    ],
-   "ans": 1,
+   "ans": 0,
    "exp": "在 f-string 中，{pi_val:.3f} 會將浮點數格式化為小數點後 3 位，第四位小數為 5，因此四捨五入為 3.142；type(pi_val).__name__ 取得型態的名稱字串 'float'。因此整體輸出 PI:3.142:float。",
    "verify": "output",
    "trace": [
@@ -170,12 +163,12 @@
     ".3f 格式化：3.1415... 取 3 位四捨五入成 3.142",
     "type(3.1415926).__name__ 取出型態名稱字串 'float'",
     "組合 f-string 輸出 PI:3.142:float"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch1_a4",
    "topic": "io",
-   "level": 2,
    "q": "下列程式碼執行完畢後，變數 total 的值為何？",
    "code": "total = 12\ntotal += 4 * 2 ** 2\ntotal //= 3\nprint(total)",
    "opts": [
@@ -193,12 +186,12 @@
     "total += 16 -> total 成為 28",
     "total //= 3 -> 28 // 3 = 9",
     "輸出 9"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch1_a5",
    "topic": "io",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "res = \"\" or 0 or \"Python\" and \"Agent\"\nprint(res)",
    "opts": [
@@ -214,63 +207,63 @@
     "優先計算 'Python' and 'Agent'：兩者皆為非空字串（True），and 回傳後者 'Agent'",
     "計算 '' or 0 or 'Agent'：前面皆為假值（Falsy），or 找到第一個真值 'Agent' 傳回",
     "輸出 Agent"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_b1",
    "topic": "str",
-   "level": 1,
    "q": "執行下列程式碼會印出什麼內容？",
    "code": "word = \"CyberSecurity\"\nprint(word[5:11])",
    "opts": [
-    "Securi",
     "Secur",
     "berSec",
+    "Securi",
     "Security"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "字串切片 word[start:stop] 含頭不含尾。word[0]='C', word[1]='y', word[2]='b', word[3]='e', word[4]='r', word[5]='S'。\n索引 5 到 10 的字元依序為：word[5]='S', [6]='e', [7]='c', [8]='u', [9]='r', [10]='i'。因此切出 'Securi'（共 6 個字元）。",
    "verify": "output",
    "trace": [
     "word = 'CyberSecurity'，長度 13",
     "切片範圍 [5:11]，取索引 5, 6, 7, 8, 9, 10 的字元",
     "截出子字串 'Securi' 並輸出"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b2",
    "topic": "str",
-   "level": 1,
    "q": "執行下列程式碼後，輸出為何？",
    "code": "msg = \"agent007\"\nmsg.upper()\nprint(msg)",
    "opts": [
     "AGENT007",
-    "agent007",
     "Agent007",
-    "None"
+    "None",
+    "agent007"
    ],
-   "ans": 1,
+   "ans": 3,
    "exp": "Python 中的字串是「不可變的（Immutable）」。呼叫 msg.upper() 會回傳轉換為大寫的新字串，但如果沒有把結果重新指派回變數（如 msg = msg.upper()），原本的 msg 不會受到任何影響！因此依然印出 agent007。",
    "verify": "output",
    "trace": [
     "msg 指向不可變字串 'agent007'",
     "呼叫 msg.upper() 產生了新字串 'AGENT007'，但未指派給任何變數",
     "印出原變數 msg，仍為 'agent007'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b3",
    "topic": "str",
-   "level": 1,
    "q": "下列程式碼的執行結果為何？",
    "code": "char_val = chr(ord('C') + 3)\nprint(char_val)",
    "opts": [
-    "F",
     "C3",
     "E",
+    "F",
     "70"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "ord('C') 取得字元 'C' 的 ASCII 編碼數值 67；67 + 3 = 70；chr(70) 則將 70 轉回對應的字元，字母表順序 'C' -> 'D'(68) -> 'E'(69) -> 'F'(70)。因此結果為 'F'。",
    "verify": "output",
    "trace": [
@@ -278,42 +271,42 @@
     "67 + 3 = 70",
     "chr(70) 轉換為字母 'F'",
     "印出 F"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b4",
    "topic": "str",
-   "level": 1,
    "q": "執行下列程式碼會印出什麼？",
    "code": "code_str = \"A1B2C3D4\"\nprint(code_str[::2])",
    "opts": [
     "1234",
-    "ABCD",
     "A1B2",
-    "DCBA"
+    "DCBA",
+    "ABCD"
    ],
-   "ans": 1,
+   "ans": 3,
    "exp": "切片語法 [start:stop:step]，當 start 與 stop 省略時代表整段字串，step=2 代表每隔 2 個字元挑選一個。因此挑選索引 0('A')、2('B')、4('C')、6('D')，組成 'ABCD'。",
    "verify": "output",
    "trace": [
     "code_str = 'A1B2C3D4'",
     "以 step=2 提取索引 0, 2, 4, 6 處字元",
     "組合輸出 ABCD"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b5",
    "topic": "str",
-   "level": 1,
    "q": "下列程式碼的輸出結果為何？",
    "code": "s1 = \"NTU2026\"\ns2 = \"NTU\"\nprint(s1.isalnum(), s2.isalpha(), s1.isdigit())",
    "opts": [
-    "True True False",
     "True False False",
     "False True False",
+    "True True False",
     "True True True"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "1. isalnum()：所有字元皆為字母或數字時為 True，'NTU2026' 符合；\n2. isalpha()：所有字元皆為字母時為 True，'NTU' 符合；\n3. isdigit()：所有字元皆為純數字時為 True，'NTU2026' 含字母所以為 False。\n故輸出 True True False。",
    "verify": "output",
    "trace": [
@@ -321,21 +314,21 @@
     "s1.isalnum() 是字母或數字 -> True",
     "s2.isalpha() 全是字母 -> True",
     "s1.isdigit() 不全為數字 -> False"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_a1",
    "topic": "str",
-   "level": 2,
    "q": "下列這段程式碼的輸出結果為何？",
    "code": "text = \"abcdefgh\"\nprint(text[6:1:-2])",
    "opts": [
     "g e c",
-    "gec",
     "fdb",
-    "hfd"
+    "hfd",
+    "gec"
    ],
-   "ans": 1,
+   "ans": 3,
    "exp": "text[6:1:-2]：\n* start=6，對應字元 text[6] = 'g'；\n* stop=1，代表停止在索引 1 之前（不包含索引 1 的 'b'）；\n* step=-2，每次索引減 2：訪問索引 6('g') -> 4('e') -> 2('c')。\n下一個索引 0 已經小於/越過 stop=1，故停止。組合結果為 'gec'。",
    "verify": "output",
    "trace": [
@@ -344,21 +337,21 @@
     "Step 2: 索引 6 - 2 = 4，取出 'e'",
     "Step 3: 索引 4 - 2 = 2，取出 'c'",
     "Step 4: 下一個索引 0 超出終點 (stop=1)，迴圈結束"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_a2",
    "topic": "str",
-   "level": 2,
    "q": "執行下列程式碼會得到什麼輸出？（常考的大寫轉小寫位移演算法）",
    "code": "def flip_case(s):\n    res = \"\"\n    for ch in s:\n        if 'A' <= ch <= 'Z':\n            res += chr(ord(ch) + 32)\n        else:\n            res += ch\n    return res\n\nprint(flip_case(\"PytHoN\"))",
    "opts": [
     "PYTHON",
-    "python",
     "pyThOn",
+    "python",
     "PYTHon"
    ],
-   "ans": 1,
+   "ans": 2,
    "exp": "在 ASCII 碼中，大寫字母 'A'~'Z' 的數值比對應的小寫字母 'a'~'z' 小 32（例如 'A' 是 65，'a' 是 97）。\n程式中遇到大寫字母時加上 32 轉為小寫字元，原小寫字元保持不變。因此 'PytHoN' 中的 'P', 'H', 'N' 都被轉為小寫，整個字串變成了 'python'。",
    "verify": "output",
    "trace": [
@@ -367,21 +360,25 @@
     "遇到 'y', 't'（小寫）：維持原樣",
     "遇到 'H'（大寫）：轉成 'h'；'o' 維持；'N'（大寫）轉成 'n'",
     "回傳最終結果 'python'"
+   ],
+   "diff": 2,
+   "mix": [
+    "func",
+    "loop"
    ]
   },
   {
    "id": "ch2_a3",
    "topic": "str",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "word = \"Python\"\nchar_diff = ord(word[0]) - ord(word[1])\nprint(char_diff)",
    "opts": [
-    "-41",
     "41",
     "-9",
-    "9"
+    "9",
+    "-41"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "word[0] 是 'P'，word[1] 是 'y'。\n大寫字母 'P' 的 ASCII 碼為 80；小寫字母 'y' 的 ASCII 碼為 121。\n80 - 121 = -41。因此印出 -41。",
    "verify": "output",
    "trace": [
@@ -389,12 +386,12 @@
     "ord('P') = 80, ord('y') = 121",
     "80 - 121 = -41",
     "輸出 -41"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_a4",
    "topic": "str",
-   "level": 2,
    "q": "下列程式碼將產生什麼輸出？",
    "code": "raw = \"root:x:0:0:admin:/root:/bin/bash\"\nparts = raw.split(\":\")\nresult = \"-\".join([parts[0], parts[2], parts[-1]])\nprint(result)",
    "opts": [
@@ -411,12 +408,12 @@
     "split(':') 拆成串列：['root', 'x', '0', '0', 'admin', '/root', '/bin/bash']",
     "提取 parts[0]='root', parts[2]='0', parts[-1]='/bin/bash'",
     "'-'.join(...) 組合輸出 'root-0-/bin/bash'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_a5",
    "topic": "str",
-   "level": 2,
    "q": "執行下列程式碼後，印出的結果是什麼？",
    "code": "msg = \"mississippi\"\nmsg.replace(\"s\", \"z\")\nclean_msg = msg.replace(\"i\", \"1\").count(\"s\")\nprint(clean_msg)",
    "opts": [
@@ -434,21 +431,21 @@
     "msg.replace('i', '1') 得到 'm1ss1ss1pp1'",
     "計算 's' 出現次數：4 次",
     "輸出 4"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_b1",
    "topic": "list",
-   "level": 1,
    "q": "下列程式碼的輸出結果為何？",
    "code": "queue = [10, 20, 30]\nqueue.append(40)\nfirst = queue.pop(0)\nprint(first, queue)",
    "opts": [
-    "10 [20, 30, 40]",
     "40 [10, 20, 30]",
     "10 [10, 20, 30, 40]",
+    "10 [20, 30, 40]",
     "20 [30, 40]"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "queue.append(40) 將 40 加在尾端，串列變為 [10, 20, 30, 40]。\nqueue.pop(0) 移除索引 0 的第一個元素並傳回，因此 first = 10，串列剩餘 [20, 30, 40]。",
    "verify": "output",
    "trace": [
@@ -456,12 +453,12 @@
     "append(40) -> 尾端新增 40",
     "pop(0) -> 取出索引 0 的元素 10，其餘往前遞補",
     "輸出 10 [20, 30, 40]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b2",
    "topic": "list",
-   "level": 1,
    "q": "執行下列程式碼會印出什麼？",
    "code": "nums = [4, 1, 3]\nret = nums.sort()\nprint(ret, nums)",
    "opts": [
@@ -477,12 +474,12 @@
     "nums = [4, 1, 3]",
     "nums.sort() 原地修改 nums 為 [1, 3, 4]，方法回傳 None",
     "輸出 None [1, 3, 4]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b3",
    "topic": "list",
-   "level": 1,
    "q": "執行下列程式碼後，輸出為何？",
    "code": "orig = [9, 2, 7]\nnew_list = sorted(orig, reverse=True)\nprint(orig, new_list)",
    "opts": [
@@ -498,21 +495,21 @@
     "orig = [9, 2, 7]",
     "sorted(orig, reverse=True) 產生新串列 [9, 7, 2]，orig 不受影響",
     "輸出 [9, 2, 7] [9, 7, 2]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b4",
    "topic": "list",
-   "level": 1,
    "q": "下列程式碼的執行結果為何？",
    "code": "data = [\"x\", \"y\", \"z\"]\ndata.insert(1, \"a\")\ndata.remove(\"y\")\nprint(data)",
    "opts": [
-    "['x', 'a', 'z']",
     "['a', 'x', 'z']",
     "['x', 'y', 'z', 'a']",
-    "['x', 'a', 'y']"
+    "['x', 'a', 'y']",
+    "['x', 'a', 'z']"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "1. data.insert(1, 'a') 在索引 1 處插入 'a'，原本的 'y', 'z' 往後挪移，串列變為 ['x', 'a', 'y', 'z']；\n2. data.remove('y') 尋找並移除第一個值為 'y' 的元素，剩餘 ['x', 'a', 'z']。",
    "verify": "output",
    "trace": [
@@ -520,12 +517,12 @@
     "insert(1, 'a') 在索引 1 插入 'a'",
     "remove('y') 移除字元 'y'",
     "輸出 ['x', 'a', 'z']"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b5",
    "topic": "list",
-   "level": 1,
    "q": "執行下列程式碼會印出什麼？",
    "code": "matrix = [[1, 2], [3, 4], [5, 6]]\nprint(len(matrix), [3, 4] in matrix, 3 in matrix)",
    "opts": [
@@ -541,12 +538,12 @@
     "matrix 包含 3 個元素：[1, 2], [3, 4], [5, 6]",
     "元素比較：[3, 4] 在 matrix 頂層 -> True",
     "元素比較：3 不是頂層元素 -> False"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_a1",
    "topic": "list",
-   "level": 2,
    "q": "下列程式碼中，print(a, c) 會印出什麼？",
    "code": "a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nc.append(5)\nprint(a, c)",
    "opts": [
@@ -565,12 +562,12 @@
     "b.append(4)：a 與 b 同步變為 [1, 2, 3, 4]",
     "c.append(5)：只有 c 新增 5",
     "印出 a 與 c"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_a2",
    "topic": "list",
-   "level": 2,
    "q": "執行下列這段程式碼，最後印出的結果是什麼？",
    "code": "x = [10, 20]\ny = x\nx = [30, 40]\ny.append(50)\nprint(x, y)",
    "opts": [
@@ -588,12 +585,12 @@
     "x = [30, 40]：x 指向新物件，y 依然指向原本的物件",
     "y.append(50) 修改原物件，y 成為 [10, 20, 50]",
     "輸出 [30, 40] [10, 20, 50]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_a3",
    "topic": "list",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "row = [1, 2]\ngrid = [row] * 3\ngrid[0][0] = 99\nprint(grid)",
    "opts": [
@@ -610,21 +607,21 @@
     "[row] * 3 將同一參照重複三次放入 grid",
     "修改 grid[0][0] = 99，即修改了同一個 row",
     "輸出 [[99, 2], [99, 2], [99, 2]]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_a4",
    "topic": "list",
-   "level": 2,
    "q": "執行下列程式碼會印出什麼？",
    "code": "vals = [10, 20, 30, 40, 50]\nvals[1:3] = [88, 99, 100]\nprint(vals)",
    "opts": [
-    "[10, 88, 99, 100, 40, 50]",
     "[10, 88, 99, 40, 50]",
     "[10, [88, 99, 100], 40, 50]",
+    "[10, 88, 99, 100, 40, 50]",
     "Error"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "切片賦值 vals[1:3] 會將索引 1 到 2 的區間（即原本的 20, 30）替換為等號右邊可迭代物件的元素。右邊有 3 個元素 [88, 99, 100]，取代原本 2 個元素的位置，串列長度會動態增加 1，因此變為 [10, 88, 99, 100, 40, 50]。",
    "verify": "output",
    "trace": [
@@ -632,21 +629,21 @@
     "鎖定切片區間 vals[1:3]（內容為 20, 30）",
     "以 [88, 99, 100] 替換原區間",
     "輸出結果"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_a5",
    "topic": "list",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "words = ['apple', 'pear', 'banana', 'kiwi']\nwords.sort(key=len, reverse=True)\nprint(words[0], len(words[-1]))",
    "opts": [
-    "banana 4",
     "apple 4",
     "banana 5",
-    "kiwi 6"
+    "kiwi 6",
+    "banana 4"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "words.sort(key=len, reverse=True) 依照字串長度「由大到小」排序：\n'banana'(6) -> 'apple'(5) -> 'pear'(4) -> 'kiwi'(4)。\n所以 words[0] 是最長的 'banana'；words[-1] 則是最後一項（長度為 4 的字串），len(words[-1]) 為 4。故印出 banana 4。",
    "verify": "output",
    "trace": [
@@ -654,21 +651,21 @@
     "按長度降冪排序：'banana'(6) 最前，'pear'/'kiwi'(4) 在後",
     "words[0] = 'banana', len(words[-1]) = 4",
     "輸出 banana 4"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_b1",
    "topic": "loop",
-   "level": 1,
    "q": "下列迴圈會印出什麼數字序列？",
    "code": "for i in range(6, 1, -2):\n    print(i, end=\" \")",
    "opts": [
-    "6 4 2",
     "6 4 2 0",
     "6 4",
-    "4 2"
+    "4 2",
+    "6 4 2"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "range(start=6, stop=1, step=-2)：\n* 第一輪 i = 6；\n* 第二輪 i = 6 - 2 = 4；\n* 第三輪 i = 4 - 2 = 2；\n* 下一輪 2 - 2 = 0，已不符合 > 1（stop=1 不包含 1 以下的值）。\n故印出 6 4 2 。",
    "verify": "output",
    "trace": [
@@ -679,21 +676,21 @@
     "第三輪：i = 2",
     "輸出 2",
     "下一個值 0 <= stop(1)，迴圈結束"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b2",
    "topic": "loop",
-   "level": 1,
    "q": "執行這段代碼後，變數 total 的值為何？",
    "code": "total = 0\ni = 1\nwhile i <= 4:\n    total += i * 10\n    i += 1\nprint(total)",
    "opts": [
-    "100",
     "60",
     "150",
+    "100",
     "40"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "i 從 1 到 4 逐一累加：\ni=1: total = 0 + 10 = 10\ni=2: total = 10 + 20 = 30\ni=3: total = 30 + 30 = 60\ni=4: total = 60 + 40 = 100\ni 增至 5 時條件 i <= 4 為假，退出迴圈，印出 100。",
    "verify": "output",
    "trace": [
@@ -702,12 +699,12 @@
     "i=3: total 累加 30",
     "i=4: total 累加 40",
     "i=5: 退出迴圈"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b3",
    "topic": "loop",
-   "level": 1,
    "q": "下列程式碼會印出什麼結果？",
    "code": "for n in range(1, 8):\n    if n % 2 == 0:\n        continue\n    if n > 4:\n        break\n    print(n, end=\" \")",
    "opts": [
@@ -725,12 +722,12 @@
     "n=3: 奇數，未大於4，印出 3",
     "n=4: 偶數，continue 跳過",
     "n=5: 5 > 4 成立，觸發 break 中斷迴圈"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_b4",
    "topic": "loop",
-   "level": 1,
    "q": "下列程式碼中，print('*', end='') 一共會被執行幾次？",
    "code": "count = 0\nfor i in range(3):\n    for j in range(4):\n        print(\"*\", end=\"\")\n        count += 1\nprint(\"\\n總次數:\", count)",
    "opts": [
@@ -747,12 +744,12 @@
     "外層 i=1 時，內層執行 4 次",
     "外層 i=2 時，內層執行 4 次",
     "總計 12 次"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b5",
    "topic": "loop",
-   "level": 1,
    "q": "迴圈結束後，變數 x 的最終值為何？",
    "code": "x = 0\nwhile x < 5:\n    x += 2\nprint(x)",
    "opts": [
@@ -770,21 +767,21 @@
     "x=4: 4 < 5 成立，x 增加 2 變成 6",
     "x=6: 6 < 5 不成立，迴圈退出",
     "印出 6"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_a1",
    "topic": "loop",
-   "level": 2,
    "q": "下列這段程式碼的輸出結果為何？",
    "code": "num = 1\nwhile num < 4:\n    if num == 2:\n        num += 1\n        continue\n    print(num, end=\" \")\n    num += 1\nelse:\n    print(\"DONE\")",
    "opts": [
-    "1 3 DONE",
     "1 3",
     "1 2 3 DONE",
-    "DONE"
+    "DONE",
+    "1 3 DONE"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "在 Python 中，只有當 while 迴圈是「條件判斷為 False 自然退出」時，才會進入 else 區塊（若被 break 強行中斷則不執行 else）。\n本題中：\n* num=1: 印出 1，num 變 2；\n* num=2: 符合條件，num+1 變 3 並 continue；\n* num=3: 印出 3，num 變 4；\n* num=4: 4 < 4 為 False 自然結束，因此執行 else 區塊印出 DONE！\n結果為 1 3 DONE。",
    "verify": "output",
    "trace": [
@@ -793,12 +790,12 @@
     "num=3: 印出 3，num 加 1 變 4",
     "num=4: while 條件 4 < 4 為 False，非 break 中斷，觸發 else 區塊",
     "印出 DONE"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a2",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列程式碼會印出什麼結果？",
    "code": "for i in range(3):\n    for j in range(3):\n        if i == j:\n            break\n        print(f\"{i}{j}\", end=\" \")",
    "opts": [
@@ -817,42 +814,42 @@
     "i=2, j=0: 2!=0，印出 '20 '",
     "i=2, j=1: 2!=1，印出 '21 '",
     "i=2, j=2: 2==2 觸發 break，全部結束"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a3",
    "topic": "loop",
-   "level": 2,
    "q": "下列程式碼的終端輸出排版為何？",
    "code": "for i in range(1, 4):\n    for j in range(i):\n        print(j, end=\"\")\n    print()",
    "opts": [
-    "0\n01\n012 (三行遞增輸出)",
     "1\n12\n123 (以 1 開頭三行)",
     "0\n10\n210",
+    "0\n01\n012 (三行遞增輸出)",
     "012\n01\n0"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "* i=1: 內層 range(1) 產出 j=0，印出 0，換行。\n* i=2: 內層 range(2) 產出 j=0, 1，印出 01，換行。\n* i=3: 內層 range(3) 產出 j=0, 1, 2，印出 012，換行。\n因此輸出外觀為：\n0\n01\n012",
    "verify": "none",
    "trace": [
     "第一行 (i=1): range(1) -> j=0，印出 '0' 並換行",
     "第二行 (i=2): range(2) -> j=0, 1，印出 '01' 並換行",
     "第三行 (i=3): range(3) -> j=0, 1, 2，印出 '012' 並換行"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a4",
    "topic": "loop",
-   "level": 2,
    "q": "執行這段計算總和的代碼後，變數 total 的值為何？",
    "code": "total = 0\nfor i in range(1, 5):\n    for j in range(1, 5):\n        if i == j:\n            total += i\nprint(total)",
    "opts": [
-    "10",
     "16",
     "20",
-    "30"
+    "30",
+    "10"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "外層 i 從 1 到 4，內層 j 從 1 到 4。只有當 i == j 時才會累加 i：\n* i=1, j=1 -> total += 1\n* i=2, j=2 -> total += 2\n* i=3, j=3 -> total += 3\n* i=4, j=4 -> total += 4\ntotal = 1 + 2 + 3 + 4 = 10。",
    "verify": "output",
    "trace": [
@@ -861,12 +858,12 @@
     "當 i=3, j=3 時，total 累加 3 -> total = 6",
     "當 i=4, j=4 時，total 累加 4 -> total = 10",
     "輸出 10"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a5",
    "topic": "loop",
-   "level": 2,
    "q": "下列程式碼會印出什麼結果？",
    "code": "word = \"Python\"\nrev = \"\"\nfor ch in word:\n    rev = ch + rev\nprint(rev)",
    "opts": [
@@ -884,12 +881,12 @@
     "ch='t': rev = 't' + 'yP' = 'tyP'",
     "遍歷至最後字元 'n'，字串完全逆轉為 'nohtyP'",
     "輸出 nohtyP"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch5_b1",
    "topic": "func",
-   "level": 1,
    "q": "如果一個 Python 函式內沒有寫 return 語句，呼叫它時的預設回傳值為何？",
    "code": "def log_action(user):\n    msg = f\"User {user} logged in\"\n\nres = log_action(\"Neo\")\nprint(res)",
    "opts": [
@@ -906,12 +903,12 @@
     "執行函式內部代碼，到達函式末端而無 return",
     "Python 自動回傳 None 給呼叫者",
     "print 印出 None"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b2",
    "topic": "func",
-   "level": 1,
    "q": "下列哪一個函式宣告語法是合法的 Python 語法？",
    "code": "",
    "opts": [
@@ -925,33 +922,33 @@
    "verify": "none",
    "trace": [
     "檢查參數順序：無預設值的 table 在前，具預設值 fields='*' 在後"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b3",
    "topic": "func",
-   "level": 1,
    "q": "下列程式碼的輸出結果為何？",
    "code": "def calc(a, b=3, c=5):\n    return a * 10 + b + c\n\nprint(calc(2, c=10))",
    "opts": [
-    "33",
     "38",
     "28",
-    "Error"
+    "Error",
+    "33"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "呼叫 calc(2, c=10) 時：\n* a = 2（位置引數傳遞）；\n* b 沒有傳入，使用預設值 b = 3；\n* c = 10（關鍵字引數傳遞，覆蓋預設值 5）。\n計算 2 * 10 + 3 + 10 = 20 + 3 + 10 = 33。",
    "verify": "output",
    "trace": [
     "傳遞參數：a=2, b=3 (預設), c=10 (指定)",
     "計算 2 * 10 + 3 + 10 = 33",
     "印出 33"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b4",
    "topic": "func",
-   "level": 1,
    "q": "下列程式碼執行後會印出什麼？",
    "code": "x = 100\ndef update():\n    x = 200\n    print(x, end=\" \")\n\nupdate()\nprint(x)",
    "opts": [
@@ -968,57 +965,47 @@
     "函式內部建立區域變數 x = 200",
     "印出區域變數 200",
     "印出全域變數 100"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b5",
-   "topic": "func",
-   "level": 1,
-   "q": "下列程式碼的輸出結果為何？",
-   "code": "agent = {\"name\": \"Bond\", \"code\": 7}\nagent[\"code\"] = \"007\"\nagent[\"dept\"] = \"MI6\"\nprint(len(agent), agent[\"code\"])",
+   "topic": "tools",
+   "diff": 2,
+   "q": "執行下列以字典統計字元次數的程式碼後，印出的結果為何？",
+   "code": "text = \"banana\"\ncounts = {}\nfor ch in text:\n    counts[ch] = counts.get(ch, 0) + 1\nprint(counts)",
    "opts": [
-    "3 007",
-    "2 7",
-    "3 7",
-    "2 007"
+    "{'a': 3, 'b': 1, 'n': 2}",
+    "{'b': 1, 'a': 1, 'n': 1}",
+    "{'b': 1, 'a': 3, 'n': 2}",
+    "KeyError"
    ],
-   "ans": 0,
-   "exp": "字典是鍵值對（key-value）結構：\n1. agent['code'] = '007' 修改了現有鍵 'code' 的值；\n2. agent['dept'] = 'MI6' 新增了一個鍵值對；\n此時字典共有 3 個鍵：'name', 'code', 'dept'，長度為 3，'code' 的值為 '007'。印出 3 007。",
+   "ans": 2,
+   "exp": "get(ch, 0) 在鍵還不存在時回傳 0，所以第一次遇到字元不會 KeyError。字典保留「第一次加入」的順序，b 最先出現所以排在最前面，不會自動依字母排序。",
    "verify": "output",
-   "trace": [
-    "初始化字典，含 2 個鍵值對",
-    "更新鍵 'code' 為 '007'",
-    "新增鍵 'dept': 'MI6'",
-    "輸出 3 007"
+   "mix": [
+    "loop"
    ]
   },
   {
    "id": "ch5_a1",
    "topic": "func",
-   "level": 2,
-   "q": "執行下列程式碼會印出什麼？（台大期中考最經典的可變物件預設引數陷阱）",
-   "code": "def collect_data(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n\nprint(collect_data(\"A\"))\nprint(collect_data(\"B\"))",
+   "diff": 3,
+   "q": "執行下列可變預設參數的程式碼後，印出的 x、y、z 為何？",
+   "code": "def add(item, bag=[]):\n    bag.append(item)\n    return bag\n\nx = add(1)\ny = add(2, [])\nz = add(3)\nprint(x, y, z)",
    "opts": [
-    "['A'] 和 ['B']",
-    "['A'] 和 ['A', 'B']",
-    "['A', 'B'] 和 ['A', 'B']",
-    "Error (不可使用可變預設引數)"
+    "[1] [2] [3]",
+    "[1] [2] [1, 3]",
+    "[1, 2, 3] [2] [1, 2, 3]",
+    "[1, 3] [2] [1, 3]"
    ],
-   "ans": 1,
-   "exp": "在 Python 中，函式的預設參數只會在「函式定義被直譯時」建立一次，而不是每次呼叫時重新建立！\n因此，bucket=[] 這個串列在記憶體中只有一份。第一次呼叫加入了 'A'，預設串列變成 ['A']；第二次呼叫沒有傳入 bucket，再次使用同一個預設串列並加入 'B'，串列累積變成 ['A', 'B']！",
-   "verify": "none",
-   "trace": [
-    "函式定義時建立唯一的預設串列 bucket（初始為 []）",
-    "第 1 次呼叫 collect_data('A')：bucket.append('A')",
-    "印出 ['A']",
-    "第 2 次呼叫 collect_data('B')：未傳 bucket，共用同一串列，append('B')",
-    "印出 ['A', 'B']"
-   ]
+   "ans": 3,
+   "exp": "預設的 [] 只在 def 時建立一次，沒傳 bag 的呼叫都共用它。add(2, []) 傳了新串列，不碰到預設值。x 與 z 指向同一個預設串列，印出時它已經是 [1, 3]，所以 x 也顯示 [1, 3]。",
+   "verify": "output"
   },
   {
    "id": "ch5_a2",
    "topic": "func",
-   "level": 2,
    "q": "下列程式碼執行後的結果為何？",
    "code": "secret_val = 50\ndef reveal():\n    print(secret_val)\n    secret_val = 100\n\nreveal()",
    "opts": [
@@ -1035,12 +1022,12 @@
     "Python 直譯 reveal 函式：偵測到函式內部有賦值語句 secret_val = 100，將其歸類為區域變數！",
     "執行 print(secret_val)：此時區域變數 secret_val 尚未綁定數值！",
     "引發 UnboundLocalError 崩潰退出"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch5_a3",
    "topic": "func",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "score = 80\ndef boost():\n    global score\n    score += 15\n\nboost()\nprint(score)",
    "opts": [
@@ -1057,12 +1044,12 @@
     "boost 內部宣告 global score，綁定全域 score",
     "執行 score += 15，全域 score 更新為 95",
     "印出 95"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_a4",
    "topic": "func",
-   "level": 2,
    "q": "執行下列程式碼會印出什麼內容？",
    "code": "def apply_filter(func, items):\n    return [func(x) for x in items]\n\nresult = apply_filter(lambda x: chr(ord(x) - 1), ['B', 'C', 'D'])\nprint(result)",
    "opts": [
@@ -1080,12 +1067,16 @@
     "ord('C') - 1 = 66 -> chr(66) = 'B'",
     "ord('D') - 1 = 67 -> chr(67) = 'C'",
     "輸出 ['A', 'B', 'C']"
+   ],
+   "diff": 2,
+   "mix": [
+    "str",
+    "tools"
    ]
   },
   {
    "id": "ch5_a5",
    "topic": "func",
-   "level": 2,
    "q": "執行下列程式碼後，終端機顯示的內容為何？",
    "code": "factor = 2\ndef multiply(val, mul=factor):\n    return val * mul\n\nfactor = 10\nprint(multiply(5))",
    "opts": [
@@ -1103,33 +1094,33 @@
     "factor 更新為 10，但不影響已定格的 mul 預設值",
     "呼叫 multiply(5)：計算 5 * 2 = 10",
     "輸出 10"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_b1",
    "topic": "tools",
-   "level": 1,
    "q": "下列程式碼會印出什麼？",
    "code": "tasks = ['scan', 'parse', 'fetch']\nfor idx, val in enumerate(tasks, start=1):\n    if idx == 2:\n        print(f\"{idx}:{val}\")",
    "opts": [
-    "2:parse",
     "2:scan",
+    "2:parse",
     "1:parse",
     "(2, 'parse')"
    ],
-   "ans": 0,
+   "ans": 1,
    "exp": "enumerate(tasks, start=1) 從 1 開始計數：\n* idx=1, val='scan'\n* idx=2, val='parse'\n* idx=3, val='fetch'\n當 idx == 2 時印出，格式為 '2:parse'。",
    "verify": "output",
    "trace": [
     "enumerate start=1: 產生 (1, 'scan'), (2, 'parse'), (3, 'fetch')",
     "當 idx == 2 時符合條件，此時 val = 'parse'",
     "輸出 2:parse"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b2",
    "topic": "tools",
-   "level": 1,
    "q": "下列程式碼執行後的輸出結果是什麼？",
    "code": "ids = [101, 102]\nnames = ['Alice', 'Bob', 'Charlie']\npaired = list(zip(ids, names))\nprint(paired)",
    "opts": [
@@ -1145,21 +1136,21 @@
     "ids 長度為 2，names 長度為 3",
     "zip 配對依最短者截止：(101, 'Alice') 與 (102, 'Bob')",
     "印出結果"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b3",
    "topic": "tools",
-   "level": 1,
    "q": "這段串列表達式執行後的結果為何？",
    "code": "squares = [n ** 2 for n in range(5) if n % 2 != 0]\nprint(squares)",
    "opts": [
-    "[1, 9]",
     "[0, 4, 16]",
     "[1, 9, 25]",
+    "[1, 9]",
     "[1, 4, 9]"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "range(5) 產出 0, 1, 2, 3, 4。\nif n % 2 != 0 篩選出奇數：1 和 3（注意 5 不在 range(5) 內！）。\n計算 n ** 2：1**2 = 1，3**2 = 9。\n因此得到串列 [1, 9]。",
    "verify": "output",
    "trace": [
@@ -1167,12 +1158,12 @@
     "條件 if n % 2 != 0 過濾出奇數：1, 3",
     "計算平方：1**2=1, 3**2=9",
     "輸出 [1, 9]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b4",
    "topic": "tools",
-   "level": 1,
    "q": "下列程式碼會印出什麼？",
    "code": "try:\n    val = int(\"python\")\n    print(\"Success\")\nexcept ValueError:\n    print(\"Invalid Format\")\nexcept Exception:\n    print(\"Other Error\")",
    "opts": [
@@ -1188,12 +1179,12 @@
     "int('python') 引發 ValueError",
     "跳過後續 try 區塊，命中 except ValueError",
     "印出 Invalid Format"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b5",
    "topic": "tools",
-   "level": 1,
    "q": "在 Python 中使用 open() 讀取檔案，下列哪一種模式（mode）會在檔案不存在時拋出 FileNotFoundError，且只允許讀取？",
    "code": "",
    "opts": [
@@ -1207,12 +1198,12 @@
    "verify": "none",
    "trace": [
     "檔案開啟模式驗證：'r' 為唯讀且要求檔案必須存在"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_a1",
    "topic": "tools",
-   "level": 2,
    "q": "下列巢狀串列表達式的輸出結果為何？",
    "code": "matrix = [(i, j) for i in [1, 2] for j in [3, 4]]\nprint(matrix)",
    "opts": [
@@ -1228,43 +1219,37 @@
     "外層 i=1：內層 j 遍歷 3, 4 -> 產出 (1, 3), (1, 4)",
     "外層 i=2：內層 j 遍歷 3, 4 -> 產出 (2, 3), (2, 4)",
     "輸出完整 Cartesian 積"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_a2",
    "topic": "tools",
-   "level": 2,
-   "q": "下列程式碼的輸出結果為何？",
-   "code": "row1 = [10, 20]\nrow2 = [30, 40]\nzipped = list(zip(row1, row2))\nprint(zipped[1][0])",
+   "diff": 1,
+   "q": "執行下列字典成員檢查的程式碼後，印出的結果為何？",
+   "code": "ages = {\"Amy\": 20, \"Ben\": 22}\nprint(\"Amy\" in ages, 20 in ages, len(ages))",
    "opts": [
-    "10",
-    "20",
-    "30",
-    "40"
+    "True True 2",
+    "True False 4",
+    "False False 2",
+    "True False 2"
    ],
-   "ans": 1,
-   "exp": "zip(row1, row2) 配對為：\n索引 0: (10, 30)\n索引 1: (20, 40)\nzipped[1] 取得元組 (20, 40)；接著 [0] 取得該元組的第一個元素，即 20。因此輸出 20。",
-   "verify": "output",
-   "trace": [
-    "zip(row1, row2) 產生 [(10, 30), (20, 40)]",
-    "zipped[1] 是 (20, 40)",
-    "(20, 40)[0] 取出數值 20",
-    "印出 20"
-   ]
+   "ans": 3,
+   "exp": "對字典使用 in 只檢查「鍵」，所以 \"Amy\" in ages 為 True，值 20 不是鍵而為 False（要查值得用 20 in ages.values()）。len() 計算的是鍵值對數量 2。",
+   "verify": "output"
   },
   {
    "id": "ch6_a3",
    "topic": "tools",
-   "level": 2,
    "q": "下列這段程式碼的輸出順序為何？",
    "code": "def test_flow(val):\n    res = []\n    try:\n        num = 10 // val\n        res.append(\"try\")\n    except ZeroDivisionError:\n        res.append(\"except\")\n    else:\n        res.append(\"else\")\n    finally:\n        res.append(\"finally\")\n    return \"-\".join(res)\n\nprint(test_flow(2))",
    "opts": [
-    "try-else-finally",
     "try-finally",
     "try-except-finally",
-    "else-finally"
+    "else-finally",
+    "try-else-finally"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "當 val = 2 時：\n1. try 區塊 10 // 2 = 5 正常完成無錯誤，res 加入 'try'；\n2. 因為沒有拋出例外，跳過 except，進入 else 區塊，res 加入 'else'；\n3. 無論是否出錯，finally 區塊必定會執行，res 加入 'finally'；\n4. 組合回傳 'try-else-finally'。",
    "verify": "output",
    "trace": [
@@ -1272,12 +1257,12 @@
     "無例外發生，觸發 else 區塊，加入 'else'",
     "必定執行的 finally 區塊，加入 'finally'",
     "輸出 try-else-finally"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_a4",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列程式碼會印出什麼？",
    "code": "text = \"Sec2026-Lab\"\ncleaned = \"\".join([c for c in text if c.isupper() or c.isdigit()])\nprint(cleaned)",
    "opts": [
@@ -1293,21 +1278,24 @@
     "過濾字元：檢查每個字元是否為大寫或數字",
     "篩選保留字元：['S', '2', '0', '2', '6', 'L']",
     "join 組合輸出 S2026L"
+   ],
+   "diff": 2,
+   "mix": [
+    "str"
    ]
   },
   {
    "id": "ch6_a5",
    "topic": "tools",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "s = \"pyTHon\"\nans = [i for i, ch in enumerate(s) if ch.islower()]\nprint(sum(ans))",
    "opts": [
-    "10",
     "11",
+    "10",
     "3",
     "8"
    ],
-   "ans": 0,
+   "ans": 1,
    "exp": "s = 'pyTHon' 的字元與索引：\n0:'p'(小寫)\n1:'y'(小寫)\n2:'T'(大寫)\n3:'H'(大寫)\n4:'o'(小寫)\n5:'n'(小寫)\n符合 ch.islower() 的索引為 0, 1, 4, 5。\nans = [0, 1, 4, 5]。\nsum(ans) = 0 + 1 + 4 + 5 = 10。",
    "verify": "output",
    "trace": [
@@ -1315,12 +1303,15 @@
     "過濾小寫字元索引：0('p'), 1('y'), 4('o'), 5('n')",
     "sum([0, 1, 4, 5]) = 10",
     "印出 10"
+   ],
+   "diff": 2,
+   "mix": [
+    "str"
    ]
   },
   {
    "id": "mock_01",
    "topic": "io",
-   "level": 2,
    "q": "執行下列程式碼會得到什麼輸出？",
    "code": "for i in range(1, 4):\n    print(i, end=\"#\")\nprint(\"FIN\")",
    "opts": [
@@ -1337,12 +1328,12 @@
     "i=2: 印出 '2#'",
     "i=3: 印出 '3#'",
     "印出 'FIN' 接續其後，輸出 '1#2#3#FIN'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_02",
    "topic": "list",
-   "level": 2,
    "q": "下列程式碼的執行結果是什麼？",
    "code": "nums = [1, 2, 3, 4, 5]\nnums[2:4] = []\nprint(nums)",
    "opts": [
@@ -1358,12 +1349,12 @@
     "nums = [1, 2, 3, 4, 5]",
     "nums[2:4] 代表元素 [3, 4]，將其替換為空",
     "nums 縮減為 [1, 2, 5]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_03",
    "topic": "str",
-   "level": 2,
    "q": "執行下列程式碼會印出什麼？",
    "code": "s = \"Python\"\nprint(s[2:100])",
    "opts": [
@@ -1379,12 +1370,12 @@
     "s = 'Python'",
     "切片從索引 2 開始，stop=100 超過長度 6，自動截取至結尾",
     "輸出 thon"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_04",
    "topic": "func",
-   "level": 2,
    "q": "下列程式碼中，印出的 a 和 b 分別為何？",
    "code": "def mutate(num, lst):\n    num += 10\n    lst.append(99)\n\na = 5\nb = [1, 2]\nmutate(a, b)\nprint(a, b)",
    "opts": [
@@ -1401,21 +1392,21 @@
     "函式內 num += 10: 建立區域新數值 15，不影響外層 a",
     "函式內 lst.append(99): 修改了外層同一個串列 b",
     "輸出 5 [1, 2, 99]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_05",
    "topic": "loop",
-   "level": 2,
    "q": "下列程式碼中，變數 count 最終為多少？",
    "code": "count = 0\nx = 10\nwhile x > 0:\n    x -= 3\n    count += 1\n    if x == 4:\n        break\nprint(count, x)",
    "opts": [
-    "2 4",
     "4 -2",
+    "2 4",
     "3 1",
     "2 7"
    ],
-   "ans": 0,
+   "ans": 1,
    "exp": "* 初始 x = 10, count = 0。\n* 迭代 1: x -= 3 變 7, count += 1 變 1, 7 != 4 繼續。\n* 迭代 2: x -= 3 變 4, count += 1 變 2, 4 == 4 成立，觸發 break！\n退出迴圈時，count = 2, x = 4。印出 2 4。",
    "verify": "output",
    "trace": [
@@ -1423,12 +1414,12 @@
     "第 2 輪: x 變為 4, count = 2",
     "x == 4 成立，觸發 break 跳出",
     "輸出 2 4"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_06",
    "topic": "io",
-   "level": 2,
    "q": "在 Python 中，運算式 2 ** 3 ** 2 的計算結果為何？",
    "code": "result = 2 ** 3 ** 2\nprint(result)",
    "opts": [
@@ -1444,32 +1435,28 @@
     "依右結合律，先計算右側 3 ** 2 = 9",
     "再計算底數的 9 次方：2 ** 9 = 512",
     "印出 512"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_07",
    "topic": "io",
-   "level": 2,
-   "q": "下列哪一段程式碼在執行時「不會」引發 ZeroDivisionError 錯誤？",
+   "diff": 2,
+   "q": "下列哪一個運算式在執行時「會」引發 ZeroDivisionError？",
    "code": "",
    "opts": [
     "True or (1 / 0)",
     "False and (1 / 0)",
     "1 == 1 or (5 / 0 == 0)",
-    "三段短路邏輯表達式（True or ...、False and ...、1 == 1 or ...）皆不會引發錯誤"
+    "0 != 0 or (1 / 0)"
    ],
    "ans": 3,
-   "exp": "Python 的邏輯運算具備「短路求值（Short-circuit evaluation）」機制：\n1. or 運算中只要左側為 True（如 True or (1 / 0) 與 1 == 1 or (5 / 0 == 0)），就不會再去計算右側；\n2. and 運算中只要左側為 False（如 False and (1 / 0)），也不會去計算右側。\n因此這三段短路邏輯表達式中的除以零都不會被實際執行，全部都不會報錯！",
-   "verify": "none",
-   "trace": [
-    "檢查短路求值規則",
-    "三段短路邏輯表達式的右側零除運算均因短路機制而被略過"
-   ]
+   "exp": "短路求值：or 左邊為真就不看右邊、and 左邊為假就不看右邊。True or…、False and…、1 == 1 or… 都在左邊就決定結果，右邊的除以零根本沒被執行；0 != 0 是 False，or 只好去算右邊的 1 / 0，因此拋出 ZeroDivisionError。",
+   "verify": "none"
   },
   {
    "id": "mock_08",
    "topic": "str",
-   "level": 2,
    "q": "執行下列程式碼會得到什麼結果？",
    "code": "s = \"crawler\"\ns[0] = \"C\"",
    "opts": [
@@ -1484,12 +1471,12 @@
    "trace": [
     "s = 'crawler' (不可變物件)",
     "嘗試修改 s[0] 拋出 TypeError"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_09",
    "topic": "str",
-   "level": 2,
    "q": "下列程式碼的輸出結果為何？",
    "code": "text = \"  NTU   CSIER   \"\nwords1 = text.split()\nwords2 = text.split(\" \")\nprint(len(words1), len(words2))",
    "opts": [
@@ -1505,54 +1492,44 @@
     "text.split() 智能收攏空白 -> ['NTU', 'CSIER']，長度 2",
     "text.split(' ') 按單空格切片 -> 包含多個空字串，長度 9",
     "輸出 2 9"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_10",
    "topic": "list",
-   "level": 2,
-   "q": "下列程式碼執行後會印出什麼？",
-   "code": "items = [1, 2, 3]\nres = items.reverse()\nprint(res, items)",
+   "diff": 2,
+   "q": "執行下列程式碼後，印出的結果為何？",
+   "code": "a = [3, 1, 4, 1, 5, 9]\nb = a[::-2]\na[0] = 100\nprint(b, a.index(1), a.count(1))",
    "opts": [
-    "[3, 2, 1] [3, 2, 1]",
-    "None [3, 2, 1]",
-    "[3, 2, 1] [1, 2, 3]",
-    "None [1, 2, 3]"
+    "[9, 1, 100] 1 2",
+    "[9, 4, 3] 1 2",
+    "[9, 1, 1] 1 2",
+    "[9, 1, 1] 3 2"
    ],
-   "ans": 1,
-   "exp": "與 list.sort() 一樣，list.reverse() 也是「原地修改（in-place）」的方法，它反轉原串列本身，並且回傳 None！因此 res 是 None，items 變成 [3, 2, 1]。印出 None [3, 2, 1]。",
-   "verify": "output",
-   "trace": [
-    "items = [1, 2, 3]",
-    "items.reverse() 原地反轉 items，回傳值為 None",
-    "輸出 None [3, 2, 1]"
-   ]
+   "ans": 2,
+   "exp": "a[::-2] 從最後一個往回每隔一個取：索引 5,3,1 → [9, 1, 1]，切片是新串列，之後改 a[0] 不影響 b。index(1) 回傳「第一次」出現的位置 1，count(1) 為 2。",
+   "verify": "output"
   },
   {
    "id": "mock_11",
    "topic": "list",
-   "level": 2,
-   "q": "執行下列程式碼會印出什麼？",
-   "code": "lst = [10, 20] * 0\nprint(len(lst), bool(lst))",
+   "diff": 3,
+   "q": "執行下列淺拷貝與別名混用的程式碼後，印出的 a 與 b 為何？",
+   "code": "a = [1, [2, 3], 4]\nb = a[:]\nc = a\nb[0] = 9\nb[1][0] = 8\nc[2] = 7\nprint(a, b)",
    "opts": [
-    "0 False",
-    "0 True",
-    "2 False",
-    "Error"
+    "[1, [2, 3], 7] [9, [8, 3], 4]",
+    "[9, [8, 3], 7] [9, [8, 3], 7]",
+    "[1, [8, 3], 7] [9, [8, 3], 4]",
+    "[1, [8, 3], 7] [9, [8, 3], 7]"
    ],
-   "ans": 0,
-   "exp": "串列乘上 0 或負整數時，會產生一個「空串列 []」。空串列的長度 len(lst) 為 0；且空串列在布林評估 bool(lst) 中被判定為 False。因此印出 0 False。",
-   "verify": "output",
-   "trace": [
-    "[10, 20] * 0 得到空串列 []",
-    "len([]) = 0, bool([]) = False",
-    "輸出 0 False"
-   ]
+   "ans": 2,
+   "exp": "a[:] 是淺拷貝：外層是新串列，但內層 [2, 3] 仍是同一個物件。b[0] = 9 只改 b；b[1][0] = 8 改到共用的內層，a 也看得到；c 是 a 的別名，c[2] = 7 等於改 a[2]，b 不受影響。",
+   "verify": "output"
   },
   {
    "id": "mock_12",
-   "topic": "func",
-   "level": 2,
+   "topic": "tools",
    "q": "下列程式碼的輸出結果為何？",
    "code": "config = {\"mode\": \"stealth\", \"timeout\": 30}\nval1 = config.get(\"port\", 8080)\nval2 = config.get(\"mode\", \"normal\")\nprint(val1, val2)",
    "opts": [
@@ -1568,12 +1545,12 @@
     "'port' 不在字典中，使用指定預設值 8080",
     "'mode' 存在於字典，取出現有值 'stealth'",
     "輸出 8080 stealth"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_13",
    "topic": "func",
-   "level": 2,
    "q": "執行下列遞迴函式，fact(4) 的回傳值為何？",
    "code": "def fact(n):\n    if n <= 1:\n        return 1\n    return n * fact(n - 1)\n\nprint(fact(4))",
    "opts": [
@@ -1591,54 +1568,56 @@
     "fact(2) -> 2 * fact(1)",
     "fact(1) 命中終止條件，回傳 1",
     "依序回溯計算：1 * 2 * 3 * 4 = 24"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_14",
    "topic": "tools",
-   "level": 2,
-   "q": "下列程式碼中，print(students[0][0]) 會印出哪位學生的名字？",
-   "code": "students = [(\"Alice\", 88), (\"Bob\", 95), (\"Charlie\", 72)]\nstudents.sort(key=lambda s: s[1], reverse=True)\nprint(students[0][0])",
+   "diff": 3,
+   "q": "執行下列讀取成績檔並跳過空行與錯誤資料的程式碼後，印出的結果為何？",
+   "code": "import os\nwith open(\"tmp_scores_w5.txt\", \"w\") as f:\n    f.write(\"amy,80\\nbob,x\\n\\ncy,95\\n\")\ntotal = 0\nbad = 0\nwith open(\"tmp_scores_w5.txt\") as f:\n    for line in f:\n        line = line.strip()\n        if not line:\n            continue\n        name, score = line.split(\",\")\n        try:\n            total += int(score)\n        except ValueError:\n            bad += 1\nos.remove(\"tmp_scores_w5.txt\")\nprint(total, bad)",
    "opts": [
-    "Bob",
-    "Alice",
-    "Charlie",
-    "95"
+    "175 2",
+    "175 1",
+    "80 1",
+    "ValueError"
    ],
-   "ans": 0,
-   "exp": "key=lambda s: s[1] 指定依照元組的第 2 個元素（分數）來進行排序。搭配 reverse=True（由高到低降冪排序）：\n('Bob', 95) -> ('Alice', 88) -> ('Charlie', 72)。\n排序後的第一個學生 students[0] 是 ('Bob', 95)，其名字 [0] 為 'Bob'。",
+   "ans": 1,
+   "exp": "逐行讀取時每行帶 \\n，先 strip()。空行 strip 後是空字串，被 continue 跳過，不會進到 split。\"bob,x\" 的 int(\"x\") 拋出 ValueError，被 except 接住只把 bad 加 1，迴圈繼續，所以 80 + 95 = 175。",
    "verify": "output",
-   "trace": [
-    "按各元組索引 1 的分數降冪排序：Bob(95) 最高排第一",
-    "students[0][0] 取出名字 'Bob'",
-    "輸出 Bob"
+   "mix": [
+    "str",
+    "loop"
    ]
   },
   {
    "id": "mock_15",
    "topic": "loop",
-   "level": 2,
    "q": "下列程式碼會印出什麼結果？",
    "code": "out = []\nfor i in range(0, 4, 2):\n    for j in range(1, 3):\n        out.append(i + j)\nprint(out)",
    "opts": [
-    "[1, 2, 3, 4]",
     "[1, 2, 2, 4]",
     "[0, 2, 1, 3]",
+    "[1, 2, 3, 4]",
     "[1, 3, 2, 4]"
    ],
-   "ans": 0,
+   "ans": 2,
    "exp": "* 外層 range(0, 4, 2) 產生 i = 0, 2。\n* 內層 range(1, 3) 產生 j = 1, 2。\n* 當 i = 0: i + j 產生 0+1=1, 0+2=2\n* 當 i = 2: i + j 產生 2+1=3, 2+2=4\n按順序 append 得到 [1, 2, 3, 4]。",
    "verify": "output",
    "trace": [
     "i=0: j=1 -> append(1), j=2 -> append(2)",
     "i=2: j=1 -> append(3), j=2 -> append(4)",
     "印出 [1, 2, 3, 4]"
+   ],
+   "diff": 2,
+   "mix": [
+    "list"
    ]
   },
   {
    "id": "mock_16",
    "topic": "io",
-   "level": 1,
    "q": "執行下列 Python 程式碼後，終端機印出的結果為何？",
    "code": "a = \"4\"\nb = int(a * 2) + 3\nprint(b)",
    "opts": [
@@ -1654,12 +1633,12 @@
     "定義字串變數 a = '4'",
     "字串乘法 a * 2 得到 '44'，int('44') 轉為 44，加上 3 賦值給 b",
     "印出 b 的數值 47"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_17",
    "topic": "io",
-   "level": 1,
    "q": "執行下列程式碼後，終端機的輸出結果為何？",
    "code": "print(\"Line1\", end=\"*\")\nprint()\nprint(\"Line2\")",
    "opts": [
@@ -1675,12 +1654,12 @@
     "印出 'Line1*'，不換行",
     "print() 輸出預設換行字元 \n",
     "印出 'Line2' 並換行"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_18",
    "topic": "io",
-   "level": 1,
    "q": "下列 Python 運算式執行後的輸出為何？",
    "code": "x = -13 // 4\ny = -13 % 4\nprint(x, y)",
    "opts": [
@@ -1696,12 +1675,12 @@
     "計算 -13 // 4：-3.25 向下取整為 -4",
     "計算 -13 % 4：-13 - (-4 * 4) = 3",
     "印出 x, y 即 '-4 3'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_19",
    "topic": "io",
-   "level": 1,
    "q": "下列四個 bool() 運算轉換後的輸出為何？",
    "code": "a = bool(\"0\")\nb = bool(\"\")\nc = bool([0])\nd = bool([])\nprint(a, b, c, d)",
    "opts": [
@@ -1718,33 +1697,28 @@
     "字串 '' 為空，bool('') 為 False",
     "串列 [0] 長度為 1 非空，bool([0]) 為 True",
     "串列 [] 為空，bool([]) 為 False"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_20",
    "topic": "io",
-   "level": 1,
-   "q": "執行下列 Python 程式碼後，變數 x 與 y 的值分別為何？",
-   "code": "x, y = 3, 5\nx, y = y, x + y\nprint(x, y)",
+   "diff": 2,
+   "q": "執行下列程式碼後，印出的結果為何？（注意 / 與 // 的結果型態）",
+   "code": "a = 7 / 7\nb = 7 // 2\nc = 7.0 // 2\nprint(a, b, c)",
    "opts": [
-    "5 8",
-    "5 10",
-    "8 8",
-    "3 8"
+    "1 3 3",
+    "1.0 3.5 3.5",
+    "1 3 3.0",
+    "1.0 3 3.0"
    ],
-   "ans": 0,
-   "exp": "Python 在多重賦值時，會先將等號右側的所有表達式求值（y 為 5，x + y 為 3 + 5 = 8），再依序指派給左側的 x 與 y。因此 x 變為 5，y 變為 8。",
-   "verify": "output",
-   "trace": [
-    "初始化 x = 3, y = 5",
-    "計算右側暫存元組 (y, x + y) 即 (5, 8)，再分別賦值給 x, y",
-    "印出 x, y 為 '5 8'"
-   ]
+   "ans": 3,
+   "exp": "/ 一定得到 float，所以 7 / 7 是 1.0 而不是 1。// 是地板除：兩個 int 得到 int（3），只要有一邊是 float 結果就是 float（3.0），但仍然是取地板而不是 3.5。",
+   "verify": "output"
   },
   {
    "id": "mock_21",
    "topic": "io",
-   "level": 1,
    "q": "執行下列程式碼會得到什麼輸出？",
    "code": "val = 0.1 + 0.2\nprint(val == 0.3, round(val, 2) == 0.3)",
    "opts": [
@@ -1759,12 +1733,12 @@
    "trace": [
     "計算 0.1 + 0.2，浮點數暫存約 0.30000000000000004",
     "val == 0.3 為 False；round(val, 2) == 0.3 為 True"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_22",
    "topic": "io",
-   "level": 2,
    "q": "下列短路求值運算式的輸出結果為何？",
    "code": "ans = [] or 0 or \"Eagle\" and 42 or \"Falcon\"\nprint(ans)",
    "opts": [
@@ -1780,12 +1754,12 @@
     "and 優先於 or：'Eagle' and 42 求值為 42",
     "[] or 0 or 42：遇到第一個真值 42 即短路返回",
     "印出 ans 為 42"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_23",
    "topic": "io",
-   "level": 2,
    "q": "下列程式碼中 a, b, c 的輸出結果依序為何？",
    "code": "a = -2 ** 4\nb = (-2) ** 4\nc = 2 ** 3 ** 2\nprint(a, b, c)",
    "opts": [
@@ -1802,12 +1776,12 @@
     "括號先算：(-2)**4 = 16",
     "** 右結合：2**(3**2) = 2**9 = 512",
     "印出 a, b, c"
-   ]
+   ],
+   "diff": 3
   },
   {
    "id": "mock_24",
    "topic": "io",
-   "level": 2,
    "q": "執行下列 Python 程式碼後，終端機的輸出為何？",
    "code": "x = 5\ny = 0\nres = y != 0 and (x / y > 1)\nprint(res)",
    "opts": [
@@ -1823,32 +1797,28 @@
     "賦值 x = 5, y = 0",
     "評估 y != 0 為 False，and 運算子觸發短路返回 False",
     "印出 res 為 False"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_25",
    "topic": "io",
-   "level": 2,
-   "q": "依據 PEP 8 官方風格指南，下列變數定義敘述何者完全符合規範？",
-   "code": "",
+   "diff": 3,
+   "q": "執行下列結合比較、not、and、or 的程式碼後，印出的結果為何？",
+   "code": "a, b = 3, 0\nr = a > 2 or b / 0\ns = not a > 2 and b / 0 == 0\nt = a - 1 and b or \"x\"\nprint(r, s, t)",
    "opts": [
-    "max_score = 100 (前後各空一格，標準 PEP 8)",
-    "max_score=100 (運算子兩側無空格)",
-    "MaxScore = 100 (駝峰命名法 CamelCase，不符 PEP 8 變數命名)",
-    "max_score  =  100 (運算子兩側有多個多餘空格)"
+    "True False 0",
+    "ZeroDivisionError",
+    "True True x",
+    "True False x"
    ],
-   "ans": 0,
-   "exp": "【Week 2 投影片與 PEP 8 核心考點】PEP 8 規範明訂：一般變數應使用全小寫字母加底線（snake_case），不可用 CamelCase；二元賦值運算子 = 兩側應恰好各保留一個空格，不可緊貼或留多個空格。",
-   "verify": "none",
-   "trace": [
-    "檢查變數命名規範：應採用全小寫底線 snake_case (max_score)",
-    "檢查二元運算子空白規範：= 前後應恰好各空一格"
-   ]
+   "ans": 3,
+   "exp": "r：a > 2 為 True，or 直接回傳 True，不會算 b / 0。s：not 的優先序低於比較，not (a > 2) 為 False，and 短路，同樣不會除以零。t：and 比 or 先算，(2 and 0) 得 0，再 0 or \"x\" 得 \"x\"。三處都靠短路與優先序避開錯誤，回傳的是「運算元本身」而非布林值。",
+   "verify": "output"
   },
   {
    "id": "mock_26",
    "topic": "io",
-   "level": 2,
    "q": "執行下列鏈式比較（Chained Comparison）程式碼後，印出的結果為何？",
    "code": "res = (1 < 3 > 2 == 2 < 5 != 4)\nprint(res)",
    "opts": [
@@ -1864,12 +1834,12 @@
     "展開鏈式比較：1<3 (T), 3>2 (T), 2==2 (T), 2<5 (T), 5!=4 (T)",
     "全部條件均為 True，res 賦值為 True",
     "印出 True"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_27",
    "topic": "io",
-   "level": 2,
    "q": "執行下列格式化輸出程式碼後，終端機顯示的內容為何？",
    "code": "agent, rank = \"007\", 1\nprint(f\"Agent:{agent}\", f\"Rank:{rank:02d}\", sep=\" | \", end=\";\")",
    "opts": [
@@ -1885,12 +1855,12 @@
     "初始化變數 agent = '007', rank = 1",
     "f-string 格式化 rank:02d 得到 '01'，產生兩個字串引數",
     "使用 sep=' | ' 連接並附加 end=';' 印出"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_28",
    "topic": "str",
-   "level": 1,
    "q": "執行下列字串切片程式碼後，終端機的輸出為何？",
    "code": "msg = \"CyberSecurity\"\nprint(msg[1:9:2])",
    "opts": [
@@ -1906,33 +1876,31 @@
     "定義字串 msg = 'CyberSecurity'",
     "計算切片 [1:9:2]：取得索引 1('y'), 3('e'), 5('S'), 7('c')",
     "印出 'yeSc'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_29",
    "topic": "str",
-   "level": 1,
-   "q": "下列 ASCII 運算程式碼執行後的輸出結果為何？",
-   "code": "char = \"G\"\nshifted = chr(ord(char) + 3)\nprint(shifted)",
+   "diff": 2,
+   "q": "執行下列凱薩密碼（位移 3、超過 z 繞回 a）程式碼後，印出的結果為何？",
+   "code": "s = \"xyz\"\nout = \"\"\nfor ch in s:\n    out += chr((ord(ch) - ord(\"a\") + 3) % 26 + ord(\"a\"))\nprint(out)",
    "opts": [
-    "I",
-    "J",
-    "K",
-    "H"
+    "{|}",
+    "ABC",
+    "abc",
+    "bcd"
    ],
-   "ans": 1,
-   "exp": "ord('G') 的 ASCII 數值為 71，71 + 3 = 74。chr(74) 對應的字元為 'J'（'G' 後第 3 個字母）。",
+   "ans": 2,
+   "exp": "ord(ch) - ord(\"a\") 先把字母換成 0–25 的位置（x=23），加 3 後 % 26 繞回（26→0），再加回 ord(\"a\") 轉成字元，所以 x,y,z 變成 a,b,c。少了 % 26 會直接跑到 ASCII 的 {、|、}。",
    "verify": "output",
-   "trace": [
-    "設定 char = 'G'",
-    "ord('G') = 71，71 + 3 = 74，chr(74) = 'J'",
-    "印出 shifted 即 'J'"
+   "mix": [
+    "loop"
    ]
   },
   {
    "id": "mock_30",
    "topic": "str",
-   "level": 1,
    "q": "執行下列程式碼會得到什麼輸出？",
    "code": "digit_char = \"8\"\ndiff = ord(digit_char) - ord(\"0\")\nprint(diff, type(diff).__name__)",
    "opts": [
@@ -1948,33 +1916,28 @@
     "digit_char = '8'",
     "ord('8') - ord('0') = 56 - 48 = 8",
     "diff 的型態名稱為 'int'，輸出 '8 int'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_31",
    "topic": "str",
-   "level": 1,
-   "q": "執行下列嘗試修改字串字元的程式碼，會發生什麼情況？",
-   "code": "s = \"Python\"\ntry:\n    s[0] = \"J\"\nexcept TypeError:\n    print(\"TypeError\")",
+   "diff": 3,
+   "q": "執行下列多種切片組合的程式碼後，印出的結果為何？",
+   "code": "s = \"Programming\"\nprint(s[-3:], s[:-8:-2], s[2:-2][::3])",
    "opts": [
-    "Jython",
-    "Python",
-    "TypeError",
-    "IndexError"
+    "ing gnmr oai",
+    "ing gimr ogm",
+    "ing gimr oai",
+    "ngi gimr oai"
    ],
    "ans": 2,
-   "exp": "Python 的字串是不可變物件（Immutable），不支援透過索引進行元素賦值（item assignment）。執行 s[0] = 'J' 會拋出 TypeError！",
-   "verify": "output",
-   "trace": [
-    "定義字串 s = 'Python'",
-    "嘗試執行 s[0] = 'J'，字串不支援原地修改，拋出 TypeError",
-    "except 區塊捕獲 TypeError 並印出 'TypeError'"
-   ]
+   "exp": "s[-3:] 取最後三個字 \"ing\"。步長為負時起點預設是最後一個字（索引 10），停在索引 3（-8）之前，取 10,8,6,4 → g,i,m,r。s[2:-2] 是 \"ogrammi\"，再每 3 個取一個得 o,a,i。負步長的預設起點與兩段切片的串接是本題陷阱。",
+   "verify": "output"
   },
   {
    "id": "mock_32",
    "topic": "str",
-   "level": 1,
    "q": "執行下列 Python 程式碼後，印出的 pos 數值為何？",
    "code": "text = \"Agent007\"\npos = text.find(\"X\")\nprint(pos)",
    "opts": [
@@ -1990,12 +1953,12 @@
     "text = 'Agent007'",
     "搜尋 'X'，子字串不存在，find() 返回 -1",
     "印出 -1"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_33",
    "topic": "str",
-   "level": 1,
    "q": "執行下列程式碼後，終端機輸出的長度與連接字串為何？",
    "code": "raw = \"   code   fast   now   \"\nparts = raw.split()\nprint(len(parts), \"-\".join(parts))",
    "opts": [
@@ -2011,12 +1974,12 @@
     "raw 包含多餘前後與中間空白",
     "split() 壓縮連續空白切分為 ['code', 'fast', 'now']",
     "長度為 3，以 '-' 連接印出"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_34",
    "topic": "str",
-   "level": 2,
    "q": "執行下列負步長切片程式碼後，印出的結果為何？",
    "code": "code = \"0123456789\"\nprint(code[7:2:-2])",
    "opts": [
@@ -2032,12 +1995,12 @@
     "code = '0123456789'",
     "索引 7->'7', 5->'5', 3->'3'；下一個 1 超過結束條件 2 停止",
     "印出 '753'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_35",
    "topic": "str",
-   "level": 2,
    "q": "下列字串切片在邊界完全越界時的輸出為何？",
    "code": "s = \"Spy\"\npart1 = s[10:20]\npart2 = s[-100:2]\nprint(repr(part1), part2)",
    "opts": [
@@ -2054,12 +2017,12 @@
     "切片 [10:20] 超出右邊界，安全返回空字串 ''",
     "切片 [-100:2] 自動調節為 [0:2]，取得 'Sp'",
     "印出 '' Sp"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_36",
    "topic": "str",
-   "level": 2,
    "q": "執行下列利用 ord() 與 chr() 計算 ASCII 差值並平移字元的程式碼後，輸出為何？",
    "code": "s = \"hello\"\ndiff = ord(s[0]) - ord(s[0].upper())\nnew_char = chr(ord(\"Z\") + diff)\nprint(new_char)",
    "opts": [
@@ -2076,12 +2039,12 @@
     "計算 ord('h') - ord('H') = 104 - 72 = 32",
     "chr(ord('Z') + 32) = chr(90 + 32) = chr(122) = 'z'",
     "印出 'z'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_37",
    "topic": "str",
-   "level": 2,
    "q": "執行下列 strip 程式碼後，清洗後的字串為何？",
    "code": "url = \"www.mission-secret.tw.\"\ncleaned = url.strip(\".w\")\nprint(cleaned)",
    "opts": [
@@ -2097,12 +2060,12 @@
     "url = 'www.mission-secret.tw.'",
     "strip('.w') 去除頭部 'w','w','w','.' 與尾部 '.','w'，遇到 't' 終止",
     "印出 'mission-secret.t'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_38",
    "topic": "str",
-   "level": 2,
    "q": "執行下列 replace 操作後，s 與 res 的輸出為何？",
    "code": "s = \"banana\"\nres = s.replace(\"a\", \"o\", 1).replace(\"n\", \"m\")\nprint(s, res)",
    "opts": [
@@ -2118,12 +2081,12 @@
     "定義 s = 'banana'",
     "替換第 1 個 'a' 成 'o' 得到 'bonana'，再將所有 'n' 換成 'm' 得到 'bomama'",
     "原字串 s 未變，輸出 'banana bomama'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_39",
    "topic": "str",
-   "level": 2,
    "q": "執行下列程式碼後，變數 pattern 的值為何？",
    "code": "pattern = \"-\".join([\"A\" * 2, \"B\" * 3, \"C\" * 1])\nprint(pattern)",
    "opts": [
@@ -2139,12 +2102,12 @@
     "建立串列 ['AA', 'BBB', 'C']",
     "以 '-' 作為分隔符號串接",
     "印出 pattern"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_40",
    "topic": "list",
-   "level": 1,
    "q": "執行下列別名指派程式碼後，印出的長度與最後元素為何？",
    "code": "p = [10, 20, 30]\nq = p\nq.append(40)\nprint(len(p), p[-1])",
    "opts": [
@@ -2161,12 +2124,12 @@
     "q = p 使 q 指向與 p 相同的記憶體位址",
     "q.append(40) 修改共用串列",
     "len(p) 為 4，p[-1] 為 40"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_41",
    "topic": "list",
-   "level": 1,
    "q": "執行下列全切片拷貝程式碼後，終端機顯示的內容為何？",
    "code": "orig = [1, 2, 3]\ncopy_list = orig[:]\ncopy_list.append(99)\nprint(orig, copy_list)",
    "opts": [
@@ -2183,75 +2146,63 @@
     "orig[:] 建立獨立新串列並指派給 copy_list",
     "copy_list.append(99) 僅修改副本",
     "印出 orig 與 copy_list"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_42",
    "topic": "list",
-   "level": 1,
-   "q": "執行下列 list.sort() 排序程式碼後，印出的結果為何？",
-   "code": "nums = [5, 2, 8, 1]\nresult = nums.sort()\nprint(result, nums)",
+   "diff": 2,
+   "q": "執行下列程式碼後，印出的 b 與 c 為何？",
+   "code": "a = [\"bb\", \"a\", \"ccc\"]\nb = a\nc = sorted(a, key=len)\na.sort(reverse=True)\nprint(b, c)",
    "opts": [
-    "[1, 2, 5, 8] [1, 2, 5, 8]",
-    "None [1, 2, 5, 8]",
-    "[1, 2, 5, 8] [5, 2, 8, 1]",
-    "None [5, 2, 8, 1]"
+    "['bb', 'a', 'ccc'] ['a', 'bb', 'ccc']",
+    "['ccc', 'bb', 'a'] ['ccc', 'bb', 'a']",
+    "None ['a', 'bb', 'ccc']",
+    "['ccc', 'bb', 'a'] ['a', 'bb', 'ccc']"
    ],
-   "ans": 1,
-   "exp": "list.sort() 是原地修改（In-place）的串列方法，不會產生新串列，且固定回傳 None。原串列 nums 則被排序為 [1, 2, 5, 8]。",
-   "verify": "output",
-   "trace": [
-    "nums = [5, 2, 8, 1]",
-    "nums.sort() 原地排序 nums，回傳值為 None",
-    "印出 None [1, 2, 5, 8]"
-   ]
+   "ans": 3,
+   "exp": "b = a 是別名，a.sort() 原地排序，b 也跟著變；reverse=True 沒給 key 時依字典序由大到小。sorted() 產生新串列 c，排序當下的內容依長度排好，之後 a 再怎麼變都不影響 c。",
+   "verify": "output"
   },
   {
    "id": "mock_43",
    "topic": "list",
-   "level": 1,
-   "q": "執行下列 sorted 函式程式碼後，終端機顯示為何？",
-   "code": "data = [3, 1, 4]\nnew_data = sorted(data, reverse=True)\nprint(data, new_data)",
+   "diff": 2,
+   "q": "執行下列 del、insert、pop 混用的程式碼後，印出的結果為何？",
+   "code": "a = [10, 20, 30, 40, 50]\ndel a[1]\na.insert(-1, 99)\nx = a.pop(-2)\nprint(a, x)",
    "opts": [
-    "[4, 3, 1] [4, 3, 1]",
-    "[3, 1, 4] [4, 3, 1]",
-    "[3, 1, 4] [1, 3, 4]",
-    "None [4, 3, 1]"
+    "[10, 30, 40, 99] 50",
+    "[20, 30, 40, 50] 99",
+    "[10, 30, 40, 50] 99",
+    "[10, 30, 99, 50] 40"
    ],
-   "ans": 1,
-   "exp": "內建函式 sorted(data) 會建立並傳回一個全新的已排序串列，原串列 data 完全不受影響保持 [3, 1, 4]；new_data 則接收逆序排序後的 [4, 3, 1]。",
-   "verify": "output",
-   "trace": [
-    "data = [3, 1, 4]",
-    "sorted() 建立新串列 [4, 3, 1]，data 保持不變",
-    "印出 data 與 new_data"
-   ]
+   "ans": 2,
+   "exp": "del a[1] 刪掉索引 1 的 20。insert(-1, 99) 是插在「最後一個元素之前」，不是加到最後，得 [10, 30, 40, 99, 50]。pop(-2) 取出倒數第二個 99。把 insert(-1) 當成 append 就會誤選 50。",
+   "verify": "output"
   },
   {
    "id": "mock_44",
    "topic": "list",
-   "level": 1,
-   "q": "執行下列程式碼後，lst1 與 lst2 的長度分別為何？",
-   "code": "lst1 = [1, 2]\nlst1.append([3, 4])\nlst2 = [1, 2]\nlst2.extend([3, 4])\nprint(len(lst1), len(lst2))",
+   "diff": 2,
+   "q": "執行下列兩種二維串列初始化後，印出的 a 與 b 為何？",
+   "code": "a = [[0] * 2 for _ in range(2)]\nb = [[0] * 2] * 2\na[0][1] = 5\nb[0][1] = 5\nprint(a, b)",
    "opts": [
-    "4 4",
-    "3 4",
-    "4 3",
-    "3 3"
+    "[[0, 5], [0, 5]] [[0, 5], [0, 5]]",
+    "[[0, 5], [0, 0]] [[0, 5], [0, 0]]",
+    "[[0, 5], [0, 5]] [[0, 5], [0, 0]]",
+    "[[0, 5], [0, 0]] [[0, 5], [0, 5]]"
    ],
-   "ans": 1,
-   "exp": "append 將傳入的 [3, 4] 視為單一子串列元素加入，lst1 變成 [1, 2, [3, 4]] 長度為 3；extend 則是展開 [3, 4] 逐一加入，lst2 變成 [1, 2, 3, 4] 長度為 4。",
+   "ans": 3,
+   "exp": "推導式每一輪都重新執行 [0] * 2，產生兩個獨立的列；[[0] * 2] * 2 則是把「同一個」內層串列的參照複製兩次。所以改 b[0][1] 時兩列一起變，a 只改到第一列。",
    "verify": "output",
-   "trace": [
-    "lst1.append([3, 4]) -> [1, 2, [3, 4]]",
-    "lst2.extend([3, 4]) -> [1, 2, 3, 4]",
-    "印出長度 3 4"
+   "mix": [
+    "tools"
    ]
   },
   {
    "id": "mock_45",
    "topic": "list",
-   "level": 1,
    "q": "執行下列 pop 程式碼後，印出的 val1, val2 與 items 為何？",
    "code": "items = [\"Alpha\", \"Bravo\", \"Charlie\", \"Delta\"]\nval1 = items.pop(1)\nval2 = items.pop()\nprint(val1, val2, items)",
    "opts": [
@@ -2267,12 +2218,12 @@
     "pop(1) 移出 'Bravo'",
     "pop() 移出末尾 'Delta'",
     "印出結果"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_46",
    "topic": "list",
-   "level": 2,
    "q": "下列二維串列乘法初始化程式碼中，變數 total 的值為何？",
    "code": "grid = [[0] * 3] * 3\ngrid[1][1] = 7\ntotal = sum(grid[i][1] for i in range(3))\nprint(total)",
    "opts": [
@@ -2289,12 +2240,15 @@
     "修改 grid[1][1] = 7，三列同步變更為 [0, 7, 0]",
     "sum(7 + 7 + 7) = 21",
     "印出 21"
+   ],
+   "diff": 2,
+   "mix": [
+    "tools"
    ]
   },
   {
    "id": "mock_47",
    "topic": "list",
-   "level": 2,
    "q": "執行下列切片賦值程式碼後，串列 nums 的內容為何？",
    "code": "nums = [10, 20, 30, 40, 50]\nnums[1:4] = [99]\nprint(nums)",
    "opts": [
@@ -2310,12 +2264,12 @@
     "nums = [10, 20, 30, 40, 50]",
     "將區間 nums[1:4] (20, 30, 40) 替換為 [99]",
     "印出 nums"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_48",
    "topic": "list",
-   "level": 2,
    "q": "執行下列空區間切片賦值程式碼後，nums 的內容為何？",
    "code": "nums = [1, 4, 5]\nnums[1:1] = [2, 3]\nprint(nums)",
    "opts": [
@@ -2331,12 +2285,12 @@
     "nums = [1, 4, 5]",
     "在索引 1 前插入 [2, 3]",
     "印出 nums"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_49",
    "topic": "list",
-   "level": 2,
    "q": "執行下列函式呼叫後，外部串列 a 與 b 的值分別為何？",
    "code": "def test_mutate(lst):\n    lst += [100]\n\ndef test_rebind(lst):\n    lst = lst + [200]\n\na = [1]\nb = [1]\ntest_mutate(a)\ntest_rebind(b)\nprint(a, b)",
    "opts": [
@@ -2352,12 +2306,15 @@
     "test_mutate(a)：lst += [100] 原地修改 a 的記憶體內容",
     "test_rebind(b)：lst = lst + [200] 僅重綁定區域變數，b 不受影響",
     "印出 a 與 b"
+   ],
+   "diff": 3,
+   "mix": [
+    "func"
    ]
   },
   {
    "id": "mock_50",
    "topic": "list",
-   "level": 2,
    "q": "執行下列使用元組 key 進行雙重條件排序的程式碼後，印出的首尾單字為何？",
    "code": "words = [\"banana\", \"pie\", \"apple\", \"fig\"]\nwords.sort(key=lambda w: (len(w), w))\nprint(words[0], words[-1])",
    "opts": [
@@ -2372,12 +2329,12 @@
    "trace": [
     "以 (長度, 字典序) 排序：'fig'(3, 'fig') < 'pie'(3, 'pie') < 'apple'(5) < 'banana'(6)",
     "印出 words[0] 與 words[-1]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_51",
    "topic": "list",
-   "level": 2,
    "q": "執行下列 remove 程式碼後，串列中 2 的數量與最終內容為何？",
    "code": "vals = [2, 1, 2, 3, 2]\nvals.remove(2)\nprint(vals.count(2), vals)",
    "opts": [
@@ -2393,32 +2350,32 @@
     "vals = [2, 1, 2, 3, 2]",
     "remove(2) 移除最左側的 2",
     "count(2) 為 2，印出 '2 [1, 2, 3, 2]'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_52",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列負步長 range 轉換為串列的程式碼，結果為何？",
    "code": "res = list(range(9, 2, -3))\nprint(res)",
    "opts": [
-    "[9, 6, 3]",
     "[9, 6, 3, 0]",
     "[9, 7, 5, 3]",
-    "[]"
+    "[]",
+    "[9, 6, 3]"
    ],
-   "ans": 0,
+   "ans": 3,
    "exp": "range(9, 2, -3) 起始值為 9，每次減 3，且不包含終點值 2。產生的序列為 9, 6, 3（下一個為 0，已小於等於終點 2，故停止）。",
    "verify": "output",
    "trace": [
     "range(9, 2, -3) 產出 9, 6, 3",
     "印出 [9, 6, 3]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_53",
    "topic": "loop",
-   "level": 1,
    "q": "下列兩個 range 轉換為串列後的長度分別為何？",
    "code": "r1 = list(range(5, 2))\nr2 = list(range(2, 5, -1))\nprint(len(r1), len(r2))",
    "opts": [
@@ -2434,12 +2391,12 @@
     "5 到 2 且步長為 +1，無元素，r1 = []",
     "2 到 5 且步長為 -1，無元素，r2 = []",
     "印出長度 0 0"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_54",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列 while 迴圈後，total 與 n 的值分別為何？",
    "code": "n = 1\ntotal = 0\nwhile n <= 8:\n    total += n\n    n *= 2\nprint(total, n)",
    "opts": [
@@ -2455,21 +2412,21 @@
     "迴圈四次：n 分別為 1, 2, 4, 8，累加 total = 15",
     "最後一輪 n 乘 2 變為 16，條件終止",
     "印出 15 16"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_55",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列包含 continue 敘述的程式碼後，vals 串列的內容為何？",
    "code": "vals = []\nfor i in range(1, 6):\n    if i % 2 == 0:\n        continue\n    vals.append(i * 10)\nprint(vals)",
    "opts": [
-    "[10, 30, 50]",
     "[20, 40]",
+    "[10, 30, 50]",
     "[10, 20, 30, 40, 50]",
     "[]"
    ],
-   "ans": 0,
+   "ans": 1,
    "exp": "當 i 為偶數（2, 4）時，continue 會立刻略過該次迭代後續的 append 敘述；只有奇數 1, 3, 5 會執行 append(i * 10)，產出 [10, 30, 50]。",
    "verify": "output",
    "trace": [
@@ -2477,12 +2434,12 @@
     "i = 3: 奇數加入 30；i = 4: 偶數 continue 跳過",
     "i = 5: 奇數加入 50",
     "印出 [10, 30, 50]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_56",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列 Python 程式碼後，印出的變數 k 數值為何？",
    "code": "for k in range(5):\n    pass\nprint(k)",
    "opts": [
@@ -2497,12 +2454,12 @@
    "trace": [
     "range(5) 依序產生 0, 1, 2, 3, 4",
     "迴圈結束後 k 仍存在且值為 4，印出 4"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_57",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列尋找第一個偶數的程式碼後，輸出為何？",
    "code": "nums = [1, 3, 5, 8, 9, 11]\nfirst_even = None\nfor x in nums:\n    if x % 2 == 0:\n        first_even = x\n        break\nprint(first_even)",
    "opts": [
@@ -2518,12 +2475,12 @@
     "檢查 1, 3, 5 不符合；x = 8 時條件成立",
     "執行 break 跳出迴圈",
     "印出 8"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_58",
    "topic": "loop",
-   "level": 2,
    "q": "下列雙層巢狀迴圈執行完畢後，變數 count 的值為何？",
    "code": "count = 0\nfor i in range(3):\n    for j in range(3):\n        if j == 1:\n            break\n        count += 1\nprint(count)",
    "opts": [
@@ -2540,34 +2497,31 @@
     "i=1: j=0 (count+1), j=1 (break跳出內層)",
     "i=2: j=0 (count+1), j=1 (break跳出內層)",
     "印出總計 count = 3"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_59",
    "topic": "loop",
-   "level": 2,
-   "q": "執行下列包含 for ... else 結構的程式碼後，印出的 found 為何？",
-   "code": "nums = [2, 4, 6, 7, 8]\nfound = False\nfor n in nums:\n    if n % 2 != 0:\n        found = True\n        break\nelse:\n    found = \"ALL_EVEN\"\nprint(found)",
+   "diff": 3,
+   "q": "下列巢狀迴圈搭配 for-else 找質數，執行後印出什麼？",
+   "code": "primes = []\nfor n in range(2, 12):\n    for d in range(2, n):\n        if n % d == 0:\n            break\n    else:\n        primes.append(n)\nprint(primes)",
    "opts": [
-    "True",
-    "ALL_EVEN",
-    "False",
-    "None"
+    "[3, 5, 7, 11]",
+    "[2, 3, 5, 7]",
+    "[2, 3, 5, 7, 11]",
+    "[2, 3, 5, 7, 9, 11]"
    ],
-   "ans": 0,
-   "exp": "for 迴圈在遍歷到 7 時觸發 break 跳出。在 Python 中，只有當迴圈正常遍歷完畢（未曾遭遇 break）時才會執行 else 區塊。因被 break 中斷，else 區塊不被執行，found 維持 True。",
+   "ans": 2,
+   "exp": "else 屬於內層 for：只有內層沒被 break（找不到因數）才執行。n = 2 時 range(2, 2) 是空的，迴圈「正常結束」所以也會進 else，2 被收進來。range(2, 12) 包含 11 但不含 12，9 會被 3 整除而 break。",
    "verify": "output",
-   "trace": [
-    "遍歷至 7，n % 2 != 0 成立",
-    "執行 break 中斷迴圈",
-    "遭遇 break 跳過 else 區塊",
-    "印出 True"
+   "mix": [
+    "list"
    ]
   },
   {
    "id": "mock_60",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列在遍歷中調用 remove() 的程式碼，最終 data 串列內容為何？",
    "code": "data = [1, 2, 2, 3, 4]\nfor x in data:\n    if x % 2 == 0:\n        data.remove(x)\nprint(data)",
    "opts": [
@@ -2584,12 +2538,15 @@
     "下一輪內部指標移向索引 2 (值為 3)，第 2 個 2 被略過",
     "迭代至 4，執行 remove(4)，串列變為 [1, 2, 3]",
     "印出 [1, 2, 3]"
+   ],
+   "diff": 3,
+   "mix": [
+    "list"
    ]
   },
   {
    "id": "mock_61",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列 while 迴圈累加程式碼後，印出的 total 為何？",
    "code": "i = 0\ntotal = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue\n    total += i\nprint(total)",
    "opts": [
@@ -2606,33 +2563,28 @@
     "i=3 時遇到 continue 跳過加總",
     "i=4 累加 total=7; i=5 累加 total=12",
     "印出 12"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_62",
    "topic": "loop",
-   "level": 2,
-   "q": "執行下列對角線座標累加程式碼後，終端機的輸出為何？",
-   "code": "ans = 0\nfor r in range(4):\n    for c in range(4):\n        if r == c:\n            ans += (r + c)\nprint(ans)",
+   "diff": 2,
+   "q": "執行下列外層含 continue 的巢狀迴圈後，印出的結果為何？",
+   "code": "out = \"\"\nfor i in range(1, 4):\n    if i == 2:\n        continue\n    for j in range(i):\n        out += str(i)\nprint(out)",
    "opts": [
-    "12",
-    "24",
-    "16",
-    "8"
+    "122333",
+    "13",
+    "133",
+    "1333"
    ],
-   "ans": 0,
-   "exp": "只有當 r == c（主對角線）時才會累加 (r + c) = 2r。r 取值 0, 1, 2, 3：分別累加 0, 2, 4, 6。總和 ans = 0 + 2 + 4 + 6 = 12。",
-   "verify": "output",
-   "trace": [
-    "對角線座標 (0,0)->0, (1,1)->2, (2,2)->4, (3,3)->6",
-    "累加總和 ans = 12",
-    "印出 12"
-   ]
+   "ans": 3,
+   "exp": "外層 i == 2 時 continue 直接跳過整個內層迴圈。i = 1 時內層跑 1 次加 \"1\"，i = 3 時內層跑 3 次加 \"333\"，合起來 \"1333\"。",
+   "verify": "output"
   },
   {
    "id": "mock_63",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列布林標誌計步程式碼後，變數 steps 的值為何？",
    "code": "flags = [False, False, True, False]\nsteps = 0\nwhile steps < len(flags) and not flags[steps]:\n    steps += 1\nprint(steps)",
    "opts": [
@@ -2649,34 +2601,32 @@
     "steps=1: not flags[1] 為 True，steps 變 2",
     "steps=2: not flags[2] 為 False，迴圈中斷",
     "印出 2"
+   ],
+   "diff": 2,
+   "mix": [
+    "io",
+    "list"
    ]
   },
   {
    "id": "mock_64",
    "topic": "func",
-   "level": 1,
-   "q": "執行下列沒有 return 語句的函式後，變數 res 的值為何？",
-   "code": "def update_score(s):\n    s += 10\n\nres = update_score(50)\nprint(res)",
+   "diff": 2,
+   "q": "執行下列同時有 print 與 return 的函式後，終端機的輸出為何？",
+   "code": "def f(x):\n    print(x * 2, end=\" \")\n    return x + 1\n\ny = f(f(1))\nprint(y)",
    "opts": [
-    "60",
-    "None",
-    "50",
-    "0"
+    "4 2 3",
+    "2 4 None",
+    "2 3",
+    "2 4 3"
    ],
-   "ans": 1,
-   "exp": "Python 函式內部若沒有執行任何 return 語句，直譯器預設會隱式回傳 None，而不是運算後的數值或 0。",
-   "verify": "output",
-   "trace": [
-    "呼叫 update_score(50)",
-    "區域變數 s 增加 10 變 60，函式無 return 結束",
-    "接收函式隱式傳回值 None",
-    "印出 None"
-   ]
+   "ans": 3,
+   "exp": "先算內層 f(1)：印出 2、回傳 2；外層 f(2)：印出 4、回傳 3；最後 print(y) 印 3。print 只是顯示，真正傳給外層的是 return 的值。",
+   "verify": "output"
   },
   {
    "id": "mock_65",
    "topic": "func",
-   "level": 1,
    "q": "執行下列關鍵字引數混合呼叫的程式碼，輸出結果為何？",
    "code": "def calc(a, b, c=10):\n    return a * 2 + b - c\n\nprint(calc(5, c=4, b=3))",
    "opts": [
@@ -2692,32 +2642,28 @@
     "傳入 a=5, b=3, c=4",
     "計算 5*2 + 3 - 4 = 9 並回傳",
     "印出 9"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_66",
    "topic": "func",
-   "level": 1,
-   "q": "依據 Python 語法，下列何者是完全合法的函式定義宣告？",
-   "code": "",
+   "diff": 2,
+   "q": "執行下列程式碼會發生什麼事？",
+   "code": "def area(w, h=2):\n    return w * h\n\nprint(area(3))\nprint(area(h=4, w=5))\nprint(area(w=3, 4))",
    "opts": [
-    "def f(a=1, b): pass",
-    "def f(a, b=2, c): pass",
-    "def f(a, b=2, c=3): pass",
-    "def f(a=1, b=2, c): pass"
+    "先印出 6 與 20，再於第三行拋出 TypeError",
+    "6\n20\n12",
+    "6\n20\n7",
+    "SyntaxError：整個程式在執行前就被拒絕，什麼都不會印出"
    ],
-   "ans": 2,
-   "exp": "Python 規定沒有預設值的參數（non-default argument）必須排在所有具有預設值的參數（default argument）之前，否則會拋出 SyntaxError: non-default argument follows default argument。因此只有 def f(a, b=2, c=3): pass 完全合法。",
-   "verify": "none",
-   "trace": [
-    "檢查參數順序規則：無預設值的必要參數 a 必須排在最前面",
-    "具預設值的參數 b=2, c=3 排在後方，符合 Python 語法規範"
-   ]
+   "ans": 3,
+   "exp": "呼叫時位置引數不能放在關鍵字引數後面，area(w=3, 4) 是語法錯誤。語法錯誤在程式開始執行前的編譯階段就被發現，所以前兩行也不會印出。前兩行的寫法本身都合法。",
+   "verify": "error"
   },
   {
    "id": "mock_67",
    "topic": "func",
-   "level": 1,
    "q": "執行下列回傳多個值的函式後，變數 val 的型態與元素個數為何？",
    "code": "def get_stats():\n    return 100, \"Pass\", True\n\nval = get_stats()\nprint(type(val).__name__, len(val))",
    "opts": [
@@ -2733,12 +2679,12 @@
     "回傳 100, 'Pass', True 自動打包為元組 (100, 'Pass', True)",
     "val 接收元組",
     "印出型態 'tuple' 與長度 3"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_68",
    "topic": "func",
-   "level": 1,
    "q": "執行下列存取全域變數的程式碼後，終端機的輸出為何？",
    "code": "target = \"Agent\"\ndef reveal():\n    print(target, end=\" \")\nreveal()\nprint(\"Done\")",
    "opts": [
@@ -2755,33 +2701,28 @@
     "呼叫 reveal()，函式內無賦值，向外找到全域 target",
     "印出 'Agent '，不換行",
     "印出 'Done'，整體輸出 'Agent Done'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_69",
-   "topic": "func",
-   "level": 1,
-   "q": "執行下列字典查詢程式碼後，變數 age 的值為何？",
-   "code": "profile = {\"id\": \"007\", \"codename\": \"Bond\"}\nage = profile.get(\"age\", 30)\nprint(age)",
+   "topic": "tools",
+   "diff": 2,
+   "q": "執行下列字典查詢程式碼會發生什麼事？",
+   "code": "config = {\"host\": \"ntu.edu.tw\", \"port\": 80}\nprint(config.get(\"user\", \"guest\"))\nprint(config.get(\"timeout\"))\nprint(config[\"user\"])",
    "opts": [
-    "KeyError",
-    "None",
-    "30",
-    "0"
+    "印出 guest、None、None（三行都正常執行）",
+    "印出 guest 後，第二行因缺少預設值而拋出 TypeError",
+    "印出 guest、0、guest",
+    "印出 guest 與 None，接著在第三行拋出 KeyError"
    ],
-   "ans": 2,
-   "exp": "dict.get(key, default) 在鍵不存在於字典中時，不會拋出 KeyError，而是安全回傳所提供的預設值 30。",
-   "verify": "output",
-   "trace": [
-    "profile 字典只有 'id' 與 'codename'",
-    "查詢 'age' 鍵不存在，get 方法回傳第二個引數 30",
-    "印出 30"
-   ]
+   "ans": 3,
+   "exp": "get(鍵, 預設) 找不到時回傳預設值；沒給預設值時回傳 None，兩者都不會出錯。用中括號 config[\"user\"] 查不存在的鍵則會拋出 KeyError。",
+   "verify": "error"
   },
   {
    "id": "mock_70",
    "topic": "func",
-   "level": 2,
    "q": "執行下列使用可變預設參數串列的程式碼，最終印出的 a 為何？",
    "code": "def collect(val, bag=[]):\n    bag.append(val)\n    return bag\n\na = collect(\"X\")\nb = collect(\"Y\")\nprint(a)",
    "opts": [
@@ -2797,12 +2738,12 @@
     "第 1 次呼叫 collect('X')，預設串列加入 'X'，a 接收參照",
     "第 2 次呼叫 collect('Y')，同一串列加入 'Y'，b 接收同一參照",
     "印出 a 指向的物件 ['X', 'Y']"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_71",
    "topic": "func",
-   "level": 2,
    "q": "執行下列嘗試修改同名全域變數的程式碼，會印出什麼結果？",
    "code": "count = 50\ndef bump():\n    count += 1\ntry:\n    bump()\nexcept UnboundLocalError:\n    print(\"UnboundLocalError\")",
    "opts": [
@@ -2818,34 +2759,28 @@
     "全域 count = 50",
     "函式內部有賦值，count 被編譯為區域變數；但在賦值前讀取",
     "直譯器拋出 UnboundLocalError，except 捕獲並印出"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_72",
    "topic": "func",
-   "level": 2,
-   "q": "執行下列使用 global 關鍵字的程式碼後，印出的 code 數值為何？",
-   "code": "code = 100\ndef modify():\n    global code\n    code = 200\n\nmodify()\nprint(code)",
+   "diff": 2,
+   "q": "執行下列全域與區域變數混用的程式碼後，印出的結果為何？",
+   "code": "n = 1\ndef a():\n    n = 10\n    return n\ndef b():\n    global n\n    n = n * 3\n    return n\nprint(a(), b(), b(), n)",
    "opts": [
-    "100",
-    "200",
-    "None",
-    "UnboundLocalError"
+    "10 30 90 90",
+    "10 3 9 1",
+    "10 3 3 3",
+    "10 3 9 9"
    ],
-   "ans": 1,
-   "exp": "函式內部使用 global code 宣告，明確指明 code 指向全域作用域。隨後的 code = 200 便成功修改了全域變數，因此最後印出 200。",
-   "verify": "output",
-   "trace": [
-    "全域變數 code = 100",
-    "宣告 global code，將函式內的 code 綁定至全域",
-    "賦值 code = 200 修改全域變數",
-    "印出全域變數 code 為 200"
-   ]
+   "ans": 3,
+   "exp": "a() 裡的 n = 10 是區域變數，不影響全域 n。b() 宣告 global，第一次把全域 n 改成 3、第二次改成 9。print 的引數由左到右求值，最後一個 n 在兩次 b() 之後才讀，所以是 9。",
+   "verify": "output"
   },
   {
    "id": "mock_73",
    "topic": "func",
-   "level": 2,
    "q": "執行下列使用 Lambda 排序元組的程式碼後，pairs 的排列順序為何？",
    "code": "pairs = [(1, \"b\"), (2, \"a\"), (1, \"a\")]\npairs.sort(key=lambda p: (p[0], p[1]))\nprint(pairs)",
    "opts": [
@@ -2861,33 +2796,28 @@
     "以 (數值, 字母) 雙欄位升序排序",
     "排序結果：(1, 'a') < (1, 'b') < (2, 'a')",
     "印出 pairs"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_74",
    "topic": "func",
-   "level": 2,
-   "q": "執行下列程式碼後，num 與 my_list 的輸出結果為何？",
-   "code": "def proc(n, lst):\n    n += 10\n    lst.append(99)\n\nnum = 5\nmy_list = [1, 2]\nproc(num, my_list)\nprint(num, my_list)",
+   "diff": 2,
+   "q": "執行下列遞迴計算各位數字和的程式碼後，印出的結果為何？",
+   "code": "def digit_sum(n):\n    if n < 10:\n        return n\n    return n % 10 + digit_sum(n // 10)\n\nprint(digit_sum(9875))",
    "opts": [
-    "15 [1, 2, 99]",
-    "5 [1, 2, 99]",
-    "15 [1, 2]",
-    "5 [1, 2]"
+    "2",
+    "5",
+    "29",
+    "11"
    ],
-   "ans": 1,
-   "exp": "整數為不可變型態，n += 10 只是讓函式區域變數 n 指向新整數物件 15，外部 num 保持 5；串列為可變物件，lst.append(99) 在原地修改同一塊記憶體，外部 my_list 變為 [1, 2, 99]。",
-   "verify": "output",
-   "trace": [
-    "區域變數 n 變為 15，不影響外部不可變整數 num",
-    "lst.append(99) 原地修改外部可變串列",
-    "印出 num 與 my_list"
-   ]
+   "ans": 2,
+   "exp": "n % 10 取個位數，n // 10 去掉個位數再遞迴：5 + 7 + 8 + 9 = 29。基底條件是只剩一位數時直接回傳。函式只加一次，不會再對 29 繼續加成 11 或 2。",
+   "verify": "output"
   },
   {
    "id": "mock_75",
    "topic": "func",
-   "level": 2,
    "q": "執行下列遞迴函式程式碼後，終端機印出的數值為何？",
    "code": "def f(n):\n    if n <= 1:\n        return 1\n    return n + f(n - 2)\n\nprint(f(6))",
    "opts": [
@@ -2906,95 +2836,83 @@
     "基準條件：f(0) 回傳 1",
     "回溯計算：f(2)=3, f(4)=7, f(6)=13",
     "印出 13"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_76",
    "topic": "tools",
-   "level": 1,
-   "q": "執行下列使用 start=1 的 enumerate 程式碼後，第一個元素 indexed[0] 為何？",
-   "code": "teams = [\"Red\", \"Blue\", \"Gold\"]\nindexed = list(enumerate(teams, start=1))\nprint(indexed[0])",
+   "diff": 2,
+   "q": "執行下列先寫入、再附加、最後讀回檔案的程式碼後，印出的結果為何？",
+   "code": "import os\nwith open(\"tmp_w5_append.txt\", \"w\") as f:\n    f.write(\"a\\nb\\n\")\nwith open(\"tmp_w5_append.txt\", \"a\") as f:\n    f.write(\"c\\n\")\nwith open(\"tmp_w5_append.txt\") as f:\n    lines = f.readlines()\nos.remove(\"tmp_w5_append.txt\")\nprint(len(lines), [s.strip() for s in lines])",
    "opts": [
-    "(0, 'Red')",
-    "(1, 'Red')",
-    "[1, 'Red']",
-    "('Red', 1)"
+    "1 ['c']",
+    "2 ['a', 'b']",
+    "3 ['a', 'b', 'c']",
+    "3 ['a\\n', 'b\\n', 'c\\n']"
    ],
-   "ans": 1,
-   "exp": "enumerate(iterable, start=1) 將起始計數器設為 1，並產生包含 (index, element) 的元組。因此第 0 個元素為 (1, 'Red')。",
-   "verify": "output",
-   "trace": [
-    "enumerate 指定 start=1，依序產出 (1, 'Red'), (2, 'Blue'), (3, 'Gold')",
-    "印出 indexed[0] 為 (1, 'Red')"
-   ]
+   "ans": 2,
+   "exp": "\"w\" 建立（或清空）檔案寫入兩行，\"a\" 是附加模式，接在原內容後面而不清空，所以共有 3 行。readlines() 的每一行都帶著 \\n，strip() 後才得到乾淨的字。open() 不寫模式時預設為 \"r\"。",
+   "verify": "output"
   },
   {
    "id": "mock_77",
    "topic": "tools",
-   "level": 1,
-   "q": "執行下列 zip 打包程式碼後，長度與最後一項為何？",
-   "code": "keys = [\"a\", \"b\", \"c\", \"d\"]\nvals = [10, 20]\npaired = list(zip(keys, vals))\nprint(len(paired), paired[-1])",
+   "diff": 2,
+   "q": "執行下列開啟不存在檔案的程式碼後，印出的結果為何？",
+   "code": "try:\n    f = open(\"no_such_file_w5.txt\")\n    print(\"opened\")\nexcept FileNotFoundError:\n    print(\"missing\", end=\" \")\nfinally:\n    print(\"done\")",
    "opts": [
-    "4 ('d', None)",
-    "2 ('b', 20)",
-    "2 ('c', 20)",
-    "4 ('b', 20)"
+    "opened done",
+    "missing",
+    "done",
+    "missing done"
    ],
-   "ans": 1,
-   "exp": "zip() 走訪多個序列時，只要其中最短的一個序列結束便立即停止。vals 只有 2 個元素，因此打包結果為 [('a', 10), ('b', 20)]，長度為 2，末項為 ('b', 20)。",
-   "verify": "output",
-   "trace": [
-    "zip 依據最短長度 vals(2) 截斷，產生 [('a', 10), ('b', 20)]",
-    "len(paired) 為 2，paired[-1] 為 ('b', 20)"
-   ]
+   "ans": 3,
+   "exp": "open() 預設是讀取模式 \"r\"，檔案不存在時拋出 FileNotFoundError，所以 \"opened\" 那行不會執行。except 印出 missing（end 是空白不換行），finally 不論有沒有例外都會執行，接著印出 done。",
+   "verify": "output"
   },
   {
    "id": "mock_78",
    "topic": "tools",
-   "level": 1,
-   "q": "執行下列串列表達式後，變數 squares 的內容為何？",
-   "code": "nums = [1, 2, 3, 4, 5, 6]\nsquares = [x ** 2 for x in nums if x % 2 == 1]\nprint(squares)",
+   "diff": 3,
+   "q": "執行下列詞頻統計與多鍵排序的程式碼後，印出的結果為何？",
+   "code": "text = \"the cat and the hat and the bat\"\nfreq = {}\nfor w in text.split():\n    freq[w] = freq.get(w, 0) + 1\ntop = sorted(freq.items(), key=lambda kv: (-kv[1], kv[0]))\nprint(top[:3])",
    "opts": [
-    "[1, 9, 25]",
-    "[4, 16, 36]",
-    "[1, 4, 9, 16, 25, 36]",
-    "[1, 3, 5]"
+    "[('the', 3), ('and', 2), ('cat', 1)]",
+    "[('bat', 1), ('cat', 1), ('hat', 1)]",
+    "[('the', 3), ('and', 2), ('bat', 1)]",
+    "[('the', 3), ('and', 2), ('hat', 1)]"
    ],
-   "ans": 0,
-   "exp": "後方的 if x % 2 == 1 篩選出奇數 1, 3, 5；前方的運算式 x ** 2 將其分別平方為 1, 9, 25，組成串列 [1, 9, 25]。",
+   "ans": 2,
+   "exp": "計數後 the=3、and=2，cat、hat、bat 各 1。key 回傳 (-次數, 單字)：次數取負號達成「由大到小」，次數相同時再依單字由小到大，所以第三名是字母序最前的 bat，而不是最先出現的 cat。",
    "verify": "output",
-   "trace": [
-    "過濾奇數：1, 3, 5",
-    "計算平方：1**2=1, 3**2=9, 5**2=25",
-    "印出 [1, 9, 25]"
+   "mix": [
+    "str",
+    "list"
    ]
   },
   {
    "id": "mock_79",
    "topic": "tools",
-   "level": 1,
-   "q": "執行下列包含例外處理的程式碼後，印出的 val 數值為何？",
-   "code": "try:\n    val = int(\"Python\")\nexcept ValueError:\n    val = -1\nexcept TypeError:\n    val = -2\nprint(val)",
+   "diff": 3,
+   "q": "執行下列在迴圈中使用 try-except-else-finally 的程式碼後，印出的結果為何？",
+   "code": "out = []\nfor v in [\"4\", \"x\", \"0\"]:\n    try:\n        n = 8 // int(v)\n    except ValueError:\n        out.append(\"V\")\n        continue\n    except ZeroDivisionError:\n        out.append(\"Z\")\n    else:\n        out.append(n)\n    finally:\n        out.append(\"F\")\nprint(out)",
    "opts": [
-    "Python",
-    "-1",
-    "-2",
-    "0"
+    "[2, 'F', 'V', 'Z', 'F']",
+    "[2, 'V', 'Z', 'F']",
+    "[2, 'F', 'V', 'F', 'Z']",
+    "[2, 'F', 'V', 'F', 'Z', 'F']"
    ],
-   "ans": 1,
-   "exp": "int('Python') 嘗試將英文字串轉換為十進位整數，會拋出 ValueError。該例外被 except ValueError 分支精準捕獲，將 val 設為 -1。",
+   "ans": 3,
+   "exp": "\"4\"：沒有例外，走 else 加入 2，再走 finally。\"x\"：int() 拋 ValueError，加入 V 後 continue；continue 離開 try 結構前 finally 仍然會執行。\"0\"：拋 ZeroDivisionError 加入 Z，再加 F。finally 每一輪都會執行。",
    "verify": "output",
-   "trace": [
-    "int('Python') 拋出 ValueError",
-    "進入 except ValueError 分支",
-    "val 賦值為 -1",
-    "印出 -1"
+   "mix": [
+    "loop"
    ]
   },
   {
    "id": "mock_80",
    "topic": "tools",
-   "level": 1,
    "q": "執行下列結合 zip 與 dict 的程式碼後，終端機印出的內容為何？",
    "code": "headers = [\"user\", \"role\"]\ndata = [\"agent007\", \"spy\"]\ninfo = dict(zip(headers, data))\nprint(info[\"role\"])",
    "opts": [
@@ -3009,12 +2927,12 @@
    "trace": [
     "zip 配對鍵與值，dict() 轉為 {'user': 'agent007', 'role': 'spy'}",
     "查詢 info['role']，印出 'spy'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_81",
    "topic": "tools",
-   "level": 1,
    "q": "執行下列包含 if-else 條件映射的串列表達式後，clamped 的內容為何？",
    "code": "nums = [-2, 3, -5, 4]\nclamped = [x if x > 0 else 0 for x in nums]\nprint(clamped)",
    "opts": [
@@ -3029,34 +2947,31 @@
    "trace": [
     "映射：-2->0, 3->3, -5->0, 4->4",
     "印出 [0, 3, 0, 4]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "mock_82",
    "topic": "tools",
-   "level": 2,
-   "q": "執行下列攤平二維串列的巢狀表達式後，flattened 的內容為何？",
-   "code": "matrix = [[1, 2], [3, 4]]\nflattened = [val for row in matrix for val in row]\nprint(flattened)",
+   "diff": 3,
+   "q": "執行下列巢狀字典操作的程式碼後，印出的結果為何？",
+   "code": "db = {\"alice\": {\"age\": 20, \"langs\": [\"py\"]}, \"bob\": {\"age\": 22, \"langs\": []}}\ndb[\"bob\"][\"langs\"].append(\"js\")\ndb[\"carol\"] = db[\"alice\"]\ndb[\"carol\"][\"age\"] += 1\nprint(db[\"alice\"][\"age\"], len(db), [n for n in db if db[n][\"langs\"]])",
    "opts": [
-    "[1, 2, 3, 4]",
-    "[1, 3, 2, 4]",
-    "[[1, 2], [3, 4]]",
-    "[4, 3, 2, 1]"
+    "20 3 ['alice', 'carol']",
+    "21 3 ['alice', 'bob', 'carol']",
+    "20 3 ['alice', 'bob', 'carol']",
+    "21 2 ['alice', 'bob']"
    ],
-   "ans": 0,
-   "exp": "巢狀表達式中的 for 順序與傳統巢狀迴圈完全一致（左邊是外層，右邊是內層）。先外層 for row in matrix 取出 [1, 2]，再內層 for val in row 取出 1, 2；接著下一列取出 3, 4，攤平成 [1, 2, 3, 4]。",
+   "ans": 1,
+   "exp": "db[\"carol\"] = db[\"alice\"] 沒有複製，兩個鍵指向同一個內層字典，改 carol 的 age 等於改 alice 的。bob 的 langs 已 append 成非空串列。走訪字典得到的是鍵，三人的 langs 都非空，都被留下。",
    "verify": "output",
-   "trace": [
-    "外層 row=[1, 2] -> 取出 1, 2",
-    "外層 row=[3, 4] -> 取出 3, 4",
-    "合併為 [1, 2, 3, 4]",
-    "印出 [1, 2, 3, 4]"
+   "mix": [
+    "list"
    ]
   },
   {
    "id": "mock_83",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列利用 zip(*grid) 轉置矩陣的程式碼後，印出的 transposed[1] 為何？",
    "code": "grid = [[1, 2, 3], [4, 5, 6]]\ntransposed = [list(col) for col in zip(*grid)]\nprint(transposed[1])",
    "opts": [
@@ -3071,34 +2986,28 @@
    "trace": [
     "*grid 解包兩列傳入 zip，轉置為 (1,4), (2,5), (3,6)",
     "印出 transposed[1] 為 [2, 5]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_84",
    "topic": "tools",
-   "level": 2,
-   "q": "執行下列沒有拋出例外的 try-except-else-finally 程式碼後，輸出為何？",
-   "code": "log = []\ntry:\n    x = 10 // 2\nexcept ZeroDivisionError:\n    log.append(\"err\")\nelse:\n    log.append(\"ok\")\nfinally:\n    log.append(\"fin\")\nprint(\"-\".join(log))",
+   "diff": 3,
+   "q": "執行下列結合 zip、enumerate 與字典推導式的程式碼後，印出的結果為何？",
+   "code": "names = [\"Ann\", \"Bob\", \"Cy\"]\nscores = [90, 75, 82, 60]\nrank = {n: i for i, (n, s) in enumerate(zip(names, scores), 1) if s >= 80}\nprint(rank)",
    "opts": [
-    "ok-fin",
-    "err-fin",
-    "ok",
-    "err-ok-fin"
+    "{'Ann': 1, 'Cy': 2}",
+    "{'Ann': 0, 'Cy': 2}",
+    "{'Ann': 1, 'Cy': 3}",
+    "{'Ann': 90, 'Cy': 82}"
    ],
-   "ans": 0,
-   "exp": "10 // 2 運算正常未拋出例外，跳過 except；因此進入 else 區塊加入 'ok'；最後 finally 區塊無論如何必定執行，加入 'fin'。最終 join 結果為 'ok-fin'。",
-   "verify": "output",
-   "trace": [
-    "10 // 2 = 5 正常完成，不觸發例外",
-    "無例外進入 else，加入 'ok'",
-    "進入 finally 必定執行，加入 'fin'",
-    "以 '-' 串接印出 'ok-fin'"
-   ]
+   "ans": 2,
+   "exp": "zip 以較短的 names 為準，多出的 60 被丟掉。enumerate(…, 1) 從 1 開始編號，每一項是 (編號, (名字, 分數))，要用 i, (n, s) 拆開。編號在篩選「之前」就決定了，所以 Cy 是 3 而不是 2。",
+   "verify": "output"
   },
   {
    "id": "mock_85",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列在 finally 區塊中亦有 return 的程式碼，函式傳回值為何？",
    "code": "def check():\n    try:\n        return \"TRY\"\n    finally:\n        return \"FINALLY\"\n\nprint(check())",
    "opts": [
@@ -3114,12 +3023,12 @@
     "try 區塊遇到 return 'TRY'，暫存傳回值並轉往 finally",
     "finally 區塊強制執行 return 'FINALLY'，覆蓋暫存值",
     "印出 'FINALLY'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "mock_86",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列結合 split、isdigit 與生成式的加總程式碼後，印出的 total 為何？",
    "code": "raw = \"alpha 10 beta 20 gamma 30\"\ntotal = sum(int(item) for item in raw.split() if item.isdigit())\nprint(total)",
    "opts": [
@@ -3136,12 +3045,15 @@
     "篩選出 isdigit() 為 True 的字元：'10', '20', '30'，轉為整數",
     "sum([10, 20, 30]) = 60",
     "印出 60"
+   ],
+   "diff": 2,
+   "mix": [
+    "str"
    ]
   },
   {
    "id": "mock_87",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列以元組捕捉多種例外的程式碼後，變數 res 的值為何？",
    "code": "res = 0\ntry:\n    items = [10, 20]\n    val = items[5]\nexcept (KeyError, IndexError):\n    res = 999\nexcept Exception:\n    res = -1\nprint(res)",
    "opts": [
@@ -3158,12 +3070,12 @@
     "except (KeyError, IndexError) 成功捕獲 IndexError",
     "res 賦值為 999",
     "印出 999"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b12",
    "topic": "io",
-   "level": 1,
    "q": "執行下列 round() 函式程式碼後，印出的型別與數值為何？",
    "code": "val = round(3.14159, 2)\nprint(type(val) == float, val)",
    "opts": [
@@ -3178,12 +3090,12 @@
    "trace": [
     "round(3.14159, 2) 計算四捨五入取小數兩位，得 3.14",
     "type(3.14) 為 float，判定為 True，印出 True 3.14"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b13",
    "topic": "io",
-   "level": 1,
    "q": "【Week 2 投影片考點】在終端機執行 python3 taxi.py < testcase.txt > out.txt（且原本已存在舊的 out.txt）時，下列敘述何者正確？",
    "code": "",
    "opts": [
@@ -3198,12 +3110,12 @@
    "trace": [
     "< testcase.txt 將測資檔案導入標準輸入 (stdin)，供 input() 讀取",
     "> out.txt 將標準輸出 (stdout) 導向檔案並直接覆蓋舊檔，螢幕無輸出"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b14",
    "topic": "io",
-   "level": 1,
    "q": "執行下列布林值算術運算程式碼後，輸出的數值為何？",
    "code": "res = (True + True) * (False + 3)\nprint(res)",
    "opts": [
@@ -3219,53 +3131,50 @@
     "True 轉換為數值 1，False 轉換為數值 0",
     "計算 (1 + 1) * (0 + 3) = 2 * 3 = 6",
     "印出計算結果 6"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b15",
    "topic": "io",
-   "level": 1,
-   "q": "執行下列包含 sep 與 end 參數的 print 程式碼後，印出的結果為何？",
-   "code": "print(\"A\", \"B\", sep=\"->\", end=\"==\")\nprint(\"C\")",
+   "diff": 2,
+   "q": "執行下列程式碼後，終端機的輸出為何？",
+   "code": "for i in range(1, 4):\n    print(i, i * i, sep=\":\", end=\" \")\nprint(\"|\")",
    "opts": [
-    "A->B\n==C",
-    "A->B==\nC",
-    "A B==C",
-    "A->B==C"
+    "1:1:2:4:3:9|",
+    "1 1:2 4:3 9:|",
+    "1:1: 2:4: 3:9: |",
+    "1:1 2:4 3:9 |"
    ],
    "ans": 3,
-   "exp": "第一個 print 輸出引數 'A' 與 'B'，中間由 sep='->' 連接成 'A->B'；因為設定了 end='=='，結尾不會換行，而是輸出 '=='。第二個 print('C') 緊接在後方輸出 'C' 並換行。終端機輸出完整字串為 A->B==C。",
+   "exp": "sep 只放在「同一次 print 的引數之間」，所以每次印出 i:i*i；end=\" \" 取代換行，三次輸出接在同一行並以空白隔開，最後的 print(\"|\") 接在後面。把 sep 當成每個值後面都加，或以為仍會換行，都是常見誤解。",
    "verify": "output",
-   "trace": [
-    "輸出 'A->B' 並以 '==' 結尾（不換行）",
-    "接續輸出 'C' 並換行"
+   "mix": [
+    "loop"
    ]
   },
   {
    "id": "ch1_b16",
    "topic": "io",
-   "level": 1,
-   "q": "執行下列字串轉型與複合賦值程式碼後，輸出的內容為何？",
-   "code": "x = 10\nx += int(\"20\")\nprint(f\"Total: {x}\")",
+   "diff": 2,
+   "q": "執行下列程式碼後，印出的結果為何？（input() 讀進來的值永遠是字串，這裡直接用字串模擬）",
+   "code": "a = \"3\"\nb = \"4\"\nprint(a + b, int(a) + int(b), a * int(b))",
    "opts": [
-    "Total: 30",
-    "Total: 1020",
-    "TypeError",
-    "Total: 20"
+    "7 7 12",
+    "34 7 12",
+    "34 34 3333",
+    "34 7 3333"
    ],
-   "ans": 0,
-   "exp": "int('20') 將字串 '20' 轉換為整數 20。接著 x += 20 等同於 x = x + 20，因此 x 變為 30。最後以格式化字串 f-string 印出 'Total: 30'。",
+   "ans": 3,
+   "exp": "字串 + 字串是串接，得到 \"34\"；先 int() 轉型才會做數字加法得到 7；字串 * 整數是重複，\"3\" * 4 得到 \"3333\"。忘記 input() 回傳字串，就會誤選 7 或 12。",
    "verify": "output",
-   "trace": [
-    "初始化 x = 10",
-    "int('20') 得 20，x += 20 賦值後 x 變為 30",
-    "印出格式化字串 Total: 30"
+   "mix": [
+    "str"
    ]
   },
   {
    "id": "ch1_a15",
    "topic": "io",
-   "level": 2,
    "q": "【Week 2 投影片考點】在 macOS/Linux 終端機執行 diff out.txt ans.txt（或於 Windows cmd 執行 fc out.txt ans.txt）比對輸出與標準答案時，下列敘述何者正確？",
    "code": "",
    "opts": [
@@ -3280,12 +3189,12 @@
    "trace": [
     "執行 diff out.txt ans.txt 比對左側輸出檔與右側解答檔",
     "無任何訊息輸出代表兩檔案完全相同；若有差異則 < 指左檔、> 指右檔"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_a16",
    "topic": "io",
-   "level": 2,
    "q": "執行下列包含負數的地板除法與取餘數程式碼後，印出的結果為何？",
    "code": "q = -17 // 5\nr = -17 % 5\nprint(q, r)",
    "opts": [
@@ -3301,12 +3210,12 @@
     "-17 // 5 向下取整得 -4",
     "-17 % 5 滿足 -17 = -4 * 5 + 3，餘數為 3",
     "輸出 q 與 r 為 -4 3"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_b12",
    "topic": "str",
-   "level": 1,
    "q": "執行下列字串 strip 與 upper 連鎖呼叫程式碼後，印出的字串為何？",
    "code": "text = \"  python code  \"\nresult = text.strip().upper()\nprint(result)",
    "opts": [
@@ -3322,12 +3231,12 @@
     "text = '  python code  '",
     "strip() 去除前後空格得 'python code'，upper() 轉大寫得 'PYTHON CODE'",
     "印出 result 為 PYTHON CODE"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b13",
    "topic": "str",
-   "level": 1,
    "q": "執行下列字串 find 方法與 in 運算子程式碼後，輸出的結果為何？",
    "code": "msg = \"cyber_agent_007\"\nidx = msg.find(\"agent\")\nprint(idx, \"agent\" in msg)",
    "opts": [
@@ -3343,12 +3252,12 @@
     "msg = 'cyber_agent_007'",
     "find('agent') 找到起始索引為 6",
     "'agent' 確實在 msg 中，in 運算子回傳 True，印出 6 True"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b14",
    "topic": "str",
-   "level": 1,
    "q": "執行下列字串乘法與 len() 程式碼後，印出的結果為何？",
    "code": "pattern = \"-=\" * 4\nprint(pattern, len(pattern))",
    "opts": [
@@ -3363,32 +3272,32 @@
    "trace": [
     "'-=' 重複 4 次產生 '-=-=-=-='",
     "len('-=-=-=-=') 為 8，印出 -=-=-=-= 8"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b15",
    "topic": "str",
-   "level": 1,
-   "q": "執行下列 ord 與 chr 相互轉換的運算程式碼後，印出的字元為何？",
-   "code": "ch = chr(ord('a') + 3)\nprint(ch)",
+   "diff": 3,
+   "q": "下列程式碼用 find() 找出所有出現位置，並和 count() 比較，執行後印出什麼？",
+   "code": "s = \"aaaa\"\npos = s.find(\"aa\")\nhits = []\nwhile pos != -1:\n    hits.append(pos)\n    pos = s.find(\"aa\", pos + 1)\nprint(hits, s.count(\"aa\"))",
    "opts": [
-    "e",
-    "c",
-    "d",
-    "100"
+    "[0, 2] 2",
+    "[0, 1, 2] 3",
+    "[0, 1, 2] 2",
+    "[0, 2] 3"
    ],
    "ans": 2,
-   "exp": "ord('a') 回傳小寫英文字母 'a' 的 ASCII 編碼數值 97。97 + 3 = 100。接著 chr(100) 將 ASCII 碼 100 轉回對應字元，即為 'd'（a:97, b:98, c:99, d:100）。印出 d。",
+   "exp": "find(sub, start) 從 start 開始找，每次只往後移 1 格，所以重疊的位置 0、1、2 都會被找到，找不到時回傳 -1 結束迴圈。count() 則是「不重疊」計數：找到 0 之後從 2 繼續，只算到 2 次。兩者對重疊的處理不同是陷阱。",
    "verify": "output",
-   "trace": [
-    "ord('a') 為 97，97 + 3 = 100；chr(100) 轉換為字元 'd'",
-    "印出字元 d"
+   "mix": [
+    "loop",
+    "list"
    ]
   },
   {
    "id": "ch2_b16",
    "topic": "str",
-   "level": 1,
    "q": "執行下列字串 count() 方法程式碼後，印出的出現次數為何？",
    "code": "s = \"bananana\"\nprint(s.count(\"ana\"))",
    "opts": [
@@ -3403,12 +3312,12 @@
    "trace": [
     "s = 'bananana'",
     "統計非重疊 'ana' 出現次數為 2"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_a15",
    "topic": "str",
-   "level": 2,
    "q": "執行下列雙冒號切片與負步長程式碼後，印出的結果為何？",
    "code": "word = \"radar\"\ncode = \"Python3\"\nprint(word == word[::-1], code[6:0:-2])",
    "opts": [
@@ -3425,12 +3334,12 @@
     "word[::-1] 為 'radar'，相等為 True",
     "code[6:0:-2] 取索引 6, 4, 2 得 '3ot'",
     "印出 True 3ot"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch2_a16",
    "topic": "str",
-   "level": 2,
    "q": "執行下列包含寬度與對齊規範的 f-string 程式碼後，印出的結果為何？",
    "code": "num = 42\ntag = \"OK\"\nprint(f\"{num:05d}|{tag:>6s}\")",
    "opts": [
@@ -3446,12 +3355,12 @@
     "num = 42, tag = 'OK'",
     "num:05d 補零得 '00042'；tag:>6s 靠右得 '    OK'",
     "輸出 00042|    OK"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_b12",
-   "topic": "list",
-   "level": 1,
+   "topic": "tools",
    "q": "執行下列字典增改與長度計算程式碼後，印出的結果為何？",
    "code": "profile = {\"name\": \"Alice\", \"role\": \"Agent\"}\nprofile[\"role\"] = \"Leader\"\nprofile[\"level\"] = 5\nprint(len(profile), profile[\"role\"])",
    "opts": [
@@ -3468,12 +3377,12 @@
     "更新已有鍵 'role' 為 'Leader'",
     "新增鍵 'level' 為 5",
     "輸出 3 Leader"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b13",
    "topic": "list",
-   "level": 1,
    "q": "執行下列 set() 集合轉換與成員檢驗程式碼後，印出的結果為何？",
    "code": "raw_data = [1, 2, 2, 3, 3, 3, 4]\nunique_set = set(raw_data)\nprint(len(unique_set), 2 in unique_set)",
    "opts": [
@@ -3489,12 +3398,12 @@
     "raw_data 包含重複數字 1, 2, 3, 4",
     "set() 剔除重複值，得 {1, 2, 3, 4}",
     "長度為 4 且 2 in set 為 True，輸出 4 True"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b14",
    "topic": "list",
-   "level": 1,
    "q": "執行下列判定元組型別的程式碼後，印出的結果為何？",
    "code": "t1 = (42)\nt2 = (42,)\nprint(type(t1) == tuple, type(t2) == tuple)",
    "opts": [
@@ -3510,12 +3419,12 @@
     "t1 = (42) 為整數 42，type(t1) 為 int",
     "t2 = (42,) 包含逗號，type(t2) 為 tuple",
     "印出 False True"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b15",
    "topic": "list",
-   "level": 1,
    "q": "執行下列比較 append 與 extend 的程式碼後，印出的長度為何？",
    "code": "a = [1, 2]\na.append([3, 4])\nb = [1, 2]\nb.extend([3, 4])\nprint(len(a), len(b))",
    "opts": [
@@ -3531,12 +3440,12 @@
     "append([3, 4]) 加入單一子串列，a 變為 [1, 2, [3, 4]]",
     "extend([3, 4]) 展開串列追加元素，b 變為 [1, 2, 3, 4]",
     "印出 3 4"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b16",
    "topic": "list",
-   "level": 1,
    "q": "執行下列串列 index() 搜尋方法程式碼後，印出的索引值為何？",
    "code": "colors = [\"red\", \"green\", \"blue\", \"green\"]\nprint(colors.index(\"green\"))",
    "opts": [
@@ -3551,12 +3460,12 @@
    "trace": [
     "colors = ['red', 'green', 'blue', 'green']",
     "index('green') 找到首個匹配索引為 1"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_a15",
    "topic": "list",
-   "level": 2,
    "q": "執行下列淺拷貝（shallow copy）程式碼後，印出的結果為何？",
    "code": "import copy\norig = [[1, 2], [3, 4]]\nclone = copy.copy(orig)\nclone[0].append(99)\nclone.append([5, 6])\nprint(len(orig), orig[0])",
    "opts": [
@@ -3573,12 +3482,12 @@
     "clone[0].append(99) 同步修改共享的子串列",
     "clone.append([5, 6]) 僅擴增 clone 外層，orig 長度維持 2",
     "印出 2 [1, 2, 99]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_a16",
    "topic": "list",
-   "level": 2,
    "q": "執行下列集合交集（&）與差集（-）程式碼後，印出的結果為何？",
    "code": "s1 = {1, 2, 3, 4}\ns2 = {3, 4, 5, 6}\ninter = s1 & s2\ndiff = s1 - s2\nprint(sorted(list(inter)), sorted(list(diff)))",
    "opts": [
@@ -3594,12 +3503,12 @@
     "s1 & s2 取兩者交集得 {3, 4}",
     "s1 - s2 取差集得 {1, 2}",
     "轉串列並排序後印出 [3, 4] [1, 2]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b12",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列 while 迴圈累加程式碼後，印出的 total 與 n 為何？",
    "code": "n = 1\ntotal = 0\nwhile n <= 4:\n    total += n\n    n += 1\nprint(total, n)",
    "opts": [
@@ -3615,12 +3524,12 @@
     "迴圈依序累加 1, 2, 3, 4 至 total 得 10",
     "最後一次執行 n += 1 使 n 遞增為 5，跳出迴圈",
     "輸出 10 5"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b13",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列常見物件的 bool 判定程式碼後，印出的 truthy 數量為何？",
    "code": "items = [0, \"\", [], {}, None, False]\ntruthy_count = sum(bool(x) for x in items)\nprint(truthy_count)",
    "opts": [
@@ -3636,12 +3545,12 @@
     "items 包含 0, '', [], {}, None, False",
     "所有元素之 bool 值皆為 False (0)，sum 結果為 0",
     "印出 0"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b14",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列 if-elif 多分支評估程式碼後，印出的評級為何？",
    "code": "score = 85\ngrade = \"F\"\nif score >= 70:\n    grade = \"C\"\nelif score >= 80:\n    grade = \"B\"\nelif score >= 90:\n    grade = \"A\"\nprint(grade)",
    "opts": [
@@ -3657,12 +3566,12 @@
     "評估 score >= 70 成立 (85 >= 70 為 True)",
     "執行 grade = 'C' 並跳出所有後續 elif 分支",
     "印出 grade 為 C"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b15",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列兩個 range 轉換為串列的程式碼後，輸出的內容為何？",
    "code": "nums1 = list(range(5, 5))\nnums2 = list(range(5, 2, -1))\nprint(nums1, nums2)",
    "opts": [
@@ -3678,12 +3587,12 @@
     "range(5, 5) 起終相同，產生空串列 []",
     "range(5, 2, -1) 遞減產生 [5, 4, 3]",
     "輸出 [] [5, 4, 3]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b16",
    "topic": "loop",
-   "level": 1,
    "q": "執行下列在迴圈中使用 pass 的程式碼後，串列 res 的內容為何？",
    "code": "res = []\nfor x in range(3):\n    if x == 1:\n        pass\n    res.append(x)\nprint(res)",
    "opts": [
@@ -3700,12 +3609,12 @@
     "當 x == 1 執行 pass，程式繼續向下執行 append",
     "res 依序加入 0, 1, 2",
     "輸出 [0, 1, 2]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_a14",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列包含 for-else 結構的程式碼後，印出的 found 變數為何？",
    "code": "found = False\nfor n in [3, 5, 7, 9]:\n    if n % 2 == 0:\n        found = True\n        break\nelse:\n    found = \"ALL_ODD\"\nprint(found)",
    "opts": [
@@ -3721,12 +3630,12 @@
     "遍歷 [3, 5, 7, 9]，所有元素皆不滿足偶數條件",
     "迴圈未遇 break 正常結束，觸發 else 區塊",
     "印出 ALL_ODD"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a15",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列 while-else 迴圈程式碼後，印出的 val 數值為何？",
    "code": "val = 10\nwhile val > 0:\n    val -= 3\n    if val == 4:\n        break\nelse:\n    val = -99\nprint(val)",
    "opts": [
@@ -3743,12 +3652,12 @@
     "命中 val == 4 觸發 break 離開迴圈",
     "因 break 中斷，else 區塊被略過不執行",
     "印出 val 為 4"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a16",
    "topic": "loop",
-   "level": 2,
    "q": "執行下列包含 or 與 and 的非布林短路程式碼後，印出的結果為何？",
    "code": "a = [] or \"default\"\nb = [1, 2] and \"success\"\nprint(a, b)",
    "opts": [
@@ -3764,12 +3673,12 @@
     "[] 為假，or 運算子短路評估右邊運算元，回傳 'default'",
     "[1, 2] 為真，and 運算子結果取決於右側，回傳 'success'",
     "印出 default success"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b12",
    "topic": "func",
-   "level": 1,
    "q": "執行下列包含預設參數與關鍵字引數的程式碼後，印出的字串為何？",
    "code": "def greet(greeting, name=\"Agent\", punct=\"!\"):\n    return f\"{greeting}, {name}{punct}\"\n\nprint(greet(\"Hello\", punct=\".\"))",
    "opts": [
@@ -3785,12 +3694,12 @@
     "呼叫 greet: greeting='Hello', name='Agent'(預設), punct='.'",
     "格式化組合回傳 'Hello, Agent.'",
     "印出 Hello, Agent."
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b13",
    "topic": "func",
-   "level": 1,
    "q": "執行下列回傳多個值的函式程式碼後，印出的 low 與 high 為何？",
    "code": "def stats(nums):\n    return min(nums), max(nums)\n\nlow, high = stats([12, 5, 27, 8])\nprint(low, high)",
    "opts": [
@@ -3806,33 +3715,28 @@
     "計算 min 得 5，max 得 27，打包回傳 (5, 27)",
     "解包指派 low = 5, high = 27",
     "印出 5 27"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b14",
    "topic": "func",
-   "level": 1,
-   "q": "執行下列展示變數作用域的程式碼後，印出的數值為何？",
-   "code": "x = 100\n\ndef modify():\n    x = 200\n    return x\n\nres = modify()\nprint(x, res)",
+   "diff": 2,
+   "q": "執行下列使用 *args 與引數拆包的程式碼後，印出的結果為何？",
+   "code": "def total(base, *nums):\n    return base + sum(nums) * len(nums)\n\nvals = [1, 2, 3]\nprint(total(*vals), total(10))",
    "opts": [
-    "UnboundLocalError",
-    "200 200",
-    "100 100",
-    "100 200"
+    "11 0",
+    "6 10",
+    "19 10",
+    "11 10"
    ],
    "ans": 3,
-   "exp": "函式 modify 內部直接賦值 x = 200，在未宣告 global 的情況下，Python 會在函式的區域作用域建立一個全新的區域變數 x。函式回傳 200，而外部的全域變數 x 完全不受影響仍為 100。因此輸出 100 200。",
-   "verify": "output",
-   "trace": [
-    "定義全域變數 x = 100",
-    "函式內部建立區域變數 x = 200 並回傳",
-    "印出全域 x(100) 與 res(200)"
-   ]
+   "exp": "*vals 把串列拆開成 total(1, 2, 3)：base = 1，nums = (2, 3)，得 1 + 5 * 2 = 11。total(10) 時 nums 是空 tuple，sum 與 len 都是 0，回傳 base 本身 10。",
+   "verify": "output"
   },
   {
    "id": "ch5_b15",
    "topic": "func",
-   "level": 1,
    "q": "執行下列包含預設引數的 lambda 程式碼後，印出的結果為何？",
    "code": "multiply = lambda a, b=2: a * b\nprint(multiply(7), multiply(7, 3))",
    "opts": [
@@ -3848,12 +3752,12 @@
     "定義 lambda 函式，預設 b = 2",
     "multiply(7) 計算 7 * 2 = 14；multiply(7, 3) 計算 7 * 3 = 21",
     "輸出 14 21"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b16",
    "topic": "func",
-   "level": 1,
    "q": "執行下列 *args 函式程式碼後，印出的型別判定與總和為何？",
    "code": "def sum_all(*args):\n    return type(args) == tuple, sum(args)\n\nis_tup, total = sum_all(10, 20, 30)\nprint(is_tup, total)",
    "opts": [
@@ -3869,12 +3773,12 @@
     "傳入 (10, 20, 30)，打包為 tuple",
     "判定 type(args) 為 tuple (True)，sum 為 60",
     "輸出 True 60"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_a15",
    "topic": "func",
-   "level": 2,
    "q": "執行下列 **kwargs 打包與 get 預設值取值的程式碼後，印出的結果為何？",
    "code": "def build_profile(user_id, **kwargs):\n    role = kwargs.get(\"role\", \"guest\")\n    active = kwargs.get(\"active\", False)\n    return f\"{user_id}:{role}:{active}\"\n\nprint(build_profile(99, role=\"admin\", level=3))",
    "opts": [
@@ -3891,55 +3795,50 @@
     "kwargs 打包為 {'role': 'admin', 'level': 3}",
     "role 取出 'admin'，active 取預設值 False",
     "輸出 99:admin:False"
+   ],
+   "diff": 2,
+   "mix": [
+    "tools"
    ]
   },
   {
    "id": "ch5_a16",
    "topic": "func",
-   "level": 2,
-   "q": "執行下列宣告 global 關鍵字的累加程式碼後，印出的全域變數 count 為何？",
-   "code": "count = 0\n\ndef increment(step):\n    global count\n    count += step\n\nincrement(5)\nincrement(10)\nprint(count)",
+   "diff": 2,
+   "q": "執行下列把函式當作 key 傳入的程式碼後，印出的結果為何？",
+   "code": "def last_digit(n):\n    return n % 10\n\nnums = [23, 41, 15, 32]\nprint(sorted(nums, key=last_digit), max(nums, key=last_digit))",
    "opts": [
-    "UnboundLocalError",
-    "0",
-    "10",
-    "15"
+    "[15, 23, 32, 41] 41",
+    "[41, 32, 23, 15] 41",
+    "[41, 32, 23, 15] 15",
+    "[1, 2, 3, 5] 5"
    ],
-   "ans": 3,
-   "exp": "在函式內部加入 global count 宣告，明確指示直譯器：此函式中對 count 的所有讀寫皆針對全域變數進行，而非建立區域變數。第一次呼叫 increment(5) 使全域 count 變為 5；第二次 increment(10) 使其變為 15。印出 15。",
+   "ans": 2,
+   "exp": "key 只決定「拿什麼來比」，回傳的仍是原本的元素。個位數分別是 3、1、5、2，所以依序為 41、32、23、15；max 找個位數最大的 15。注意 key=last_digit 不加括號，是把函式本身傳進去。",
    "verify": "output",
-   "trace": [
-    "初始化全域 count = 0",
-    "第一次呼叫 increment(5)，修改全域 count 為 5",
-    "第二次呼叫 increment(10)，修改全域 count 為 15",
-    "印出全域 count 之值 15"
+   "mix": [
+    "list"
    ]
   },
   {
    "id": "ch6_b12",
    "topic": "tools",
-   "level": 1,
-   "q": "執行下列包含條件篩選的串列生成式程式碼後，印出的串列為何？",
-   "code": "evens = [x * 2 for x in range(5) if x % 2 == 0]\nprint(evens)",
+   "diff": 1,
+   "q": "執行下列用 items() 走訪字典的程式碼後，印出的結果為何？",
+   "code": "stock = {\"apple\": 3, \"pear\": 0, \"kiwi\": 5}\nfor name, qty in stock.items():\n    if qty > 0:\n        print(name, end=\" \")",
    "opts": [
-    "[0, 4, 8]",
-    "[0, 2, 4, 6, 8]",
-    "[4, 8]",
-    "[0, 2, 4]"
+    "apple pear kiwi",
+    "3 5",
+    "('apple', 3) ('kiwi', 5)",
+    "apple kiwi"
    ],
-   "ans": 0,
-   "exp": "range(5) 依序產生 0, 1, 2, 3, 4；if x % 2 == 0 篩選出偶數：0, 2, 4；最左邊的表示式 x * 2 對其進行計算：0*2=0, 2*2=4, 4*2=8。因此產生的串列為 [0, 4, 8]。",
-   "verify": "output",
-   "trace": [
-    "range(5) 篩選偶數 x = 0, 2, 4",
-    "計算 x * 2 得 [0, 4, 8]",
-    "輸出 [0, 4, 8]"
-   ]
+   "ans": 3,
+   "exp": "items() 每次給出一組 (鍵, 值)，可直接拆成 name 與 qty 兩個變數。只有數量大於 0 的才印出鍵（名字），pear 的值是 0 被略過。",
+   "verify": "output"
   },
   {
    "id": "ch6_b13",
    "topic": "tools",
-   "level": 1,
    "q": "執行下列字典生成式程式碼後，印出的結果為何？",
    "code": "words = [\"py\", \"exam\", \"ai\"]\nlength_map = {w: len(w) for w in words}\nprint(length_map[\"exam\"], len(length_map))",
    "opts": [
@@ -3954,12 +3853,12 @@
    "trace": [
     "生成字典 {'py': 2, 'exam': 4, 'ai': 2}",
     "length_map['exam'] 為 4，長度為 3"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b14",
    "topic": "tools",
-   "level": 1,
    "q": "執行下列包含 any 與 all 的布林判定程式碼後，印出的結果為何？",
    "code": "vals = [True, True, False]\nprint(any(vals), all(vals))",
    "opts": [
@@ -3974,12 +3873,12 @@
    "trace": [
     "vals = [True, True, False]",
     "any 判定有真得 True，all 判定非全真得 False"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b15",
    "topic": "tools",
-   "level": 1,
    "q": "執行下列集合生成式平方運算程式碼後，印出的排序串列為何？",
    "code": "nums = [-2, -1, 1, 2]\nsquared_set = {x ** 2 for x in nums}\nprint(sorted(list(squared_set)))",
    "opts": [
@@ -3994,32 +3893,31 @@
    "trace": [
     "計算平方得 4, 1, 1, 4；集合去重後為 {1, 4}",
     "轉串列並排序輸出 [1, 4]"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b16",
    "topic": "tools",
-   "level": 1,
-   "q": "執行下列使用 map 將字串轉為整數並加總的程式碼後，印出的總和為何？",
-   "code": "raw_nums = [\"10\", \"20\", \"30\"]\nint_nums = list(map(int, raw_nums))\nprint(sum(int_nums))",
+   "diff": 3,
+   "q": "執行下列在推導式中呼叫含 finally 的函式的程式碼後，印出的結果為何？",
+   "code": "def parse(s):\n    try:\n        return int(s)\n    except ValueError:\n        return -1\n    finally:\n        print(\"p\", end=\"\")\n\nvals = [parse(x) for x in [\"3\", \"a\", \"5\"]]\nprint(vals)",
    "opts": [
-    "60",
-    "102030",
-    "[10, 20, 30]",
-    "50"
+    "[3, -1, 5]",
+    "ppp[3, 5]",
+    "ppp[3, -1, 5]",
+    "[3, -1, 5]ppp"
    ],
-   "ans": 0,
-   "exp": "map(int, raw_nums) 會將 int 轉型函式依序套用至 raw_nums 的每一個元素，回傳一個 map 迭代器。透過 list() 將其具現化為整數串列 [10, 20, 30]，接著 sum() 加總 10 + 20 + 30 = 60。輸出 60。",
+   "ans": 2,
+   "exp": "即使 try 或 except 裡已經 return，finally 仍會在函式真正返回前執行，所以每次呼叫都先印出 p。推導式先把三次呼叫跑完才組出串列，之後才 print(vals)，因此三個 p 在前面。\"a\" 被 except 接住回傳 -1。",
    "verify": "output",
-   "trace": [
-    "map(int, ...) 將字串串列轉換為整數串列 [10, 20, 30]",
-    "sum([10, 20, 30]) 計算總和 60"
+   "mix": [
+    "func"
    ]
   },
   {
    "id": "ch6_a13",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列將二維矩陣扁平化的串列生成式程式碼後，印出的串列為何？",
    "code": "matrix = [[1, 2], [3, 4]]\nflat = [item for row in matrix for item in row]\nprint(flat)",
    "opts": [
@@ -4035,32 +3933,28 @@
     "外層取出 row=[1, 2]，內層取出 1, 2 加入串列",
     "外層取出 row=[3, 4]，內層取出 3, 4 加入串列",
     "印出 [1, 2, 3, 4]"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_a14",
    "topic": "tools",
-   "level": 2,
-   "q": "執行下列 filter 與 lambda 結合篩選的程式碼後，印出的結果為何？",
-   "code": "scores = [45, 88, 60, 92, 59]\npassed = list(filter(lambda s: s >= 60, scores))\nprint(len(passed), passed)",
+   "diff": 1,
+   "q": "執行下列匯入模組的程式碼後，印出的結果為何？",
+   "code": "import math as m\nfrom math import sqrt\nprint(m.sqrt(16), sqrt(9), m.pi > 3)",
    "opts": [
-    "3 [45, 59, 60]",
-    "2 [88, 92]",
-    "3 [88, 60, 92]",
-    "5 [45, 88, 60, 92, 59]"
+    "4 3 True",
+    "4.0 3.0 3.14",
+    "4.0 3.0 True",
+    "NameError"
    ],
    "ans": 2,
-   "exp": "filter(func, iterable) 只保留使 func 回傳 True 的元素。lambda s: s >= 60 判定大於等於 60 分為及格，在 scores 中符合條件的有 88, 60, 92（共 3 個）。經 list() 轉換為串列 [88, 60, 92]，len 為 3。輸出 3 [88, 60, 92]。",
-   "verify": "output",
-   "trace": [
-    "filter 篩選 s >= 60 之元素：88, 60, 92",
-    "len 為 3，印出 3 [88, 60, 92]"
-   ]
+   "exp": "import math as m 之後要用別名 m. 來存取；from math import sqrt 則把 sqrt 直接帶進來，不需要前綴。sqrt 一律回傳 float，所以是 4.0 與 3.0；m.pi 約 3.14159，大於 3 為 True。",
+   "verify": "output"
   },
   {
    "id": "ch6_a15",
    "topic": "tools",
-   "level": 2,
    "q": "執行下列依分數降冪、同分依名稱升冪的多鍵排序程式碼後，印出排名前兩位的特務為何？",
    "code": "agents = [(\"B\", 80), (\"A\", 90), (\"B\", 90)]\nsorted_agents = sorted(agents, key=lambda a: (-a[1], a[0]))\nprint(sorted_agents[0], sorted_agents[1])",
    "opts": [
@@ -4076,33 +3970,28 @@
     "按 (-分數, 姓名) 排序：90 分同分時比姓名字母 'A' < 'B'",
     "排序結果：[('A', 90), ('B', 90), ('B', 80)]",
     "印出 ('A', 90) ('B', 90)"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_a16",
    "topic": "tools",
-   "level": 2,
-   "q": "執行下列在 for 前方包含 if-else 三元運算的串列生成式程式碼後，印出的結果為何？",
-   "code": "res = [x if x > 2 else -1 for x in range(5)]\nprint(res)",
+   "diff": 3,
+   "q": "執行下列雙層串列推導式的程式碼後，印出的結果為何？",
+   "code": "res = [x * y for x in range(1, 4) for y in range(x, 4) if (x + y) % 2 == 0]\nprint(res)",
    "opts": [
-    "[-1, -1, -1, 3, 4]",
-    "[3, 4]",
-    "[-1, -1, 2, 3, 4]",
-    "[0, 1, 2, -1, -1]"
+    "[1, 4, 9]",
+    "[1, 3, 4, 3, 9]",
+    "[1, 3, 9]",
+    "[1, 3, 4, 9]"
    ],
-   "ans": 0,
-   "exp": "在串列生成式中，三元運算式 'val1 if cond else val2' 位於 for 之前，作用是「元素值映射轉換」而非過濾。對 range(5) 中的 0, 1, 2, 3, 4 逐一求值：0, 1, 2 不滿足 > 2，皆轉為 -1；3 與 4 滿足 > 2，保留原值。故生成 [-1, -1, -1, 3, 4]。",
-   "verify": "output",
-   "trace": [
-    "x 為 0, 1, 2 時，條件不滿足映射為 -1",
-    "x 為 3, 4 時，條件滿足映射為 x 本身",
-    "輸出 [-1, -1, -1, 3, 4]"
-   ]
+   "ans": 3,
+   "exp": "兩個 for 由左到右對應外層與內層，內層的 y 從 x 開始，所以只產生 x <= y 的組合。和為偶數的有 (1,1)、(1,3)、(2,2)、(3,3)，乘積依序為 1、3、4、9。若內層從 1 開始，就會多出 (3,1)。",
+   "verify": "output"
   },
   {
    "id": "ch1_b17",
    "topic": "io",
-   "level": 1,
    "q": "【114-2 考古題 Q5 考點】執行下列 Python 程式碼後，終端機印出的結果為何？",
    "code": "x = 10\ny = 25\nprint(\"x\", y)",
    "opts": [
@@ -4117,12 +4006,12 @@
    "trace": [
     "變數初始化：x = 10, y = 25",
     "'x' 加了雙引號視為字串字面量，y 視為變數取出值 25"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_b18",
    "topic": "io",
-   "level": 1,
    "q": "【Week 2 投影片考點】關於 Python 內建彩蛋指令與投影片第 27–28 頁強調的變數命名原則，下列敘述何者正確？",
    "code": "",
    "opts": [
@@ -4137,32 +4026,28 @@
    "trace": [
     "import this 載入內建彩蛋模組，輸出 The Zen of Python 19 條設計哲學",
     "檢視命名原則：Readability counts，使用具語意之 snake_case 變數名"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch1_a17",
    "topic": "io",
-   "level": 2,
    "q": "【Week 2 投影片 Slide 30 考點】投影片特別強調 PEP 8 中冒號「:」與逗號「,」的空白規範與「例外情況」。下列哪一行程式碼完全符合 PEP 8 標準？",
    "code": "",
    "opts": [
-    "part = data[1:5] (用於切片 Slicing 時，冒號前後皆不加空格)",
-    "part = data[1: 5] (切片冒號比照字典冒號，後面應空一格)",
-    "items = [1,2,3] (串列逗號後面不加空格)",
-    "info = {'id' : 101} (字典冒號前後都必須空一格)"
+    "part = data[1:5]",
+    "part = data[1: 5]",
+    "items = [1,2,3]",
+    "info = {'id' : 101}"
    ],
    "ans": 0,
    "exp": "【Week 2 投影片核心考點 (Slide 30)】投影片第 30 頁特別框出例外：雖然逗號 `,` 與一般冒號 `:` 的規則是「前面不空格、後面空一格」（例如 `[1, 2, 3]`、`{'id': 101}`），但**當冒號 `:` 用於串列或字串切片（Slicing）時屬於例外，冒號前後都不加空格**（應寫為 `data[1:5]`，寫成 `data[1: 5]` 違反 PEP 8）！",
    "verify": "none",
-   "trace": [
-    "一般規則：逗號與字典冒號為『前不空格、後空一格』",
-    "Slide 30 例外規則：切片 (Slicing) 冒號前後皆不加空格 -> data[1:5]"
-   ]
+   "diff": 2
   },
   {
    "id": "ch1_a18",
    "topic": "io",
-   "level": 2,
    "q": "【NTU COOL 模組單元考點】執行下列匯入標準函式庫 math 模組的程式碼後，印出的結果為何？",
    "code": "import math\na = math.ceil(4.1)\nb = math.floor(4.9)\nc = math.sqrt(16)\nprint(a, b, c)",
    "opts": [
@@ -4179,12 +4064,12 @@
     "math.floor(4.9) 向下取整數得 4",
     "math.sqrt(16) 回傳浮點數 4.0",
     "印出 5 4 4.0"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b17",
    "topic": "str",
-   "level": 1,
    "q": "【114-1 考古題 Q27 原題】執行下列字串切片程式碼後，終端機的正確輸出為何？",
    "code": "s = \"programming\"\nprint(s[2:8:2])",
    "opts": [
@@ -4199,12 +4084,12 @@
    "trace": [
     "s = 'programming'，索引 2='o', 4='r', 6='m', 8='i'(不含)",
     "s[2:8:2] 取出索引 2, 4, 6 字元組合為 'orm'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_b18",
    "topic": "str",
-   "level": 1,
    "q": "【114-2 考古題原型】執行下列結合 lower() 與 in 運算子的字串統計程式碼後，印出的結果為何？",
    "code": "text = \"Education\"\ncount = 0\nfor ch in text.lower():\n    if ch in \"aeiou\":\n        count += 1\nprint(count)",
    "opts": [
@@ -4220,12 +4105,12 @@
     "text.lower() 轉為 'education'",
     "依序匹配到母音 'e', 'u', 'a', 'i', 'o' 共 5 次",
     "印出 5"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch2_a17",
    "topic": "str",
-   "level": 2,
    "q": "【NTU COOL 檔案單元考點】讀取檔案時每行末尾常帶有換行符號 '\\n'。執行下列模擬逐行清理與切割的程式碼後，印出的結果為何？",
    "code": "raw_lines = [\"Alice,90\\n\", \"Bob,85\\n\"]\ntotal = 0\nfor line in raw_lines:\n    parts = line.strip().split(\",\")\n    total += int(parts[1])\nprint(parts[0], total)",
    "opts": [
@@ -4241,12 +4126,15 @@
     "第一輪：'Alice,90\\n' strip 後 split 得 ['Alice', '90']，total = 90",
     "第二輪：'Bob,85\\n' strip 後 split 得 ['Bob', '85']，total = 175",
     "印出 Bob 175"
+   ],
+   "diff": 2,
+   "mix": [
+    "loop"
    ]
   },
   {
    "id": "ch2_a18",
    "topic": "str",
-   "level": 2,
    "q": "【114-1 考古題切片考點】執行下列包含負步長（Negative Step）的字串切片程式碼後，輸出為何？",
    "code": "s = \"algorithm\"\nprint(s[7:2:-2])",
    "opts": [
@@ -4261,12 +4149,12 @@
    "trace": [
     "s = 'algorithm' (0:a, 1:l, 2:g, 3:o, 4:r, 5:i, 6:t, 7:h, 8:m)",
     "s[7:2:-2] 依序取索引 7('h'), 5('i'), 3('o')，索引 2 不含"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch3_b17",
    "topic": "list",
-   "level": 1,
    "q": "【114-1 考古題 Q54 考點】執行下列容器初始化程式碼後，印出的結果為何？",
    "code": "a = []\nb = list()\nc = {}\nprint(a == b, type(a).__name__, type(c).__name__)",
    "opts": [
@@ -4282,12 +4170,12 @@
     "a = [] 與 b = list() 皆建立空串列 []",
     "c = {} 建立空字典 (dict)",
     "印出 True list dict"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_b18",
    "topic": "list",
-   "level": 1,
    "q": "【114-2 考古題 Q68 考點】執行下列二維串列（2D List）存取程式碼後，印出的結果為何？",
    "code": "matrix = [\n    [10, 20, 30],\n    [40, 50, 60],\n    [70, 80, 90]\n]\nprint(matrix[1][2], matrix[-1][0])",
    "opts": [
@@ -4302,12 +4190,12 @@
    "trace": [
     "matrix[1] 為 [40, 50, 60]，其索引 2 為 60",
     "matrix[-1] 為 [70, 80, 90]，其索引 0 為 70"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch3_a17",
    "topic": "list",
-   "level": 2,
    "q": "【114-2 考古題 Q67/Q68 考點】執行下列走訪二維串列（Matrix）並篩選累加的程式碼後，印出的 total 為何？",
    "code": "matrix = [[1, 4, 7], [2, 5, 8], [3, 6, 9]]\ntotal = 0\nfor row in matrix:\n    for val in row:\n        if val > 5:\n            total += val\nprint(total)",
    "opts": [
@@ -4322,12 +4210,15 @@
    "trace": [
     "走訪三列子串列，篩選大於 5 的元素：7, 8, 6, 9",
     "累加 7 + 8 + 6 + 9 = 30 並印出"
+   ],
+   "diff": 2,
+   "mix": [
+    "loop"
    ]
   },
   {
    "id": "ch3_a18",
-   "topic": "list",
-   "level": 2,
+   "topic": "tools",
    "q": "【NTU COOL 檔案單元考點】使用 io.StringIO 模擬檔案物件並呼叫 readlines() 後，執行下列程式碼的輸出為何？",
    "code": "import io\nfake_file = io.StringIO(\"cat\\ndog\\nfox\")\nlines = fake_file.readlines()\nprint(len(lines), len(lines[0]), lines[2])",
    "opts": [
@@ -4342,12 +4233,12 @@
    "trace": [
     "readlines() 回傳 ['cat\\n', 'dog\\n', 'fox']，串列長度為 3",
     "len('cat\\n') 包含換行字元共 4 個字元，lines[2] 為 'fox'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_b17",
    "topic": "loop",
-   "level": 1,
    "q": "【114-1 考古題 Q45 考點】執行下列包含兩個獨立 if 敘述的程式碼後，印出的結果為何？",
    "code": "x = 10\nres = \"\"\nif x > 5:\n    res += \"A\"\nelse:\n    res += \"B\"\nif x > 8:\n    res += \"C\"\nelse:\n    res += \"D\"\nprint(res)",
    "opts": [
@@ -4362,12 +4253,12 @@
    "trace": [
     "第一組 if：x = 10 > 5 成立，res 變為 'A'",
     "第二組獨立 if：x = 10 > 8 亦成立，res 加上 'C' 變為 'AC'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_b18",
    "topic": "loop",
-   "level": 1,
    "q": "【114-2 考古題 Q60 考點】在不呼叫內建 max() 的情況下，執行下列手刻最大值搜尋迴圈後，印出的結果為何？",
    "code": "numbers = [15, 42, 8, 42, 23]\nbiggest = numbers[0]\nbest_idx = 0\nfor i in range(len(numbers)):\n    if numbers[i] > biggest:\n        biggest = numbers[i]\n        best_idx = i\nprint(biggest, best_idx)",
    "opts": [
@@ -4383,12 +4274,12 @@
     "初始化 biggest = 15, best_idx = 0",
     "i=1 時 42 > 15 成立，更新 biggest=42, best_idx=1；i=3 時 42 > 42 不成立",
     "印出 42 1"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch4_a17",
    "topic": "loop",
-   "level": 2,
    "q": "【114-2 考古題 Q63/Q65 考點】執行下列雙層巢狀迴圈搭配 end=\"\" 與外層 print() 的程式碼後，終端機的輸出排版為何？",
    "code": "for i in range(2):\n    for j in range(3):\n        print(\"*\", end=\"\")\n    print()",
    "opts": [
@@ -4403,12 +4294,12 @@
    "trace": [
     "外層 i=0：內層連印 3 顆星 '***' 後由外層 print() 換行",
     "外層 i=1：內層連印 3 顆星 '***' 後由外層 print() 換行"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch4_a18",
    "topic": "loop",
-   "level": 2,
    "q": "【114-2 考古題 Q65 考點】執行下列外層變數影響內層 range 邊界的雙層迴圈後，輸出的結果為何？",
    "code": "for i in range(1, 4):\n    for j in range(1, i + 1):\n        print(j, end=\"\")\n    print(\"-\", end=\"\")",
    "opts": [
@@ -4422,12 +4313,12 @@
    "verify": "output",
    "trace": [
     "i=1 印出 '1-'；i=2 印出 '12-'；i=3 印出 '123-'"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch5_b17",
    "topic": "func",
-   "level": 1,
    "q": "【NTU COOL 遞迴單元考點】執行下列包含基底條件（Base Case）的遞迴函式後，印出的字串為何？",
    "code": "def count_down(n):\n    if n <= 0:\n        return \"GO\"\n    return f\"{n}-\" + count_down(n - 2)\n\nprint(count_down(4))",
    "opts": [
@@ -4442,12 +4333,12 @@
    "trace": [
     "count_down(4) 呼叫 count_down(2)，再呼叫 count_down(0)",
     "n=0 觸發 Base Case 回傳 'GO'，逐層拼回 '4-2-GO'"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_b18",
    "topic": "func",
-   "level": 1,
    "q": "【NTU COOL 模組單元考點】執行下列使用 from ... import ... as 別名匯入的程式碼後，印出的結果為何？",
    "code": "from math import factorial as fact, gcd\nprint(fact(4), gcd(12, 18))",
    "opts": [
@@ -4462,12 +4353,12 @@
    "trace": [
     "匯入 math.factorial 並命名為 fact，匯入 math.gcd",
     "fact(4) = 24，gcd(12, 18) = 6，印出 24 6"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch5_a17",
    "topic": "func",
-   "level": 2,
    "q": "【NTU COOL 遞迴單元考點】執行下列透過串列切片 lst[1:] 進行遞迴加總的程式碼後，印出的總和與函式總呼叫次數 calls 為何？",
    "code": "calls = 0\ndef rec_sum(lst):\n    global calls\n    calls += 1\n    if len(lst) == 0:\n        return 0\n    return lst[0] + rec_sum(lst[1:])\n\nprint(rec_sum([10, 20, 30]), calls)",
    "opts": [
@@ -4482,12 +4373,12 @@
    "trace": [
     "依序呼叫 rec_sum([10,20,30]), [20,30], [30], [] 共 4 次",
     "回傳 10 + 20 + 30 + 0 = 60，印出 60 4"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch5_a18",
    "topic": "func",
-   "level": 2,
    "q": "【NTU COOL 遞迴單元考點】執行下列雙分支遞迴函式 f(3) 後，印出的回傳值與全域計數器 count 分別為何？",
    "code": "count = 0\ndef f(n):\n    global count\n    count += 1\n    if n <= 1:\n        return n\n    return f(n - 1) + f(n - 2)\n\nprint(f(3), count)",
    "opts": [
@@ -4502,12 +4393,12 @@
    "trace": [
     "f(3) 展開呼叫 f(2)[再呼叫 f(1), f(0)] 與 f(1)，共計 5 次呼叫",
     "f(3) = 2，印出 2 5"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_b17",
    "topic": "tools",
-   "level": 1,
    "q": "【NTU COOL 檔案單元考點】關於 Python 內建 open(filename, mode) 的寫入模式 'w' (write) 與 'a' (append)，下列敘述何者正確？",
    "code": "",
    "opts": [
@@ -4521,12 +4412,12 @@
    "verify": "none",
    "trace": [
     "比較 mode='w' (清空覆寫) 與 mode='a' (尾端附加)"
-   ]
+   ],
+   "diff": 1
   },
   {
    "id": "ch6_b18",
    "topic": "tools",
-   "level": 1,
    "q": "【NTU COOL 模組單元考點】執行下列設定亂數種子與呼叫 random.randint(1, 1) 的程式碼後，輸出為何？（注意 randint 與 range 的右邊界差異！）",
    "code": "import random\nval = random.randint(5, 5)\nr_len = len(range(5, 5))\nprint(val, r_len)",
    "opts": [
@@ -4541,12 +4432,12 @@
    "trace": [
     "random.randint(5, 5) 包含上下界 [5, 5]，必定回傳 5",
     "range(5, 5) 不包含右邊界，為空序列，長度為 0"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_a17",
    "topic": "tools",
-   "level": 2,
    "q": "【NTU COOL 檔案單元考點】執行下列模擬檔案讀取游標（File Cursor）移動與 read() / readlines() 的程式碼後，印出的結果為何？",
    "code": "import io\nwith io.StringIO(\"Line1\\nLine2\\n\") as f:\n    first_read = f.read()\n    second_read = f.readlines()\nprint(len(first_read), second_read)",
    "opts": [
@@ -4561,12 +4452,12 @@
    "trace": [
     "f.read() 讀完所有 12 個字元，檔案游標移至檔尾 (EOF)",
     "游標已在 EOF，再次呼叫 f.readlines() 回傳空串列 []"
-   ]
+   ],
+   "diff": 2
   },
   {
    "id": "ch6_a18",
    "topic": "tools",
-   "level": 2,
    "q": "【NTU COOL 檔案單元考點】執行下列使用 with 上下文管理器逐行讀取並過濾註解行的程式碼後，印出的結果為何？",
    "code": "import io\ncontent = \"# Header\\n10\\n# Comment\\n25\\n\"\ntotal = 0\nwith io.StringIO(content) as f:\n    for line in f:\n        clean = line.strip()\n        if not clean.startswith(\"#\"):\n            total += int(clean)\nprint(total, f.closed)",
    "opts": [
@@ -4581,7 +4472,624 @@
    "trace": [
     "逐行迭代過濾 '#' 開頭註解行，累加 10 + 25 = 35",
     "離開 with 區塊自動關閉檔案，f.closed 為 True，印出 35 True"
+   ],
+   "diff": 2,
+   "mix": [
+    "str",
+    "loop"
    ]
+  },
+  {
+   "id": "io_n01",
+   "topic": "io",
+   "diff": 3,
+   "q": "執行下列型態轉換程式碼後，印出的結果為何？",
+   "code": "x = int(\"12\") / 4\ny = int(7.9) + int(-2.7)\nz = float(\"3\") * 2 // 4\nprint(x, y, z)",
+   "opts": [
+    "3 5 1.5",
+    "3.0 4 1.0",
+    "3.0 5 1.0",
+    "3.0 5 1.5"
+   ],
+   "ans": 2,
+   "exp": "x：/ 的結果一定是 float，得 3.0。y：int() 是「往 0 截斷」而不是取地板，int(7.9) = 7、int(-2.7) = -2，合計 5（若誤用地板會得到 -3 → 4）。z：3.0 * 2 = 6.0，6.0 // 4 = 1.0，地板除遇 float 仍回傳 float 但會捨去小數。",
+   "verify": "output"
+  },
+  {
+   "id": "io_n02",
+   "topic": "io",
+   "diff": 3,
+   "q": "下列程式碼用 while 迴圈把十進位轉成二進位字串，執行後印出什麼？",
+   "code": "n = 37\nbits = \"\"\nwhile n > 0:\n    bits = str(n % 2) + bits\n    n //= 2\nprint(bits, int(bits) % 7)",
+   "opts": [
+    "101001 5",
+    "100101 2",
+    "10010 1",
+    "100101 1"
+   ],
+   "ans": 3,
+   "exp": "每輪取 n % 2 當最低位，並把新位元「放在左邊」，37 依序得到餘數 1,0,1,0,0,1，組成 \"100101\"（若接在右邊會反轉成 101001）。int(\"100101\") 是十進位的十萬零一百零一，100101 % 7 = 1；選 2 的人是誤算成 37 % 7。",
+   "verify": "output",
+   "mix": [
+    "loop",
+    "str"
+   ]
+  },
+  {
+   "id": "io_n03",
+   "topic": "io",
+   "diff": 3,
+   "q": "執行下列鏈式比較（chained comparison）程式碼後，印出的結果為何？",
+   "code": "a = 5\nprint(1 < a < 10 == 10, 1 < a > 3 < 2, (1 < a) < 2)",
+   "opts": [
+    "True False False",
+    "False False True",
+    "True False True",
+    "True True True"
+   ],
+   "ans": 2,
+   "exp": "鏈式比較 x < y < z 等於 x < y and y < z：第一個是 1<5、5<10、10==10，全真得 True；第二個拆成 1<5、5>3、3<2，最後一段為假得 False。第三個加了括號就不是鏈式：先得 True，True 當成 1 再與 2 比較，1 < 2 為 True。",
+   "verify": "output"
+  },
+  {
+   "id": "io_n04",
+   "topic": "io",
+   "diff": 3,
+   "q": "執行下列含負數的地板除與取餘數程式碼後，印出的結果為何？",
+   "code": "a = -7\nprint(a // 2, a % 3, -a // 2 * 2, 7 % -2)",
+   "opts": [
+    "-3 -1 6 1",
+    "-4 2 8 -1",
+    "-4 -1 6 1",
+    "-4 2 6 -1"
+   ],
+   "ans": 3,
+   "exp": "Python 的 // 往負無限大取地板：-7 // 2 = -4（不是 -3）。% 的結果與「除數」同號：-7 % 3 = 2、7 % -2 = -1。-a // 2 * 2 中一元負號先作用，(7 // 2) * 2 = 6；誤以為是 -(a // 2 * 2) 會得到 8。",
+   "verify": "output"
+  },
+  {
+   "id": "io_n05",
+   "topic": "io",
+   "diff": 3,
+   "q": "執行下列程式碼後，印出的結果為何？",
+   "code": "x = [1, 2]\ny = x * 2\nx += [3]\nz = x == y[:3] or len(y) // len(x)\nprint(y, z)",
+   "opts": [
+    "[1, 2, 1, 2, 3] 1",
+    "[1, 2, 1, 2] False",
+    "[1, 2, 1, 2] 1",
+    "[2, 4] 1"
+   ],
+   "ans": 2,
+   "exp": "串列 * 2 是「重複」而不是逐項乘 2，且 y 是新串列，之後 x += [3] 不影響 y。x == y[:3] 比較 [1, 2, 3] 與 [1, 2, 1] 得 False，or 於是回傳右邊的值 4 // 3 = 1，而不是 False。",
+   "verify": "output",
+   "mix": [
+    "list"
+   ]
+  },
+  {
+   "id": "io_n06",
+   "topic": "io",
+   "diff": 3,
+   "q": "執行下列混合字串比較與布林運算的程式碼後，印出的結果為何？",
+   "code": "print(\"10\" < \"9\", 10 < 9, \"abc\" < \"abd\" < \"b\", True + (3 > 2) * 2)",
+   "opts": [
+    "False False True 3",
+    "True False True True",
+    "False False False 2",
+    "True False True 3"
+   ],
+   "ans": 3,
+   "exp": "字串比較是逐字元比 ASCII：\"1\" 小於 \"9\"，所以 \"10\" < \"9\" 為 True，數字 10 < 9 才是 False。\"abc\" < \"abd\"（c<d）且 \"abd\" < \"b\"（a<b），鏈式比較為 True。布林可參與算術：True + True * 2 = 1 + 2 = 3。",
+   "verify": "output",
+   "mix": [
+    "str"
+   ]
+  },
+  {
+   "id": "str_n01",
+   "topic": "str",
+   "diff": 3,
+   "q": "執行下列以逗號切割並清洗欄位的程式碼後，印出的結果為何？",
+   "code": "line = \" Name , Age ,, City \"\nparts = [p.strip() for p in line.split(\",\")]\nprint(len(parts), \"|\".join(parts).lower())",
+   "opts": [
+    "3 name|age|city",
+    "4 name|age|city",
+    "4 name|age||city",
+    "5 name|age||city"
+   ],
+   "ans": 2,
+   "exp": "split(\",\") 遇到連續兩個逗號會切出一個空字串，所以有 4 段（不像 split() 會丟掉空白段）。strip() 去掉各段前後空白，空字串仍是空字串；join 時它造成「||」，最後整串轉小寫。",
+   "verify": "output",
+   "mix": [
+    "tools"
+   ]
+  },
+  {
+   "id": "str_n02",
+   "topic": "str",
+   "diff": 3,
+   "q": "執行下列程式碼後，印出的 s、t、u 為何？",
+   "code": "s = \"Hello World\"\nt = s\ns = s.replace(\"o\", \"0\")\nt.upper()\nu = t.lower()[::-1]\nprint(s, t, u)",
+   "opts": [
+    "Hell0 W0rld Hell0 W0rld dlr0w 0lleh",
+    "Hell0 W0rld HELLO WORLD dlrow olleh",
+    "Hello World Hello World dlrow olleh",
+    "Hell0 W0rld Hello World dlrow olleh"
+   ],
+   "ans": 3,
+   "exp": "字串不可變：replace() 回傳新字串並讓 s 指向它，t 仍指向原本的 \"Hello World\"。t.upper() 的結果沒有被接住，等於白做。u 是 t 轉小寫再整串反轉。誤以為 t 跟著 s 改、或 upper() 會原地修改，都是陷阱。",
+   "verify": "output"
+  },
+  {
+   "id": "str_n03",
+   "topic": "str",
+   "diff": 3,
+   "q": "下列程式碼從混合字串中取出連續數字並加總，執行後印出什麼？",
+   "code": "s = \"a1b22c3\"\ntotal = 0\nnum = \"\"\nfor ch in s:\n    if ch.isdigit():\n        num += ch\n    else:\n        total += int(num) if num else 0\n        num = \"\"\ntotal += int(num)\nprint(total)",
+   "opts": [
+    "8",
+    "23",
+    "26",
+    "ValueError"
+   ],
+   "ans": 2,
+   "exp": "連續數字字元先串成字串（\"22\"），遇到非數字才 int() 轉換並加總：1 + 22 = 23。迴圈結束時最後的 \"3\" 還在 num 裡，靠迴圈後那一行補加，總和 26。把每個數字分開加會得 8，忘了迴圈後的收尾會得 23；開頭的 'a' 因 num 是空字串而加 0，不會出錯。",
+   "verify": "output",
+   "mix": [
+    "loop",
+    "io"
+   ]
+  },
+  {
+   "id": "str_n04",
+   "topic": "str",
+   "diff": 3,
+   "q": "執行下列字串排序與比較程式碼後，印出的結果為何？",
+   "code": "words = [\"banana\", \"Apple\", \"cherry\", \"apple\"]\nprint(sorted(words)[0], max(words), min(words, key=len))",
+   "opts": [
+    "apple cherry apple",
+    "Apple cherry apple",
+    "apple banana Apple",
+    "Apple cherry Apple"
+   ],
+   "ans": 3,
+   "exp": "字串依 ASCII 比較，大寫字母（65–90）都小於小寫（97–122），所以 sorted 後第一個是 \"Apple\"；max 是字典序最大的 \"cherry\"。min(key=len) 比長度，\"Apple\" 與 \"apple\" 同為 5，平手時回傳先出現的 \"Apple\"。",
+   "verify": "output",
+   "mix": [
+    "list"
+   ]
+  },
+  {
+   "id": "str_n05",
+   "topic": "str",
+   "diff": 3,
+   "q": "執行下列字串清洗與查找程式碼後，印出的結果為何？",
+   "code": "s = \"A man, a plan\"\nclean = \"\"\nfor ch in s.lower():\n    if ch.isalpha():\n        clean += ch\nprint(clean[-1:-5:-1], clean.count(\"an\"), clean.find(\"pl\"))",
+   "opts": [
+    "nalp 3 5",
+    "lpan 2 5",
+    "nalp 2 5",
+    "nalp 2 6"
+   ],
+   "ans": 2,
+   "exp": "只保留字母後 clean = \"amanaplan\"（空白與逗號都被濾掉）。[-1:-5:-1] 從最後一個字往回取 4 個：n,a,l,p。\"an\" 出現在索引 2 與 7 共 2 次；\"pl\" 從索引 5 開始。若沒濾掉空白，索引會整個偏移。",
+   "verify": "output",
+   "mix": [
+    "loop"
+   ]
+  },
+  {
+   "id": "str_n06",
+   "topic": "str",
+   "diff": 3,
+   "q": "執行下列遮罩函式後，印出的結果為何？",
+   "code": "def mask(s, keep=2):\n    return s[:keep] + \"*\" * (len(s) - 2 * keep) + s[-keep:]\n\nprint(mask(\"0912345678\"), mask(\"abcd\", 3))",
+   "opts": [
+    "09******78 abcd",
+    "09****5678 abcbcd",
+    "09******78 abc",
+    "09******78 abcbcd"
+   ],
+   "ans": 3,
+   "exp": "mask(\"0912345678\")：前 2 字 + 6 個星號 + 後 2 字。mask(\"abcd\", 3)：4 - 6 = -2，字串乘以負數得到空字串而不是錯誤，結果是 s[:3] + s[-3:] = \"abc\" + \"bcd\"，前後兩段重疊。",
+   "verify": "output",
+   "mix": [
+    "func"
+   ]
+  },
+  {
+   "id": "loop_n01",
+   "topic": "loop",
+   "diff": 3,
+   "q": "執行下列 while True 迴圈後，印出的 i 與 s 為何？",
+   "code": "i, s = 0, 0\nwhile True:\n    i += 1\n    if i % 3 == 0:\n        continue\n    if s > 10:\n        break\n    s += i\nprint(i, s)",
+   "opts": [
+    "6 12",
+    "5 12",
+    "7 19",
+    "7 12"
+   ],
+   "ans": 3,
+   "exp": "逐輪追蹤：i=1 s=1、i=2 s=3、i=3 跳過、i=4 s=7、i=5 s=12、i=6 跳過、i=7 時 s > 10 成立而 break。注意 break 的檢查在加總之前，而 3 的倍數會在檢查之前就被 continue 跳過，所以停在 i = 7。",
+   "verify": "output"
+  },
+  {
+   "id": "loop_n02",
+   "topic": "loop",
+   "diff": 3,
+   "q": "執行下列巢狀迴圈後，印出的 count 為何？",
+   "code": "count = 0\nfor i in range(4):\n    for j in range(4):\n        if j > i:\n            break\n        if (i + j) % 2 == 1:\n            continue\n        count += 1\nprint(count)",
+   "opts": [
+    "10",
+    "4",
+    "6",
+    "8"
+   ],
+   "ans": 2,
+   "exp": "break 只跳出內層，所以每個 i 只看 j = 0..i（共 10 組）。其中 i + j 為奇數的會被 continue 跳過：(1,0)、(2,1)、(3,0)、(3,2) 共 4 組，剩下 6 組被計數。",
+   "verify": "output"
+  },
+  {
+   "id": "loop_n03",
+   "topic": "loop",
+   "diff": 3,
+   "q": "執行下列以 while 處理串列的程式碼後，印出的 out 為何？",
+   "code": "nums = [5, 3, 8, 1]\nout = []\nwhile nums:\n    x = nums.pop()\n    if x > 4:\n        nums.append(x - 4)\n        continue\n    out.append(x)\nprint(out)",
+   "opts": [
+    "[1, 3, 4, 1]",
+    "[1, 4, 3]",
+    "[3, 1, 4, 1]",
+    "[1, 4, 3, 1]"
+   ],
+   "ans": 3,
+   "exp": "pop() 從尾端取：1 → out；8 → 放回 4；4 → out；3 → out；5 → 放回 1；1 → out。被放回的值會「立刻」成為下一個被 pop 的元素。while nums 在串列變空時為假而結束。",
+   "verify": "output",
+   "mix": [
+    "list"
+   ]
+  },
+  {
+   "id": "loop_n04",
+   "topic": "loop",
+   "diff": 3,
+   "q": "下列雙層 while 迴圈實作字串壓縮（run-length encoding），執行後印出什麼？",
+   "code": "s = \"aaabccdd\"\nres = \"\"\ni = 0\nwhile i < len(s):\n    j = i\n    while j < len(s) and s[j] == s[i]:\n        j += 1\n    res += s[i] + str(j - i)\n    i = j\nprint(res)",
+   "opts": [
+    "a3bc2d2",
+    "a3b1c2d1",
+    "a3b1c2d2",
+    "3a1b2c2d"
+   ],
+   "ans": 2,
+   "exp": "內層 while 往右數相同字元，停在第一個不同字元，j - i 就是連續長度；外層直接跳到 j 繼續。只出現一次的 b 仍會寫成 b1。內層條件的 j < len(s) 放在 and 左邊，靠短路避免最後一組越界。",
+   "verify": "output",
+   "mix": [
+    "str"
+   ]
+  },
+  {
+   "id": "loop_n05",
+   "topic": "loop",
+   "diff": 3,
+   "q": "執行下列程式碼後，印出的 total 與 i 為何？",
+   "code": "total = 0\nfor i in range(10, 0, -3):\n    total += i\nfor j in range(3, 3):\n    total += 100\nprint(total, i)",
+   "opts": [
+    "22 -2",
+    "122 1",
+    "21 4",
+    "22 1"
+   ],
+   "ans": 3,
+   "exp": "range(10, 0, -3) 產生 10, 7, 4, 1（停在 0 之前，不會出現 -2），總和 22。range(3, 3) 是空的，+100 一次都沒執行。迴圈結束後 i 保留最後一次的值 1。",
+   "verify": "output"
+  },
+  {
+   "id": "loop_n06",
+   "topic": "loop",
+   "diff": 3,
+   "q": "執行下列在函式中使用 while-else 的程式碼後，印出的結果為何？",
+   "code": "def find(nums, target):\n    i = 0\n    while i < len(nums):\n        if nums[i] == target:\n            break\n        i += 1\n    else:\n        return -1\n    return i * 10\n\nprint(find([4, 2, 7], 7), find([4, 2, 7], 5), find([], 1))",
+   "opts": [
+    "2 -1 -1",
+    "20 -1 0",
+    "20 -1 -1",
+    "20 30 0"
+   ],
+   "ans": 2,
+   "exp": "找到 7 時 break，跳過 else，回傳 2 * 10 = 20。找不到 5 時迴圈因條件不成立而正常結束，進入 else 回傳 -1。空串列一開始條件就不成立，也算正常結束，同樣進 else 回傳 -1，而不是 0。",
+   "verify": "output",
+   "mix": [
+    "func",
+    "list"
+   ]
+  },
+  {
+   "id": "list_n01",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列帶步長的切片指定程式碼後，印出的結果為何？",
+   "code": "a = list(range(6))\na[::2] = [\"x\", \"y\", \"z\"]\na[-1:] = [7, 8]\nprint(a, len(a))",
+   "opts": [
+    "['x', 1, 'y', 3, 'z', [7, 8]] 6",
+    "['x', 1, 'y', 3, 'z', 5, 7, 8] 8",
+    "['x', 'y', 'z', 3, 4, 7, 8] 7",
+    "['x', 1, 'y', 3, 'z', 7, 8] 7"
+   ],
+   "ans": 3,
+   "exp": "a[::2] 對應索引 0、2、4，必須給剛好 3 個值，逐一替換。a[-1:] 是「最後一個元素」這一段，用 [7, 8] 取代後長度加 1，而且是攤開放入不是巢狀。所以 5 被換掉，長度變 7。",
+   "verify": "output"
+  },
+  {
+   "id": "list_n02",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列在函式中操作串列參數的程式碼後，印出的 a 與 b 為何？",
+   "code": "def f(lst):\n    lst.append(1)\n    lst = lst * 2\n    lst.append(2)\n    return lst\n\na = [0]\nb = f(a)\nprint(a, b)",
+   "opts": [
+    "[0, 1, 0, 1, 2] [0, 1, 0, 1, 2]",
+    "[0] [0, 1, 0, 1, 2]",
+    "[0, 1] [0, 1, 0, 1, 2]",
+    "[0, 1] [0, 1, 2, 0, 1, 2]"
+   ],
+   "ans": 2,
+   "exp": "第一次 append 透過同一個物件改到外面的 a，變成 [0, 1]。lst = lst * 2 產生新串列並讓區域變數 lst 改指向它，之後的 append(2) 只影響新串列，a 停在 [0, 1]。",
+   "verify": "output",
+   "mix": [
+    "func"
+   ]
+  },
+  {
+   "id": "list_n03",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列依數字遞減排序的程式碼後，印出的名字順序為何？",
+   "code": "data = [(\"b\", 2), (\"a\", 2), (\"c\", 1), (\"d\", 3)]\ndata.sort(key=lambda t: t[1], reverse=True)\nprint([t[0] for t in data])",
+   "opts": [
+    "['d', 'a', 'b', 'c']",
+    "['c', 'b', 'a', 'd']",
+    "['c', 'a', 'b', 'd']",
+    "['d', 'b', 'a', 'c']"
+   ],
+   "ans": 3,
+   "exp": "key 只看數字，3 > 2 > 1。Python 的排序是穩定排序，即使 reverse=True，key 相同的元素仍保持原本的先後，所以 \"b\" 在 \"a\" 前面。key 沒比到字母，不會自動按字母排。",
+   "verify": "output",
+   "mix": [
+    "tools"
+   ]
+  },
+  {
+   "id": "list_n04",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列由後往前走訪並修改串列的程式碼後，印出的結果為何？",
+   "code": "nums = [1, 2, 3, 4, 5, 6]\nfor i in range(len(nums) - 1, -1, -1):\n    if nums[i] % 3 == 0:\n        nums.pop(i)\n    elif nums[i] % 2 == 0:\n        nums[i] *= 10\nprint(nums)",
+   "opts": [
+    "[1, 20, 40, 5, 60]",
+    "[1, 2, 4, 5]",
+    "[1, 20, 40, 5]",
+    "[1, 20, 30, 40, 5, 60]"
+   ],
+   "ans": 2,
+   "exp": "倒著走訪時 pop(i) 只會讓「已經看過的」後段位移，前面還沒看的索引不受影響，所以不會漏檢。6 與 3 先符合 % 3 == 0 被刪掉（elif 不會再看），2、4 乘以 10，1 與 5 不變。",
+   "verify": "output",
+   "mix": [
+    "loop"
+   ]
+  },
+  {
+   "id": "list_n05",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列 += 與 + 混用的別名程式碼後，印出的 a 與 b 為何？",
+   "code": "a = [1, 2]\nb = a\na += [3]\nc = a\na = a + [4]\nc.append(5)\nprint(a, b)",
+   "opts": [
+    "[1, 2, 3, 4, 5] [1, 2, 3, 4, 5]",
+    "[1, 2, 3, 4] [1, 2]",
+    "[1, 2, 3, 4, 5] [1, 2, 3, 5]",
+    "[1, 2, 3, 4] [1, 2, 3, 5]"
+   ],
+   "ans": 3,
+   "exp": "串列的 += 是原地擴充，a、b 仍是同一個 [1, 2, 3]，c 也指向它。a = a + [4] 產生新串列，a 從此和 b、c 分家。c.append(5) 改的是舊物件，所以 b 看到 [1, 2, 3, 5]，新的 a 沒有 5。",
+   "verify": "output"
+  },
+  {
+   "id": "list_n06",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列字串轉串列、排序再切片指定的程式碼後，印出的結果為何？",
+   "code": "s = \"dcba\"\nchars = list(s)\nchars.sort()\nchars[1:3] = chars[2:0:-1]\nprint(\"\".join(chars), s)",
+   "opts": [
+    "abcd dcba",
+    "acbd abcd",
+    "acbd dcba",
+    "adcb dcba"
+   ],
+   "ans": 2,
+   "exp": "list(s) 得到字元串列，排序後是 a,b,c,d，原字串 s 不受影響（字串不可變）。chars[2:0:-1] 取索引 2、1 → ['c', 'b']，右邊會先算好再指定給 chars[1:3]，於是中間兩個字對調成 \"acbd\"。",
+   "verify": "output",
+   "mix": [
+    "str"
+   ]
+  },
+  {
+   "id": "list_n07",
+   "topic": "list",
+   "diff": 3,
+   "q": "執行下列走訪副本、修改原串列的程式碼後，印出的結果為何？",
+   "code": "items = [\"a\", \"b\", \"c\", \"d\"]\nfor i, x in enumerate(items[:]):\n    if i % 2 == 0:\n        items.remove(x)\n        items.append(x.upper())\nprint(items)",
+   "opts": [
+    "['A', 'b', 'C', 'd']",
+    "['b', 'c', 'd', 'A', 'C']",
+    "['b', 'd', 'a', 'c']",
+    "['b', 'd', 'A', 'C']"
+   ],
+   "ans": 3,
+   "exp": "迴圈走訪的是副本 items[:]，索引與元素固定為 0a、1b、2c、3d，不受原串列修改影響。索引 0、2 的 a 與 c 從原串列移除，再把大寫加到尾端，順序依處理先後是 A、C。remove 加上 append 並不是原地替換。",
+   "verify": "output",
+   "mix": [
+    "tools",
+    "loop"
+   ]
+  },
+  {
+   "id": "func_n01",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列以切片遞迴的程式碼後，印出的結果為何？",
+   "code": "def rev(s):\n    if len(s) <= 1:\n        return s\n    return rev(s[2:]) + s[:2]\n\nprint(rev(\"abcdefg\"))",
+   "opts": [
+    "gfedcba",
+    "efcdabg",
+    "gefcdab",
+    "abcdefg"
+   ],
+   "ans": 2,
+   "exp": "每層把前兩個字移到最後：rev(\"abcdefg\") = rev(\"cdefg\") + \"ab\" = rev(\"efg\") + \"cd\" + \"ab\" = rev(\"g\") + \"ef\" + \"cd\" + \"ab\"。兩個字一組搬動、組內順序不反轉，所以不是完整的倒序 gfedcba。",
+   "verify": "output",
+   "mix": [
+    "str"
+   ]
+  },
+  {
+   "id": "func_n02",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列程式碼後，印出的結果為何？",
+   "code": "x = 5\ndef f():\n    global x\n    x = x * 2\n    return x\ndef g(x):\n    x = x + 1\n    return x\nprint(g(f()), x, f())",
+   "opts": [
+    "11 11 22",
+    "6 5 10",
+    "11 20 20",
+    "11 10 20"
+   ],
+   "ans": 3,
+   "exp": "引數由左到右求值：先執行 f()，全域 x 變 10 並回傳 10，g(10) 中的 x 是參數（區域變數），回傳 11 且不影響全域。接著讀全域 x 得 10，最後 f() 把 x 改成 20 並回傳 20。",
+   "verify": "output"
+  },
+  {
+   "id": "func_n03",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列以字典記憶化（memo）的遞迴費氏數列後，印出的結果與呼叫次數為何？",
+   "code": "memo = {}\ncalls = 0\ndef fib(n):\n    global calls\n    calls += 1\n    if n in memo:\n        return memo[n]\n    if n <= 2:\n        return 1\n    memo[n] = fib(n - 1) + fib(n - 2)\n    return memo[n]\n\nprint(fib(6), calls)",
+   "opts": [
+    "8 15",
+    "13 9",
+    "8 9",
+    "8 11"
+   ],
+   "ans": 2,
+   "exp": "fib(6) = 8。沿著 fib(5)→fib(4)→fib(3)→fib(2)、fib(1) 一路往下算，回程時 fib(4)、fib(5)、fib(6) 需要的 fib(2)、fib(3)、fib(4) 不是基底就是已在 memo 中，各只多呼叫 1 次，共 9 次。不用 memo 時要呼叫 15 次。",
+   "verify": "output",
+   "mix": [
+    "tools"
+   ]
+  },
+  {
+   "id": "func_n04",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列以字典作為預設參數的計數函式後，印出的結果為何？",
+   "code": "def tally(word, counts={}):\n    counts[word] = counts.get(word, 0) + 1\n    return counts\n\ntally(\"a\")\ntally(\"b\", {})\nr = tally(\"a\")\nprint(r, len(tally(\"c\")))",
+   "opts": [
+    "{'a': 2} 2",
+    "{'a': 1} 1",
+    "{'a': 2, 'b': 1, 'c': 1} 3",
+    "{'a': 2, 'c': 1} 2"
+   ],
+   "ans": 3,
+   "exp": "預設字典只建立一次，兩次 tally(\"a\") 共用它而累加到 2；tally(\"b\", {}) 用的是另一個字典。r 與預設字典是同一個物件，print 的引數全部求值完才印出，tally(\"c\") 已經把 'c' 加進去，所以 r 也顯示 'c'。",
+   "verify": "output",
+   "mix": [
+    "tools"
+   ]
+  },
+  {
+   "id": "func_n05",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列遞迴產生串列的程式碼後，印出的結果為何？",
+   "code": "def build(n):\n    if n == 0:\n        return []\n    return build(n - 1) + [n] + build(n - 1)\n\nr = build(3)\nprint(len(r), r[:5])",
+   "opts": [
+    "6 [1, 2, 1, 3, 1]",
+    "7 [3, 2, 1, 2, 3]",
+    "7 [1, 2, 1, 3, 1]",
+    "3 [1, 2, 3]"
+   ],
+   "ans": 2,
+   "exp": "由小算起：build(1) = [1]，build(2) = [1, 2, 1]，build(3) = [1, 2, 1] + [3] + [1, 2, 1]，共 7 個元素。長度規律是 2 × 前一層 + 1，切片 r[:5] 取前 5 個。",
+   "verify": "output",
+   "mix": [
+    "list"
+   ]
+  },
+  {
+   "id": "func_n06",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列程式碼會發生什麼事？",
+   "code": "total = 0\ndef add(n):\n    if n > 0:\n        total = n\n    return total + 1\n\nprint(add(5))\nprint(add(-1))",
+   "opts": [
+    "印出 6，然後印出 1",
+    "印出 6，然後印出 0",
+    "先印出 6，接著拋出 NameError",
+    "先印出 6，接著拋出 UnboundLocalError"
+   ],
+   "ans": 3,
+   "exp": "函式內只要「任何地方」對 total 指定值，total 在整個函式裡都是區域變數，跟 if 有沒有執行無關。add(5) 有指定所以得 6；add(-1) 跳過指定，讀區域變數 total 時它還沒有值，拋出 UnboundLocalError，而不是去讀全域的 0。",
+   "verify": "error"
+  },
+  {
+   "id": "func_n07",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列在遞迴呼叫前後都有 print 的程式碼後，印出的結果為何？",
+   "code": "def show(n):\n    if n == 0:\n        return\n    print(n, end=\" \")\n    show(n - 1)\n    print(n, end=\" \")\n\nshow(3)",
+   "opts": [
+    "3 2 1",
+    "3 2 1 1 2 3",
+    "3 2 1 3 2 1",
+    "1 2 3 3 2 1"
+   ],
+   "ans": 1,
+   "exp": "遞迴呼叫前的 print 在「往下」時執行，印出 3 2 1；到 n == 0 返回後，每一層才繼續做呼叫後的 print，由最內層往外，所以印出 1 2 3。",
+   "verify": "output"
+  },
+  {
+   "id": "func_n08",
+   "topic": "func",
+   "diff": 3,
+   "q": "執行下列傳入字串與串列的函式後，印出的 a、b、c 為何？",
+   "code": "def process(s, lst):\n    s += \"!\"\n    lst += [s]\n    lst = lst[:1]\n    lst.append(\"x\")\n    return s\n\na, b = \"hi\", [\"go\"]\nc = process(a, b)\nprint(a, b, c)",
+   "opts": [
+    "hi! ['go', 'hi!'] hi!",
+    "hi ['go', 'x'] hi!",
+    "hi ['go', 'hi!'] hi!",
+    "hi ['go'] hi!"
+   ],
+   "ans": 2,
+   "exp": "字串不可變，s += \"!\" 只讓區域的 s 指向新字串，a 仍是 \"hi\"。串列的 += 原地擴充，b 變成 ['go', 'hi!']。lst = lst[:1] 讓 lst 改指向一個新的副本，之後的 append(\"x\") 跟 b 無關。",
+   "verify": "output",
+   "mix": [
+    "str",
+    "list"
+   ]
+  },
+  {
+   "id": "tools_n01",
+   "topic": "tools",
+   "diff": 3,
+   "q": "執行下列刪除字典項目後再 zip(*) 拆開的程式碼後，印出的結果為何？",
+   "code": "inv = {\"b\": 2, \"a\": 5, \"c\": 0}\nfor k in list(inv):\n    if inv[k] == 0:\n        del inv[k]\nkeys, vals = zip(*sorted(inv.items()))\nprint(keys, sum(vals))",
+   "opts": [
+    "['a', 'b'] 7",
+    "('b', 'a') 7",
+    "('a', 'b', 'c') 7",
+    "('a', 'b') 7"
+   ],
+   "ans": 3,
+   "exp": "list(inv) 先複製出鍵的串列，才能在迴圈中安全地 del（直接走訪字典時刪除會出錯）。sorted(inv.items()) 依鍵排序得 [('a', 5), ('b', 2)]，zip(*…) 把它轉置成兩個 tuple：鍵 ('a', 'b') 與值 (5, 2)。zip 產生的是 tuple 不是 list。",
+   "verify": "output"
   }
  ],
  "concepts": [
