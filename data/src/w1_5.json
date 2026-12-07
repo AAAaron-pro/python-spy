@@ -4,15 +4,15 @@
    "id": "ch1_b1",
    "topic": "io",
    "q": "執行下列 Python 程式碼後，終端機的輸出結果為何？",
-   "code": "print(\"Alpha\", \"Beta\", \"Gamma\", sep=\" -> \", end=\"!\\n\")",
+   "code": "print(\"Alpha\", \"Beta\", \"Gamma\", sep=\" -> \", end=\"~\\n\")",
    "opts": [
-    "Alpha Beta Gamma -> !",
-    "Alpha -> Beta -> Gamma -> !",
-    "Alpha -> Beta -> Gamma!",
-    "AlphaBetaGamma!"
+    "Alpha Beta Gamma -> ~",
+    "Alpha -> Beta -> Gamma -> ~",
+    "Alpha -> Beta -> Gamma~",
+    "AlphaBetaGamma~"
    ],
    "ans": 2,
-   "exp": "print 函式中的 sep 參數指定多個引數之間的分隔字元（此處為 ' -> '），end 參數指定最後印出的結尾字元（此處為 '!' 加上換行）。因此三個單字之間會被 ' -> ' 串接，末尾加上 '!'。",
+   "exp": "print 函式中的 sep 參數指定多個引數之間的分隔字元（此處為 ' -> '），end 參數指定最後印出的結尾字元（此處為 '~' 加上換行）。因此三個單字之間會被 ' -> ' 串接，末尾加上 '~'。",
    "verify": "output",
    "trace": [
     "準備輸出引數：'Alpha', 'Beta', 'Gamma'",
@@ -114,7 +114,7 @@
     "7.5 15"
    ],
    "ans": 3,
-   "exp": "1. float('4.5') 轉為 4.5；\n2. int(3.9) 是無條件捨去小數部分，得到整數 3（不是四捨五入成4！）；\n3. int('10') + 5 = 15，經 str() 轉為字串 '15'；\n4. val1 + val2 = 4.5 + 3 = 7.5。print(7.5, '15') 輸出 7.5 15。",
+   "exp": "1. float('4.5') 轉為 4.5；\n2. int(3.9) 是無條件捨去小數部分，得到整數 3（不是四捨五入成4）；\n3. int('10') + 5 = 15，經 str() 轉為字串 '15'；\n4. val1 + val2 = 4.5 + 3 = 7.5。print(7.5, '15') 輸出 7.5 15。",
    "verify": "output",
    "trace": [
     "float('4.5') 轉換為浮點數 4.5",
@@ -243,7 +243,7 @@
     "agent007"
    ],
    "ans": 3,
-   "exp": "Python 中的字串是「不可變的（Immutable）」。呼叫 msg.upper() 會回傳轉換為大寫的新字串，但如果沒有把結果重新指派回變數（如 msg = msg.upper()），原本的 msg 不會受到任何影響！因此依然印出 agent007。",
+   "exp": "Python 中的字串是「不可變的（Immutable）」。呼叫 msg.upper() 會回傳轉換為大寫的新字串，但如果沒有把結果重新指派回變數（如 msg = msg.upper()），原本的 msg 不會受到任何影響。因此依然印出 agent007。",
    "verify": "output",
    "trace": [
     "msg 指向不可變字串 'agent007'",
@@ -423,11 +423,11 @@
     "Error"
    ],
    "ans": 1,
-   "exp": "1. msg.replace('s', 'z') 產生新字串但未指派回 msg，因此 msg 仍為 'mississippi'！\n2. msg.replace('i', '1') 得到 'm1ss1ss1pp1'，接著呼叫 .count('s') 計算該字串中 's' 的數量，共有 4 個 's'！\n3. 所以印出 4。",
+   "exp": "1. msg.replace('s', 'z') 產生新字串但未指派回 msg，因此 msg 仍為 'mississippi'\n2. msg.replace('i', '1') 得到 'm1ss1ss1pp1'，接著呼叫 .count('s') 計算該字串中 's' 的數量，共有 4 個 's'\n3. 所以印出 4。",
    "verify": "output",
    "trace": [
     "msg = 'mississippi'",
-    "msg.replace('s', 'z') 未賦值，msg 保持不變！",
+    "msg.replace('s', 'z') 未賦值，msg 保持不變",
     "msg.replace('i', '1') 得到 'm1ss1ss1pp1'",
     "計算 's' 出現次數：4 次",
     "輸出 4"
@@ -468,7 +468,7 @@
     "Error"
    ],
    "ans": 1,
-   "exp": "串列的內建方法 list.sort() 是「原地排序（in-place）」，它不會回傳排好的串列，而是回傳 None！但原串列 nums 本身已經被改變為 [1, 3, 4]。故印出 None [1, 3, 4]。",
+   "exp": "串列的內建方法 list.sort() 是「原地排序（in-place）」，它不會回傳排好的串列，而是回傳 None。但原串列 nums 本身已經被改變為 [1, 3, 4]。故印出 None [1, 3, 4]。",
    "verify": "output",
    "trace": [
     "nums = [4, 1, 3]",
@@ -532,7 +532,7 @@
     "6 False False"
    ],
    "ans": 1,
-   "exp": "matrix 是包含 3 個子串列的二維串列，外層長度 len(matrix) 是 3。\n子串列 [3, 4] 確實是 matrix 的其中一個元素，因此 [3, 4] in matrix 為 True。\n而整數 3 並不是外層 matrix 的直接元素（它在子串列內部），因此 3 in matrix 為 False！故輸出 3 True False。",
+   "exp": "matrix 是包含 3 個子串列的二維串列，外層長度 len(matrix) 是 3。\n子串列 [3, 4] 確實是 matrix 的其中一個元素，因此 [3, 4] in matrix 為 True。\n而整數 3 並不是外層 matrix 的直接元素（它在子串列內部），因此 3 in matrix 為 False。故輸出 3 True False。",
    "verify": "output",
    "trace": [
     "matrix 包含 3 個元素：[1, 2], [3, 4], [5, 6]",
@@ -553,7 +553,7 @@
     "[1, 2, 3, 4] [1, 2, 3, 4, 5]"
    ],
    "ans": 1,
-   "exp": "此題是期中考經典陷阱：\n1. b = a 只是建立了別名（指向同一塊記憶體位址），所以對 b.append(4) 就等於修改了 a，此時 a 和 b 都變成 [1, 2, 3, 4]！\n2. c = a[:] 則是透過切片複製出獨立的記憶體副本（淺拷貝），所以 c.append(5) 只會讓 c 變成 [1, 2, 3, 5]，絕不影響 a！\n因此 print(a, c) 輸出 [1, 2, 3, 4] [1, 2, 3, 5]。",
+   "exp": "此題是期中考經典陷阱：\n1. b = a 只是建立了別名（指向同一塊記憶體位址），所以對 b.append(4) 就等於修改了 a，此時 a 和 b 都變成 [1, 2, 3, 4]\n2. c = a[:] 則是透過切片複製出獨立的記憶體副本（淺拷貝），所以 c.append(5) 只會讓 c 變成 [1, 2, 3, 5]，絕不影響 a\n因此 print(a, c) 輸出 [1, 2, 3, 4] [1, 2, 3, 5]。",
    "verify": "output",
    "trace": [
     "a 指向記憶體中的串列 [1, 2, 3]",
@@ -577,7 +577,7 @@
     "[10, 20] [30, 40, 50]"
    ],
    "ans": 1,
-   "exp": "1. x = [10, 20]，y = x，此時 y 指向 [10, 20]；\n2. x = [30, 40] 是「重新綁定（Rebinding）」，讓 x 改指向一個全新的串列，此操作並不會改變 y 指向的原串列！\n3. y.append(50) 將 50 加入 y 指向的原串列，變成 [10, 20, 50]；\n4. x 依然是 [30, 40]。因此結果是 [30, 40] [10, 20, 50]。",
+   "exp": "1. x = [10, 20]，y = x，此時 y 指向 [10, 20]；\n2. x = [30, 40] 是「重新綁定（Rebinding）」，讓 x 改指向一個全新的串列，此操作並不會改變 y 指向的原串列\n3. y.append(50) 將 50 加入 y 指向的原串列，變成 [10, 20, 50]；\n4. x 依然是 [30, 40]。因此結果是 [30, 40] [10, 20, 50]。",
    "verify": "output",
    "trace": [
     "x 指向 [10, 20]",
@@ -600,7 +600,7 @@
     "Error"
    ],
    "ans": 1,
-   "exp": "[row] * 3 的乘法只會將 row 的參照（reference）複製 3 次，也就是 grid 裡面的三個子串列其實是「同一個 row 物件」！當你修改 grid[0][0] = 99 時，另外兩列也會跟著全部變成 99。因此輸出 [[99, 2], [99, 2], [99, 2]]。",
+   "exp": "[row] * 3 的乘法只會將 row 的參照（reference）複製 3 次，也就是 grid 裡面的三個子串列其實是「同一個 row 物件」。當你修改 grid[0][0] = 99 時，另外兩列也會跟著全部變成 99。因此輸出 [[99, 2], [99, 2], [99, 2]]。",
    "verify": "output",
    "trace": [
     "建立 row = [1, 2]",
@@ -714,7 +714,7 @@
     "1 3 5 7"
    ],
    "ans": 1,
-   "exp": "* n=1: 奇數，不滿足 n>4，印出 1；\n* n=2: 偶數，觸發 continue，跳過 print；\n* n=3: 奇數，不滿足 n>4，印出 3；\n* n=4: 偶數，觸發 continue；\n* n=5: 滿足 n > 4，觸發 break，整個迴圈終止！\n因此只有印出 1 3 。",
+   "exp": "* n=1: 奇數，不滿足 n>4，印出 1；\n* n=2: 偶數，觸發 continue，跳過 print；\n* n=3: 奇數，不滿足 n>4，印出 3；\n* n=4: 偶數，觸發 continue；\n* n=5: 滿足 n > 4，觸發 break，整個迴圈終止\n因此只有印出 1 3 。",
    "verify": "output",
    "trace": [
     "n=1: 奇數，未大於4，印出 1",
@@ -782,7 +782,7 @@
     "1 3 DONE"
    ],
    "ans": 3,
-   "exp": "在 Python 中，只有當 while 迴圈是「條件判斷為 False 自然退出」時，才會進入 else 區塊（若被 break 強行中斷則不執行 else）。\n本題中：\n* num=1: 印出 1，num 變 2；\n* num=2: 符合條件，num+1 變 3 並 continue；\n* num=3: 印出 3，num 變 4；\n* num=4: 4 < 4 為 False 自然結束，因此執行 else 區塊印出 DONE！\n結果為 1 3 DONE。",
+   "exp": "在 Python 中，只有當 while 迴圈是「條件判斷為 False 自然退出」時，才會進入 else 區塊（若被 break 強行中斷則不執行 else）。\n本題中：\n* num=1: 印出 1，num 變 2；\n* num=2: 符合條件，num+1 變 3 並 continue；\n* num=3: 印出 3，num 變 4；\n* num=4: 4 < 4 為 False 自然結束，因此執行 else 區塊印出 DONE\n結果為 1 3 DONE。",
    "verify": "output",
    "trace": [
     "num=1: 印出 1，num 加 1 變 2",
@@ -805,7 +805,7 @@
     "10 20 22"
    ],
    "ans": 1,
-   "exp": "* 外層 i=0: 內層 j=0，此時 i == j (0==0) 成立，立即 break 跳出內層！什麼都沒印。\n* 外層 i=1:\n  - j=0: 1 != 0，印出 10；\n  - j=1: 1 == 1，立即 break 跳出。\n* 外層 i=2:\n  - j=0: 2 != 0，印出 20；\n  - j=1: 2 != 1，印出 21；\n  - j=2: 2 == 2，立即 break 跳出。\n因此全部印出為 10 20 21 。",
+   "exp": "* 外層 i=0: 內層 j=0，此時 i == j (0==0) 成立，立即 break 跳出內層。什麼都沒印。\n* 外層 i=1:\n  - j=0: 1 != 0，印出 10；\n  - j=1: 1 == 1，立即 break 跳出。\n* 外層 i=2:\n  - j=0: 2 != 0，印出 20；\n  - j=1: 2 != 1，印出 21；\n  - j=2: 2 == 2，立即 break 跳出。\n因此全部印出為 10 20 21 。",
    "verify": "output",
    "trace": [
     "i=0, j=0: 0==0 觸發 break，本輪結束",
@@ -873,7 +873,7 @@
     "nohtyp"
    ],
    "ans": 1,
-   "exp": "注意到賦值語句是 rev = ch + rev，而不是 rev = rev + ch！\n每次迭代都把當前字元放在最前面：\n* ch='P': rev = 'P'\n* ch='y': rev = 'y' + 'P' = 'yP'\n* ch='t': rev = 't' + 'yP' = 'tyP'\n...\n依此類推，最後得到完整倒序的字串 'nohtyP'。",
+   "exp": "注意到賦值語句是 rev = ch + rev，而不是 rev = rev + ch\n每次迭代都把當前字元放在最前面：\n* ch='P': rev = 'P'\n* ch='y': rev = 'y' + 'P' = 'yP'\n* ch='t': rev = 't' + 'yP' = 'tyP'\n...\n依此類推，最後得到完整倒序的字串 'nohtyP'。",
    "verify": "output",
    "trace": [
     "ch='P': rev = 'P'",
@@ -1015,12 +1015,12 @@
     "拋出 UnboundLocalError 錯誤"
    ],
    "ans": 3,
-   "exp": "只要函式內任何地方有對某變數進行賦值（此處 secret_val = 100），Python 在編譯該函式時就會把 secret_val 標記為「區域變數」！而在賦值之前，第一行就嘗試 print(secret_val)，此時區域變數尚未被賦值，因此 Python 會丟出：UnboundLocalError: cannot access local variable 'secret_val' where it is not associated with a value。",
+   "exp": "只要函式內任何地方有對某變數進行賦值（此處 secret_val = 100），Python 在編譯該函式時就會把 secret_val 標記為「區域變數」。而在賦值之前，第一行就嘗試 print(secret_val)，此時區域變數尚未被賦值，因此 Python 會丟出：UnboundLocalError: cannot access local variable 'secret_val' where it is not associated with a value。",
    "verify": "error",
    "trace": [
     "全域 secret_val = 50",
-    "Python 直譯 reveal 函式：偵測到函式內部有賦值語句 secret_val = 100，將其歸類為區域變數！",
-    "執行 print(secret_val)：此時區域變數 secret_val 尚未綁定數值！",
+    "Python 直譯 reveal 函式：偵測到函式內部有賦值語句 secret_val = 100，將其歸類為區域變數",
+    "執行 print(secret_val)：此時區域變數 secret_val 尚未綁定數值",
     "引發 UnboundLocalError 崩潰退出"
    ],
    "diff": 2
@@ -1086,7 +1086,7 @@
     "Error"
    ],
    "ans": 1,
-   "exp": "函式的預設引數是在「定義該函式的那一刻」被求值並綁定的！\n當 def multiply(val, mul=factor) 被直譯時，此時 factor 的值是 2，所以 mul 的預設值被永久定格為 2。即使後續在全域把 factor 改成了 10，mul 的預設值依然是 2！呼叫 multiply(5) 即為 5 * 2 = 10。",
+   "exp": "函式的預設引數是在「定義該函式的那一刻」被求值並綁定的\n當 def multiply(val, mul=factor) 被直譯時，此時 factor 的值是 2，所以 mul 的預設值被永久定格為 2。即使後續在全域把 factor 改成了 10，mul 的預設值依然是 2。呼叫 multiply(5) 即為 5 * 2 = 10。",
    "verify": "output",
    "trace": [
     "factor = 2",
@@ -1151,7 +1151,7 @@
     "[1, 4, 9]"
    ],
    "ans": 2,
-   "exp": "range(5) 產出 0, 1, 2, 3, 4。\nif n % 2 != 0 篩選出奇數：1 和 3（注意 5 不在 range(5) 內！）。\n計算 n ** 2：1**2 = 1，3**2 = 9。\n因此得到串列 [1, 9]。",
+   "exp": "range(5) 產出 0, 1, 2, 3, 4。\nif n % 2 != 0 篩選出奇數：1 和 3（注意 5 不在 range(5) 內）。\n計算 n ** 2：1**2 = 1，3**2 = 9。\n因此得到串列 [1, 9]。",
    "verify": "output",
    "trace": [
     "range(5) 提供候選值：0, 1, 2, 3, 4",
@@ -1364,7 +1364,7 @@
     "None"
    ],
    "ans": 0,
-   "exp": "在 Python 中，直接以索引取單一字元越界會拋出 IndexError（例如 s[100]）。但是，字串「切片（Slicing）」對於超出字串長度的邊界是完全寬容的！它會自動在字串結尾停下。因此 s[2:100] 從索引 2('t') 取到最後，得到 'thon'。",
+   "exp": "在 Python 中，直接以索引取單一字元越界會拋出 IndexError（例如 s[100]）。但是，字串「切片（Slicing）」對於超出字串長度的邊界是完全寬容的。它會自動在字串結尾停下。因此 s[2:100] 從索引 2('t') 取到最後，得到 'thon'。",
    "verify": "output",
    "trace": [
     "s = 'Python'",
@@ -1385,7 +1385,7 @@
     "15 [1, 2]"
    ],
    "ans": 1,
-   "exp": "整數（int）是不可變物件（immutable），在函式內部的 num += 10 只是讓區域變數 num 指向新數值 15，外部的 a 不受任何影響，依然是 5。\n但串列（list）是可變物件（mutable），傳遞的是參照，lst.append(99) 會直接在原記憶體串列中加入 99！因此外部的 b 變成了 [1, 2, 99]。印出 5 [1, 2, 99]。",
+   "exp": "整數（int）是不可變物件（immutable），在函式內部的 num += 10 只是讓區域變數 num 指向新數值 15，外部的 a 不受任何影響，依然是 5。\n但串列（list）是可變物件（mutable），傳遞的是參照，lst.append(99) 會直接在原記憶體串列中加入 99。因此外部的 b 變成了 [1, 2, 99]。印出 5 [1, 2, 99]。",
    "verify": "output",
    "trace": [
     "a = 5 (不可變整數), b = [1, 2] (可變串列)",
@@ -1407,7 +1407,7 @@
     "2 7"
    ],
    "ans": 1,
-   "exp": "* 初始 x = 10, count = 0。\n* 迭代 1: x -= 3 變 7, count += 1 變 1, 7 != 4 繼續。\n* 迭代 2: x -= 3 變 4, count += 1 變 2, 4 == 4 成立，觸發 break！\n退出迴圈時，count = 2, x = 4。印出 2 4。",
+   "exp": "* 初始 x = 10, count = 0。\n* 迭代 1: x -= 3 變 7, count += 1 變 1, 7 != 4 繼續。\n* 迭代 2: x -= 3 變 4, count += 1 變 2, 4 == 4 成立，觸發 break\n退出迴圈時，count = 2, x = 4。印出 2 4。",
    "verify": "output",
    "trace": [
     "第 1 輪: x 變為 7, count = 1",
@@ -1429,7 +1429,7 @@
     "128"
    ],
    "ans": 1,
-   "exp": "Python 中的次方運算子 ** 具備「右結合性（right-associative）」！\n因此 2 ** 3 ** 2 實際上等同於 2 ** (3 ** 2) = 2 ** 9 = 512，而非 (2 ** 3) ** 2 = 64。",
+   "exp": "Python 中的次方運算子 ** 具備「右結合性（right-associative）」\n因此 2 ** 3 ** 2 實際上等同於 2 ** (3 ** 2) = 2 ** 9 = 512，而非 (2 ** 3) ** 2 = 64。",
    "verify": "output",
    "trace": [
     "依右結合律，先計算右側 3 ** 2 = 9",
@@ -1466,7 +1466,7 @@
     "s 變為 'C'"
    ],
    "ans": 1,
-   "exp": "在 Python 中，字串（str）與元組（tuple）都是「不可變物件（immutable）」。直接對字串索引進行賦值操作（s[0] = 'C'）會引發 TypeError: 'str' object does not support item assignment！若要替換開頭字母，應使用切片或 s = 'C' + s[1:]。",
+   "exp": "在 Python 中，字串（str）與元組（tuple）都是「不可變物件（immutable）」。直接對字串索引進行賦值操作（s[0] = 'C'）會引發 TypeError: 'str' object does not support item assignment。若要替換開頭字母，應使用切片或 s = 'C' + s[1:]。",
    "verify": "error",
    "trace": [
     "s = 'crawler' (不可變物件)",
@@ -1486,7 +1486,7 @@
     "4 8"
    ],
    "ans": 1,
-   "exp": "極度常考的 split() 細節：\n1. text.split() 不傳參數時，會將「任意連續的空白、換行、定位字元」整段視為單一分隔符，並自動去除前後空格，因此只切出 ['NTU', 'CSIER']，長度為 2；\n2. text.split(' ') 明確指定單一空格，相鄰的連續空格會切出空字串 ''，總共切出 9 個元素！故印出 2 9。",
+   "exp": "極度常考的 split() 細節：\n1. text.split() 不傳參數時，會將「任意連續的空白、換行、定位字元」整段視為單一分隔符，並自動去除前後空格，因此只切出 ['NTU', 'CSIER']，長度為 2；\n2. text.split(' ') 明確指定單一空格，相鄰的連續空格會切出空字串 ''，總共切出 9 個元素。故印出 2 9。",
    "verify": "output",
    "trace": [
     "text.split() 智能收攏空白 -> ['NTU', 'CSIER']，長度 2",
@@ -1748,7 +1748,7 @@
     "Falcon"
    ],
    "ans": 2,
-   "exp": "and 優先權高於 or。先算 'Eagle' and 42：因 'Eagle' 為真值，and 回傳第二個運算元 42。表達式簡化為 [] or 0 or 42 or 'Falcon'。由左至右，[] 與 0 均為假值，遇到 42 為真值，or 短路直接回傳 42！",
+   "exp": "and 優先權高於 or。先算 'Eagle' and 42：因 'Eagle' 為真值，and 回傳第二個運算元 42。表達式簡化為 [] or 0 or 42 or 'Falcon'。由左至右，[] 與 0 均為假值，遇到 42 為真值，or 短路直接回傳 42",
    "verify": "output",
    "trace": [
     "and 優先於 or：'Eagle' and 42 求值為 42",
@@ -2233,7 +2233,7 @@
     "0"
    ],
    "ans": 2,
-   "exp": "[[0] * 3] * 3 產生的是 3 個指向「同一個內部串列物件」的參照！當修改 grid[1][1] = 7 時，grid[0][1]、grid[1][1]、grid[2][1] 同步全部變成 7。加總為 7 + 7 + 7 = 21。",
+   "exp": "[[0] * 3] * 3 產生的是 3 個指向「同一個內部串列物件」的參照。當修改 grid[1][1] = 7 時，grid[0][1]、grid[1][1]、grid[2][1] 同步全部變成 7。加總為 7 + 7 + 7 = 21。",
    "verify": "output",
    "trace": [
     "以乘法建立 3 列，3 列皆參照同一記憶體串列 [0, 0, 0]",
@@ -2531,7 +2531,7 @@
     "[1, 3, 4]"
    ],
    "ans": 1,
-   "exp": "遍歷中刪除元素會導致內部索引位移：當第 1 個 2 在索引 1 被 remove 後，後續元素往前遞補，第 2 個 2 移至索引 1。下一輪迴圈檢查索引 2（數值為 3），導致第 2 個 2 被完美漏檢！最後移除 4，剩餘 [1, 2, 3]。",
+   "exp": "遍歷中刪除元素會導致內部索引位移：當第 1 個 2 在索引 1 被 remove 後，後續元素往前遞補，第 2 個 2 移至索引 1。下一輪迴圈檢查索引 2（數值為 3），導致第 2 個 2 被完美漏檢。最後移除 4，剩餘 [1, 2, 3]。",
    "verify": "output",
    "trace": [
     "迭代至索引 1 的 2，執行 remove(2)，串列變為 [1, 2, 3, 4]",
@@ -2753,7 +2753,7 @@
     "NameError"
    ],
    "ans": 2,
-   "exp": "count += 1 包含賦值語句 count = count + 1。Python 在編譯函式時檢測到賦值，將 count 標記為區域變數。執行時右側 count + 1 在賦值前嘗試讀取尚未初始化的區域變數，拋出 UnboundLocalError！",
+   "exp": "count += 1 包含賦值語句 count = count + 1。Python 在編譯函式時檢測到賦值，將 count 標記為區域變數。執行時右側 count + 1 在賦值前嘗試讀取尚未初始化的區域變數，拋出 UnboundLocalError",
    "verify": "output",
    "trace": [
     "全域 count = 50",
@@ -3184,7 +3184,7 @@
     "Windows 終端機內建只能使用 diff 指令，而 macOS 只能使用 fc 指令"
    ],
    "ans": 0,
-   "exp": "【Week 2 投影片核心考點 (Slide 23)】macOS/Linux 使用 `diff out.txt ans.txt`，Windows (`cmd`) 使用 `fc out.txt ans.txt`。當 `diff` 完全沒有印出任何訊息時，代表兩檔案一模一樣！若印出 `2c2` 與 `< 85`、`> 80`，代表第 2 行需修改（change），`<` 代表左邊檔案（`out.txt`）的內容，`>` 代表右邊目標檔案（`ans.txt`）的內容。",
+   "exp": "【Week 2 投影片核心考點 (Slide 23)】macOS/Linux 使用 `diff out.txt ans.txt`，Windows (`cmd`) 使用 `fc out.txt ans.txt`。當 `diff` 完全沒有印出任何訊息時，代表兩檔案一模一樣。若印出 `2c2` 與 `< 85`、`> 80`，代表第 2 行需修改（change），`<` 代表左邊檔案（`out.txt`）的內容，`>` 代表右邊目標檔案（`ans.txt`）的內容。",
    "verify": "none",
    "trace": [
     "執行 diff out.txt ans.txt 比對左側輸出檔與右側解答檔",
@@ -3475,7 +3475,7 @@
     "2 [1, 2, 99]"
    ],
    "ans": 3,
-   "exp": "copy.copy 進行淺拷貝：外層串列複製了一個全新容器，因此 clone.append([5, 6]) 只增加 clone 的長度，不影響 orig，len(orig) 仍為 2；然而內層的子串列 [1, 2] 依然指向同一個記憶體位址！因此 clone[0].append(99) 會直接修改到 orig[0]，使其變成 [1, 2, 99]。印出 2 [1, 2, 99]。",
+   "exp": "copy.copy 進行淺拷貝：外層串列複製了一個全新容器，因此 clone.append([5, 6]) 只增加 clone 的長度，不影響 orig，len(orig) 仍為 2；然而內層的子串列 [1, 2] 依然指向同一個記憶體位址。因此 clone[0].append(99) 會直接修改到 orig[0]，使其變成 [1, 2, 99]。印出 2 [1, 2, 99]。",
    "verify": "output",
    "trace": [
     "淺拷貝建立新外層串列，但內層子串列參照同一記憶體",
@@ -3560,7 +3560,7 @@
     "C"
    ],
    "ans": 3,
-   "exp": "在 if-elif-else 結構中，直譯器由上而下循序評估，只要「第一個條件成立」就會執行其區塊並立即跳出整組分支！因為 score = 85 >= 70 已經成立，因此 grade 被設定為 'C'，後續的 elif score >= 80 永遠不會被執行。印出 C。",
+   "exp": "在 if-elif-else 結構中，直譯器由上而下循序評估，只要「第一個條件成立」就會執行其區塊並立即跳出整組分支。因為 score = 85 >= 70 已經成立，因此 grade 被設定為 'C'，後續的 elif score >= 80 永遠不會被執行。印出 C。",
    "verify": "output",
    "trace": [
     "評估 score >= 70 成立 (85 >= 70 為 True)",
@@ -3680,15 +3680,15 @@
    "id": "ch5_b12",
    "topic": "func",
    "q": "執行下列包含預設參數與關鍵字引數的程式碼後，印出的字串為何？",
-   "code": "def greet(greeting, name=\"Agent\", punct=\"!\"):\n    return f\"{greeting}, {name}{punct}\"\n\nprint(greet(\"Hello\", punct=\".\"))",
+   "code": "def greet(greeting, name=\"Agent\", punct=\"~\"):\n    return f\"{greeting}, {name}{punct}\"\n\nprint(greet(\"Hello\", punct=\".\"))",
    "opts": [
-    "Hello, Agent!",
+    "Hello, Agent~",
     "Hello, Agent.",
     "Hello, punct=.",
     "TypeError"
    ],
    "ans": 1,
-   "exp": "呼叫 greet('Hello', punct='.') 時，'Hello' 作為第一個位置引數傳給 greeting；name 未指定故採用預設值 'Agent'；punct='.' 以關鍵字引數傳遞，覆寫原本的預設值 '!'。組合為 'Hello, Agent.' 並印出。",
+   "exp": "呼叫 greet('Hello', punct='.') 時，'Hello' 作為第一個位置引數傳給 greeting；name 未指定故採用預設值 'Agent'；punct='.' 以關鍵字引數傳遞，覆寫原本的預設值 '~'。組合為 'Hello, Agent.' 並印出。",
    "verify": "output",
    "trace": [
     "呼叫 greet: greeting='Hello', name='Agent'(預設), punct='.'",
@@ -4041,7 +4041,7 @@
     "info = {'id' : 101}"
    ],
    "ans": 0,
-   "exp": "【Week 2 投影片核心考點 (Slide 30)】投影片第 30 頁特別框出例外：雖然逗號 `,` 與一般冒號 `:` 的規則是「前面不空格、後面空一格」（例如 `[1, 2, 3]`、`{'id': 101}`），但**當冒號 `:` 用於串列或字串切片（Slicing）時屬於例外，冒號前後都不加空格**（應寫為 `data[1:5]`，寫成 `data[1: 5]` 違反 PEP 8）！",
+   "exp": "【Week 2 投影片核心考點 (Slide 30)】投影片第 30 頁特別框出例外：雖然逗號 `,` 與一般冒號 `:` 的規則是「前面不空格、後面空一格」（例如 `[1, 2, 3]`、`{'id': 101}`），但**當冒號 `:` 用於串列或字串切片（Slicing）時屬於例外，冒號前後都不加空格**（應寫為 `data[1:5]`，寫成 `data[1: 5]` 違反 PEP 8）",
    "verify": "none",
    "diff": 2
   },
@@ -4057,7 +4057,7 @@
     "4 4 4.0"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 模組單元核心考點】1. `math.ceil(4.1)` 為無條件進位（天花板函式），回傳整數 `5`；2. `math.floor(4.9)` 為無條件捨去（地板函式），回傳整數 `4`；3. **高頻陷阱**：`math.sqrt(16)` 開根號永遠回傳浮點數（`float`），即 `4.0` 而非整數 `4`！故輸出 `5 4 4.0`。",
+   "exp": "【NTU COOL 模組單元核心考點】1. `math.ceil(4.1)` 為無條件進位（天花板函式），回傳整數 `5`；2. `math.floor(4.9)` 為無條件捨去（地板函式），回傳整數 `4`；3. **高頻陷阱**：`math.sqrt(16)` 開根號永遠回傳浮點數（`float`），即 `4.0` 而非整數 `4`。故輸出 `5 4 4.0`。",
    "verify": "output",
    "trace": [
     "math.ceil(4.1) 向上取整數得 5",
@@ -4079,7 +4079,7 @@
     "org"
    ],
    "ans": 0,
-   "exp": "【114-1 考古題核心考點 (Q27 傳奇送分題彩蛋)】字串 `s = 'programming'` 各字元索引為：0:'p', 1:'r', 2:'o', 3:'g', 4:'r', 5:'a', 6:'m', 7:'m', 8:'i'。切片 `s[2:8:2]` 從索引 2 開始，每次步長 +2，取索引 2 ('o')、4 ('r')、6 ('m')，因為終止索引 8 不包含在內，所以正確答案為 `'orm'`！（考古題彩蛋：114-1 實戰考卷當年印成 ormg、rga、org、ram 四個選項，因漏印 `'orm'` 而成為全班送分題！）",
+   "exp": "【114-1 考古題核心考點 (Q27 傳奇送分題彩蛋)】字串 `s = 'programming'` 各字元索引為：0:'p', 1:'r', 2:'o', 3:'g', 4:'r', 5:'a', 6:'m', 7:'m', 8:'i'。切片 `s[2:8:2]` 從索引 2 開始，每次步長 +2，取索引 2 ('o')、4 ('r')、6 ('m')，因為終止索引 8 不包含在內，所以正確答案為 `'orm'`（考古題彩蛋：114-1 實戰考卷當年印成 ormg、rga、org、ram 四個選項，因漏印 `'orm'` 而成為全班送分題）",
    "verify": "output",
    "trace": [
     "s = 'programming'，索引 2='o', 4='r', 6='m', 8='i'(不含)",
@@ -4164,7 +4164,7 @@
     "True tuple dict"
    ],
    "ans": 0,
-   "exp": "【114-1 考古題核心考點 (Q54)】在 Python 中，`a = []` 與 `b = list()` 都是建立「空串列（empty list）」的合法方式，因此 `a == b` 為 `True`（114-1 考卷 Q54 選 `[]` 或 `list()` 皆給分）。**最大陷阱**：單獨寫 `c = {}` 建立的是「空字典（`dict`）」，而不是空集合（空集合必須寫 `set()`）！",
+   "exp": "【114-1 考古題核心考點 (Q54)】在 Python 中，`a = []` 與 `b = list()` 都是建立「空串列（empty list）」的合法方式，因此 `a == b` 為 `True`（114-1 考卷 Q54 選 `[]` 或 `list()` 皆給分）。**最大陷阱**：單獨寫 `c = {}` 建立的是「空字典（`dict`）」，而不是空集合（空集合必須寫 `set()`）",
    "verify": "output",
    "trace": [
     "a = [] 與 b = list() 皆建立空串列 []",
@@ -4228,7 +4228,7 @@
     "1 11 fox"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 檔案與容器核心考點】`readlines()` 會將檔案所有行讀取為一個串列（`list`），此處共有 3 行故 `len(lines)` 為 `3`。**高頻陷阱**：`lines[0]` 是 `'cat\\n'`，因為末尾包含一個換行字元 `'\\n'`（算 1 個字元），所以 `len('cat\\n')` 是 `4` 而不是 `3`！最後一行 `'fox'` 末尾沒有換行符，印出 `3 4 fox`。",
+   "exp": "【NTU COOL 檔案與容器核心考點】`readlines()` 會將檔案所有行讀取為一個串列（`list`），此處共有 3 行故 `len(lines)` 為 `3`。**高頻陷阱**：`lines[0]` 是 `'cat\\n'`，因為末尾包含一個換行字元 `'\\n'`（算 1 個字元），所以 `len('cat\\n')` 是 `4` 而不是 `3`。最後一行 `'fox'` 末尾沒有換行符，印出 `3 4 fox`。",
    "verify": "output",
    "trace": [
     "readlines() 回傳 ['cat\\n', 'dog\\n', 'fox']，串列長度為 3",
@@ -4248,7 +4248,7 @@
     "BC"
    ],
    "ans": 0,
-   "exp": "【114-1 考古題核心考點 (Q45)】這題是期中考極高頻陷阱！請注意第 7 行是獨立的 `if x > 8:` 而不是 `elif x > 8:`。當 `x = 10` 時，第一組 `if x > 5:` 成立，將 `'A'` 加入 `res`；接著程式繼續執行第二組獨立的 `if x > 8:`，同樣成立並將 `'C'` 加入 `res`，故最終印出 `AC`。",
+   "exp": "【114-1 考古題核心考點 (Q45)】這題是期中考極高頻陷阱。請注意第 7 行是獨立的 `if x > 8:` 而不是 `elif x > 8:`。當 `x = 10` 時，第一組 `if x > 5:` 成立，將 `'A'` 加入 `res`；接著程式繼續執行第二組獨立的 `if x > 8:`，同樣成立並將 `'C'` 加入 `res`，故最終印出 `AC`。",
    "verify": "output",
    "trace": [
     "第一組 if：x = 10 > 5 成立，res 變為 'A'",
@@ -4348,7 +4348,7 @@
     "NameError"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 模組單元核心考點】`from math import factorial as fact, gcd` 將階乘函式 `factorial` 匯入並取別名為 `fact`，同時直接匯入最大公因數函式 `gcd`。`fact(4)` 計算 `4! = 4 * 3 * 2 * 1 = 24`；`gcd(12, 18)` 計算 12 與 18 的最大公因數為 `6`，故印出 `24 6`。",
+   "exp": "【NTU COOL 模組單元核心考點】`from math import factorial as fact, gcd` 將階乘函式 `factorial` 匯入並取別名為 `fact`，同時直接匯入最大公因數函式 `gcd`。`fact(4)` 計算 `4 的階乘 = 4 * 3 * 2 * 1 = 24`；`gcd(12, 18)` 計算 12 與 18 的最大公因數為 `6`，故印出 `24 6`。",
    "verify": "output",
    "trace": [
     "匯入 math.factorial 並命名為 fact，匯入 math.gcd",
@@ -4368,7 +4368,7 @@
     "60 1"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 遞迴單元核心考點】計算呼叫次數時，**千萬別漏掉最後觸發 Base Case（空串列 `[]`）的那一次呼叫**！呼叫順序為：第 1 次 `rec_sum([10, 20, 30])` ➔ 第 2 次 `rec_sum([20, 30])` ➔ 第 3 次 `rec_sum([30])` ➔ 第 4 次 `rec_sum([])`（此時 `len(lst) == 0` 回傳 `0`）。因此總和為 `60`，`calls` 為 `4`。",
+   "exp": "【NTU COOL 遞迴單元核心考點】計算呼叫次數時，**千萬別漏掉最後觸發 Base Case（空串列 `[]`）的那一次呼叫**。呼叫順序為：第 1 次 `rec_sum([10, 20, 30])` ➔ 第 2 次 `rec_sum([20, 30])` ➔ 第 3 次 `rec_sum([30])` ➔ 第 4 次 `rec_sum([])`（此時 `len(lst) == 0` 回傳 `0`）。因此總和為 `60`，`calls` 為 `4`。",
    "verify": "output",
    "trace": [
     "依序呼叫 rec_sum([10,20,30]), [20,30], [30], [] 共 4 次",
@@ -4388,7 +4388,7 @@
     "2 4"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 遞迴單元核心考點】追蹤費氏數列遞迴樹 `f(3)`：\n1. 呼叫 `f(3)` (第1次) 展開為 `f(2) + f(1)`；\n2. 左分支呼叫 `f(2)` (第2次) 展開為 `f(1)` (第3次，回傳1) + `f(0)` (第4次，回傳0)，故 `f(2)` 得 `1`；\n3. 右分支呼叫 `f(1)` (第5次，回傳1)。\n最終回傳值為 `1 + 1 = 2`，總共呼叫了 `f` 函式 `5` 次！",
+   "exp": "【NTU COOL 遞迴單元核心考點】追蹤費氏數列遞迴樹 `f(3)`：\n1. 呼叫 `f(3)` (第1次) 展開為 `f(2) + f(1)`；\n2. 左分支呼叫 `f(2)` (第2次) 展開為 `f(1)` (第3次，回傳1) + `f(0)` (第4次，回傳0)，故 `f(2)` 得 `1`；\n3. 右分支呼叫 `f(1)` (第5次，回傳1)。\n最終回傳值為 `1 + 1 = 2`，總共呼叫了 `f` 函式 `5` 次",
    "verify": "output",
    "trace": [
     "f(3) 展開呼叫 f(2)[再呼叫 f(1), f(0)] 與 f(1)，共計 5 次呼叫",
@@ -4418,7 +4418,7 @@
   {
    "id": "ch6_b18",
    "topic": "tools",
-   "q": "【NTU COOL 模組單元考點】執行下列設定亂數種子與呼叫 random.randint(1, 1) 的程式碼後，輸出為何？（注意 randint 與 range 的右邊界差異！）",
+   "q": "【NTU COOL 模組單元考點】執行下列設定亂數種子與呼叫 random.randint(1, 1) 的程式碼後，輸出為何？（注意 randint 與 range 的右邊界差異）",
    "code": "import random\nval = random.randint(5, 5)\nr_len = len(range(5, 5))\nprint(val, r_len)",
    "opts": [
     "5 0",
@@ -4427,7 +4427,7 @@
     "None 0"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 模組單元核心考點】這是極常考的邊界比較陷阱！`range(start, stop)` 是「左閉右開 `[start, stop)`」（不包含 `stop`），所以 `range(5, 5)` 為空，長度為 `0`；但 **`random.randint(a, b)` 是「左閉右閉 `[a, b]`」（包含終點 `b`！）**，因此 `random.randint(5, 5)` 必定回傳 `5`。輸出為 `5 0`。",
+   "exp": "【NTU COOL 模組單元核心考點】這是極常考的邊界比較陷阱`range(start, stop)` 是「左閉右開 `[start, stop)`」（不包含 `stop`），所以 `range(5, 5)` 為空，長度為 `0`；但 **`random.randint(a, b)` 是「左閉右閉 `[a, b]`」（包含終點 `b`）**，因此 `random.randint(5, 5)` 必定回傳 `5`。輸出為 `5 0`。",
    "verify": "output",
    "trace": [
     "random.randint(5, 5) 包含上下界 [5, 5]，必定回傳 5",
@@ -4447,7 +4447,7 @@
     "10 []"
    ],
    "ans": 0,
-   "exp": "【NTU COOL 檔案單元核心考點】1. `f.read()` 會一次讀出整個檔案的所有字元成為單一字串 `'Line1\\nLine2\\n'`（共 6 + 6 = 12 個字元），且此時**檔案讀取游標（Cursor）已經停在檔案最末端（EOF）**！2. 緊接著再呼叫 `f.readlines()` 時，因為游標已在檔尾無剩餘內容可讀，故回傳空串列 `[]`！",
+   "exp": "【NTU COOL 檔案單元核心考點】1. `f.read()` 會一次讀出整個檔案的所有字元成為單一字串 `'Line1\\nLine2\\n'`（共 6 + 6 = 12 個字元），且此時**檔案讀取游標（Cursor）已經停在檔案最末端（EOF）**。2. 緊接著再呼叫 `f.readlines()` 時，因為游標已在檔尾無剩餘內容可讀，故回傳空串列 `[]`",
    "verify": "output",
    "trace": [
     "f.read() 讀完所有 12 個字元，檔案游標移至檔尾 (EOF)",
@@ -5060,15 +5060,15 @@
    "topic": "func",
    "diff": 3,
    "q": "執行下列傳入字串與串列的函式後，印出的 a、b、c 為何？",
-   "code": "def process(s, lst):\n    s += \"!\"\n    lst += [s]\n    lst = lst[:1]\n    lst.append(\"x\")\n    return s\n\na, b = \"hi\", [\"go\"]\nc = process(a, b)\nprint(a, b, c)",
+   "code": "def process(s, lst):\n    s += \"~\"\n    lst += [s]\n    lst = lst[:1]\n    lst.append(\"x\")\n    return s\n\na, b = \"hi\", [\"go\"]\nc = process(a, b)\nprint(a, b, c)",
    "opts": [
-    "hi! ['go', 'hi!'] hi!",
-    "hi ['go', 'x'] hi!",
-    "hi ['go', 'hi!'] hi!",
-    "hi ['go'] hi!"
+    "hi~ ['go', 'hi~'] hi~",
+    "hi ['go', 'x'] hi~",
+    "hi ['go', 'hi~'] hi~",
+    "hi ['go'] hi~"
    ],
    "ans": 2,
-   "exp": "字串不可變，s += \"!\" 只讓區域的 s 指向新字串，a 仍是 \"hi\"。串列的 += 原地擴充，b 變成 ['go', 'hi!']。lst = lst[:1] 讓 lst 改指向一個新的副本，之後的 append(\"x\") 跟 b 無關。",
+   "exp": "字串不可變，s += \"~\" 只讓區域的 s 指向新字串，a 仍是 \"hi\"。串列的 += 原地擴充，b 變成 ['go', 'hi~']。lst = lst[:1] 讓 lst 改指向一個新的副本，之後的 append(\"x\") 跟 b 無關。",
    "verify": "output",
    "mix": [
     "str",
@@ -5103,21 +5103,21 @@
     "自訂 end 可阻斷預設換行（如 end='' 或 end=' -> '），使下一次呼叫的 print() 接續在同一行輸出。",
     "連續多個 print() 呼叫時，只要前面的 print 設定了非換行的 end，後續所有 print 都會緊跟在同一行，直到遇見換行符號為止。"
    ],
-   "code": "# ✅ 正確寫法：精準控制分隔符號與同行延續輸出\nprint(\"Agent\", \"007\", \"Active\", sep=\"-\", end=\" >>> \")\nprint(\"Mission Start\")\n# 輸出：Agent-007-Active >>> Mission Start（全部在同一行）\n\n# ⚠️ 高頻地雷 1：誤以為 sep 會影響結尾，或忘記 end 預設自動換行\nprint(\"A\", \"B\", sep=\",\")\nprint(\"C\")\n# 陷阱輸出：\n# A,B （注意：已自動換行！）\n# C   （絕不是 A,B,C！）\n\n# ⚠️ 高頻地雷 2：連續同行輸出未在最後換行，干擾後續輸出\nfor i in range(3):\n    print(i, end=\" \")\nprint(\"Done\")\n# 陷阱輸出：0 1 2 Done（Done 會黏在同一行最後，而不是換行印出）",
-   "tip": "考前 10 秒錦囊：看見多個 print() 先抓有沒有 end=！沒有 end= 就是各自分行；有 end 才會把下一個 print 抓到同一行；括號內多個參數中間看 sep=。"
+   "code": "# ✅ 正確寫法：精準控制分隔符號與同行延續輸出\nprint(\"Agent\", \"007\", \"Active\", sep=\"-\", end=\" >>> \")\nprint(\"Mission Start\")\n# 輸出：Agent-007-Active >>> Mission Start（全部在同一行）\n\n# ⚠️ 高頻地雷 1：誤以為 sep 會影響結尾，或忘記 end 預設自動換行\nprint(\"A\", \"B\", sep=\",\")\nprint(\"C\")\n# 陷阱輸出：\n# A,B （注意：已自動換行）\n# C   （絕不是 A,B,C）\n\n# ⚠️ 高頻地雷 2：連續同行輸出未在最後換行，干擾後續輸出\nfor i in range(3):\n    print(i, end=\" \")\nprint(\"Done\")\n# 陷阱輸出：0 1 2 Done（Done 會黏在同一行最後，而不是換行印出）",
+   "tip": "考前 10 秒錦囊：看見多個 print() 先抓有沒有 end=。沒有 end= 就是各自分行；有 end 才會把下一個 print 抓到同一行；括號內多個參數中間看 sep=。"
   },
   {
    "id": "ch1_c2",
    "topic": "io",
    "title": "input() 永遠回傳字串本質與強制型態轉換陷阱 (int / float / str)",
    "points": [
-    "input() 無論使用者在鍵盤敲入整數、浮點數或符號，解譯器回傳的型態百分之百永遠是「字串 (str)」！",
+    "input() 無論使用者在鍵盤敲入整數、浮點數或符號，解譯器回傳的型態百分之百永遠是「字串 (str)」",
     "未轉型拼接陷阱：若字串未經 int() 或 float() 強制轉型直接進行 + 運算，會執行「字串串接」而非「數學相加」（例如 \"10\" + \"20\" 結果為 \"1020\" 而非 30）。",
-    "小數字串轉型致命地雷：包含小數點的字串（如 \"3.14\"）直接執行 int(\"3.14\") 會當場引發 ValueError！必須先經 float(\"3.14\") 再轉 int()。",
+    "小數字串轉型致命地雷：包含小數點的字串（如 \"3.14\"）直接執行 int(\"3.14\") 會當場引發 ValueError。必須先經 float(\"3.14\") 再轉 int()。",
     "字串與數值不可直接以 + 相加：\"Score: \" + 100 會直接拋出 TypeError，必須顯式轉為字串 str(100) 或使用 f-string。"
    ],
-   "code": "# ✅ 正確寫法：取得輸入後立即顯式轉型、處理浮點字串取整\nraw_a, raw_b = \"10\", \"20\"         # 模擬 input() 取得的文字\nnum_a, num_b = int(raw_a), int(raw_b)\nprint(num_a + num_b)              # 數學相加：30\n\ns = \"3.14\"\nval = int(float(s))               # 先轉 float 得到 3.14，再轉 int 截斷得到 3\n\n# ⚠️ 高頻地雷 1：忘記轉型直接相加（字串拼接陷阱）\nprint(raw_a + raw_b)              # 陷阱輸出：\"1020\"，不是 30！\n\n# ⚠️ 高頻地雷 2：帶小數點字串直接使用 int() 轉型（當場崩潰）\n# int(\"3.14\")                     # 💥 ValueError: invalid literal for int() with base 10: '3.14'\n\n# ⚠️ 高頻地雷 3：字串與數值直接用 + 號相加\n# print(\"Level: \" + 5)            # 💥 TypeError: can only concatenate str (not \"int\") to str\nprint(f\"Level: {5}\")              # ✅ 正確做法：使用 f-string 或 str(5)",
-   "tip": "考前 10 秒錦囊：input() 出來永遠是字串！\"10\" + \"20\" = \"1020\"；想把 \"3.14\" 變整數，不能直接 int(\"3.14\")，必須先 float 再 int：int(float(\"3.14\"))！"
+   "code": "# ✅ 正確寫法：取得輸入後立即顯式轉型、處理浮點字串取整\nraw_a, raw_b = \"10\", \"20\"         # 模擬 input() 取得的文字\nnum_a, num_b = int(raw_a), int(raw_b)\nprint(num_a + num_b)              # 數學相加：30\n\ns = \"3.14\"\nval = int(float(s))               # 先轉 float 得到 3.14，再轉 int 截斷得到 3\n\n# ⚠️ 高頻地雷 1：忘記轉型直接相加（字串拼接陷阱）\nprint(raw_a + raw_b)              # 陷阱輸出：\"1020\"，不是 30\n\n# ⚠️ 高頻地雷 2：帶小數點字串直接使用 int() 轉型（當場崩潰）\n# int(\"3.14\")                     # 💥 ValueError: invalid literal for int() with base 10: '3.14'\n\n# ⚠️ 高頻地雷 3：字串與數值直接用 + 號相加\n# print(\"Level: \" + 5)            # 💥 TypeError: can only concatenate str (not \"int\") to str\nprint(f\"Level: {5}\")              # ✅ 正確做法：使用 f-string 或 str(5)",
+   "tip": "考前 10 秒錦囊：input() 出來永遠是字串\"10\" + \"20\" = \"1020\"；想把 \"3.14\" 變整數，不能直接 int(\"3.14\")，必須先 float 再 int：int(float(\"3.14\"))"
   },
   {
    "id": "ch1_c3",
@@ -5125,26 +5125,26 @@
    "title": "整數除法 // 與取餘數 %：負數向下取整規則與數學公式",
    "points": [
     "浮點除法 / 的計算結果永遠是浮點數 (float)，即便能夠整除亦然（如 4 / 2 結果是 2.0，不是 2）。",
-    "整數除法 // (Floor Division) 嚴格採取「向下取整（向負無限大取整，即 math.floor）」，而非向 0 截斷！",
-    "負數整數除法震撼彈：正數 13 // 4 == 3，但負數 -13 // 4 == -4（因為 -3.25 往下掉到下一個更小的整數是 -4，絕對不是 -3！）。",
+    "整數除法 // (Floor Division) 嚴格採取「向下取整（向負無限大取整，即 math.floor）」，而非向 0 截斷",
+    "負數整數除法震撼彈：正數 13 // 4 == 3，但負數 -13 // 4 == -4（因為 -3.25 往下掉到下一個更小的整數是 -4，絕對不是 -3）。",
     "餘數運算 % 嚴格遵守 Python 數學公理：r = a - (a // b) * b。",
-    "只要除數 b > 0，餘數 r 保證必定大於等於 0！例如 -13 % 4 == 3（驗算：-13 - (-4)*4 = -13 - (-16) = 3）。"
+    "只要除數 b > 0，餘數 r 保證必定大於等於 0。例如 -13 % 4 == 3（驗算：-13 - (-4)*4 = -13 - (-16) = 3）。"
    ],
-   "code": "# ✅ 正確計算：正負數整數除法與餘數公理\nprint(13 // 4)                    # 3  (因為 3.25 向下取整為 3)\nprint(13 % 4)                     # 1  (13 - 3*4 = 1)\n\nprint(-13 // 4)                   # -4 (因為 -3.25 向負無限大取整為 -4！)\nprint(-13 % 4)                    # 3  (驗算：-13 - (-4)*4 = -13 + 16 = 3)\n\n# ⚠️ 高頻地雷 1：誤以為 // 是直接丟掉小數點（誤以為 -13 // 4 是 -3）\n# 正確記憶：正數往下走是靠近 0，負數往下走是遠離 0 變得更小！\nprint(-7 // 2)                    # -4 (不是 -3！)\nprint(-7 % 2)                     # 1  (不是 -1！因為 -7 - (-4)*2 = -7 + 8 = 1)\n\n# ⚠️ 高頻地雷 2：浮點除法 / 的型態陷阱\nresult = 6 / 3\nprint(type(result), result)       # <class 'float'> 2.0 (不是整數 2！)",
-   "tip": "考前 10 秒錦囊：負數整數除法一律「往左邊掉」！-13 // 4 算出來是 -3.25，往左邊掉就是 -4；餘數套公式 r = a - (a//b)*b，所以 -13 - (-4*4) = 3！"
+   "code": "# ✅ 正確計算：正負數整數除法與餘數公理\nprint(13 // 4)                    # 3  (因為 3.25 向下取整為 3)\nprint(13 % 4)                     # 1  (13 - 3*4 = 1)\n\nprint(-13 // 4)                   # -4 (因為 -3.25 向負無限大取整為 -4)\nprint(-13 % 4)                    # 3  (驗算：-13 - (-4)*4 = -13 + 16 = 3)\n\n# ⚠️ 高頻地雷 1：誤以為 // 是直接丟掉小數點（誤以為 -13 // 4 是 -3）\n# 正確記憶：正數往下走是靠近 0，負數往下走是遠離 0 變得更小\nprint(-7 // 2)                    # -4 (不是 -3)\nprint(-7 % 2)                     # 1  (不是 -1，因為 -7 - (-4)*2 = -7 + 8 = 1)\n\n# ⚠️ 高頻地雷 2：浮點除法 / 的型態陷阱\nresult = 6 / 3\nprint(type(result), result)       # <class 'float'> 2.0 (不是整數 2)",
+   "tip": "考前 10 秒錦囊：負數整數除法一律「往左邊掉」。-13 // 4 算出來是 -3.25，往左邊掉就是 -4；餘數套公式 r = a - (a//b)*b，所以 -13 - (-4*4) = 3"
   },
   {
    "id": "ch1_c4",
    "topic": "io",
    "title": "次方運算 ** 右結合律與運算子優先順序大解密",
    "points": [
-    "次方運算子 ** 是 Python 中少見具有「右結合律 (Right-associative)」的運算子！",
-    "右結合運算順序：2 ** 3 ** 2 由右至左計算，即 2 ** (3 ** 2) = 2 ** 9 = 512，絕對不是 (2 ** 3) ** 2 = 64！",
-    "負號與次方優先權陷阱：次方 ** 的優先級高於一元負號 -！因此 -3 ** 2 等於 -(3 ** 2) = -9；欲算負三的平方必須括號 (-3) ** 2 = 9。",
+    "次方運算子 ** 是 Python 中少見具有「右結合律 (Right-associative)」的運算子",
+    "右結合運算順序：2 ** 3 ** 2 由右至左計算，即 2 ** (3 ** 2) = 2 ** 9 = 512，絕對不是 (2 ** 3) ** 2 = 64",
+    "負號與次方優先權陷阱：次方 ** 的優先級高於一元負號 -。因此 -3 ** 2 等於 -(3 ** 2) = -9；欲算負三的平方必須括號 (-3) ** 2 = 9。",
     "運算子優先級梯隊：小括號 () > 次方 ** > 正負號 +x, -x > 乘除整除取餘 *, /, //, % > 加減 +, - > 比較運算 ==, !=, <, > > 邏輯 not > and > or。"
    ],
-   "code": "# ✅ 正確計算：次方右結合與括號優先級\nprint(2 ** 3 ** 2)                # 512 (等價於 2 ** (3 ** 2) = 2 ** 9 = 512)\nprint((2 ** 3) ** 2)              # 64  (有括號才先算左邊)\n\n# ✅ 一元負號與次方的優先順序對比\nprint(-2 ** 4)                    # -16 (等價於 -(2 ** 4) = -16，次方比負號優先！)\nprint((-2) ** 4)                  # 16  (括號包覆負號，四次方轉正數)\n\n# ⚠️ 高頻地雷 1：誤以為次方是由左向右計算（誤答 64）\n# ⚠️ 高頻地雷 2：混合運算子優先級錯亂\nx = 3 + 2 * 4 ** 2                # 4**2=16 -> 2*16=32 -> 3+32=35\nprint(x)                          # 35\n\n# ⚠️ 高頻地雷 3：邏輯運算子優先順序（not > and > or）\nprint(True or False and False)    # True (先算 False and False -> False，再算 True or False -> True)",
-   "tip": "考前 10 秒錦囊：2 ** 3 ** 2 先算右邊 3**2=9，再算 2**9=512！前面有負號沒括號 -3 ** 2 = -9！運算子順序：括號 > 次方 > 乘除 > 加減 > 比較 > not > and > or。"
+   "code": "# ✅ 正確計算：次方右結合與括號優先級\nprint(2 ** 3 ** 2)                # 512 (等價於 2 ** (3 ** 2) = 2 ** 9 = 512)\nprint((2 ** 3) ** 2)              # 64  (有括號才先算左邊)\n\n# ✅ 一元負號與次方的優先順序對比\nprint(-2 ** 4)                    # -16 (等價於 -(2 ** 4) = -16，次方比負號優先)\nprint((-2) ** 4)                  # 16  (括號包覆負號，四次方轉正數)\n\n# ⚠️ 高頻地雷 1：誤以為次方是由左向右計算（誤答 64）\n# ⚠️ 高頻地雷 2：混合運算子優先級錯亂\nx = 3 + 2 * 4 ** 2                # 4**2=16 -> 2*16=32 -> 3+32=35\nprint(x)                          # 35\n\n# ⚠️ 高頻地雷 3：邏輯運算子優先順序（not > and > or）\nprint(True or False and False)    # True (先算 False and False -> False，再算 True or False -> True)",
+   "tip": "考前 10 秒錦囊：2 ** 3 ** 2 先算右邊 3**2=9，再算 2**9=512。前面有負號沒括號 -3 ** 2 = -9。運算子順序：括號 > 次方 > 乘除 > 加減 > 比較 > not > and > or。"
   },
   {
    "id": "ch1_c5",
@@ -5152,20 +5152,20 @@
    "title": "bool() 真假值真諦 (Truthy vs Falsy) 與非空容器陷阱",
    "points": [
     "Python 中判定為 False 的假值（Falsy）只有極少數特定值：數值 0, 0.0, 0j、空字串 ''、空串列 []、空元組 ()、空字典 {}、空集合 set()、特殊值 None 與 False。",
-    "其餘一切值皆為 True（Truthy）！只要「非零」且「非空」，在布林環境下均判定為真。",
-    "經典假值文字陷阱：'False'、'0'、'None' 均為非空字串，bool() 結果通通是 True！",
-    "空白鍵陷阱：包含空格的字串 ' ' 長度為 1，bool(' ') 是 True！",
-    "非空假值容器陷阱：串列內裝著假值（如 [0]、[False]、[None]），因為長度大於 0，bool() 結果保證為 True！"
+    "其餘一切值皆為 True（Truthy）。只要「非零」且「非空」，在布林環境下均判定為真。",
+    "經典假值文字陷阱：'False'、'0'、'None' 均為非空字串，bool() 結果通通是 True",
+    "空白鍵陷阱：包含空格的字串 ' ' 長度為 1，bool(' ') 是 True",
+    "非空假值容器陷阱：串列內裝著假值（如 [0]、[False]、[None]），因為長度大於 0，bool() 結果保證為 True"
    ],
-   "code": "# ✅ 正確理解：Python 假值八大金剛 vs 非空真值\nprint(bool(0), bool(0.0), bool(\"\"), bool([]), bool(None))  # 全部是 False\n\n# ⚠️ 高頻地雷 1：字串文字外表是假，骨子裡是非空字串（通通是 True！）\nprint(bool(\"False\"))              # True  (長度為 5 的非空字串)\nprint(bool(\"0\"))                  # True  (長度為 1 的非空字串)\nprint(bool(\" \"))                  # True  (長度為 1 的空白字元字串，非空！)\n\n# ⚠️ 高頻地雷 2：容器肚子裡裝了 0 或 False，依然是非空容器\nprint(bool([0]))                  # True  (串列長度為 1，包含元素 0)\nprint(bool([False]))              # True  (串列非空)\nprint(bool([None]))               # True  (串列非空)\nprint(bool([[]]))                 # True  (外層串列非空，裡面裝了子串列)\n\n# ✅ Pythonic 條件判斷寫法：直接利用容器真假值\nitems = []\nif not items:\n    print(\"清單目前是空的\")       # 簡潔優雅，無需寫 if len(items) == 0:",
-   "tip": "考前 10 秒錦囊：背住假值八大金剛（0, 0.0, '', [], (), {}, None, False），其餘通通是 True！'False' 是 True、' ' 是 True、[0] 是 True，只要肚子裡有裝東西就是 True！"
+   "code": "# ✅ 正確理解：Python 假值八大金剛 vs 非空真值\nprint(bool(0), bool(0.0), bool(\"\"), bool([]), bool(None))  # 全部是 False\n\n# ⚠️ 高頻地雷 1：字串文字外表是假，骨子裡是非空字串（通通是 True）\nprint(bool(\"False\"))              # True  (長度為 5 的非空字串)\nprint(bool(\"0\"))                  # True  (長度為 1 的非空字串)\nprint(bool(\" \"))                  # True  (長度為 1 的空白字元字串，非空)\n\n# ⚠️ 高頻地雷 2：容器肚子裡裝了 0 或 False，依然是非空容器\nprint(bool([0]))                  # True  (串列長度為 1，包含元素 0)\nprint(bool([False]))              # True  (串列非空)\nprint(bool([None]))               # True  (串列非空)\nprint(bool([[]]))                 # True  (外層串列非空，裡面裝了子串列)\n\n# ✅ Pythonic 條件判斷寫法：直接利用容器真假值\nitems = []\nif not items:\n    print(\"清單目前是空的\")       # 簡潔優雅，無需寫 if len(items) == 0:",
+   "tip": "考前 10 秒錦囊：背住假值八大金剛（0, 0.0, '', [], (), {}, None, False），其餘通通是 True'False' 是 True、' ' 是 True、[0] 是 True，只要肚子裡有裝東西就是 True"
   },
   {
    "id": "ch1_c6",
    "topic": "io",
    "title": "短路邏輯 (and / or) 求值本質與 PEP 8 官方代碼風格規範",
    "points": [
-    "短路求值（Short-circuit Evaluation）核心：and 與 or 不一定回傳布林值，而是「直接回傳最後拍板定案的那個運算元物件本體」！",
+    "短路求值（Short-circuit Evaluation）核心：and 與 or 不一定回傳布林值，而是「直接回傳最後拍板定案的那個運算元物件本體」",
     "A and B：若 A 為假，結果必定為假，立即短路回傳 A；若 A 為真，必須看 B，故回傳 B。",
     "A or B：若 A 為真，結果必定為真，立即短路回傳 A；若 A 為假，必須看 B，故回傳 B。",
     "PEP 8 命名規範：變數與函式用 snake_case（全小寫+底線），常數用 UPPER_CASE，類別用 PascalCase；嚴禁以數字開頭、不可使用保留字（如 pass, def, class）、不可用減號 -。",
@@ -5179,41 +5179,41 @@
    "topic": "io",
    "title": "終端機 I/O 重導向 (<, >)、測資比對 (diff/fc) 與 PEP 8 切片例外",
    "points": [
-    "標準輸入重導向 `<`（Week 2 投影片 Slides 19–20）：在終端機執行 `python3 taxi.py < testcase.txt`（Windows cmd 為 `python taxi.py < testcase.txt`），會自動將 `testcase.txt` 的內容逐行餵給程式中的 `input()`，完全不需要修改 `.py` 原始碼！",
+    "標準輸入重導向 `<`（Week 2 投影片 Slides 19–20）：在終端機執行 `python3 taxi.py < testcase.txt`（Windows cmd 為 `python taxi.py < testcase.txt`），會自動將 `testcase.txt` 的內容逐行餵給程式中的 `input()`，完全不需要修改 `.py` 原始碼",
     "Windows PowerShell 陷阱（Slide 19）：Windows 預設開啟的 PowerShell 不支援 `<` 輸入重導向，必須在終端機先輸入 `cmd` 切換至 Command Prompt 才能使用 `<`。",
-    "標準輸出重導向 `>` 與覆寫陷阱（Slides 21–22）：執行 `python3 taxi.py < testcase.txt > out.txt` 會將 `print()` 的所有輸出寫入 `out.txt`，螢幕上不會印出任何內容；且若 `out.txt` 原本已存在，`>` 會直接覆蓋（Overwrite）舊檔內容！",
-    "命令列檔案比對 `diff` 與 `fc`（Slide 23）：macOS/Linux 使用 `diff out.txt ans.txt`，Windows (`cmd`) 使用 `fc out.txt ans.txt`。當 `diff` 完全沒有印出任何訊息時，代表兩檔案內容完全一致（通過測資）！若印出 `2c2` 與 `< 85`、`> 80`，代表第 2 行需修改（change），`<` 為左邊檔案（`out.txt`），`>` 為右邊檔案（`ans.txt`）。",
-    "PEP 8 切片冒號不空格例外與 Python 之禪（Slides 27–30）：逗號 `,` 與一般冒號 `:` 是「前不空格、後空一格」，但用於切片（Slicing）時冒號前後皆不加空格（如 `s[1:4]`、`nums[1:8:2]`，寫成 `s[1: 4]` 違反 PEP 8）！變數命名應具語意（避免縮寫成 `ccc`），且執行 `import this` 會印出 Tim Peters 的《The Zen of Python》。"
+    "標準輸出重導向 `>` 與覆寫陷阱（Slides 21–22）：執行 `python3 taxi.py < testcase.txt > out.txt` 會將 `print()` 的所有輸出寫入 `out.txt`，螢幕上不會印出任何內容；且若 `out.txt` 原本已存在，`>` 會直接覆蓋（Overwrite）舊檔內容",
+    "命令列檔案比對 `diff` 與 `fc`（Slide 23）：macOS/Linux 使用 `diff out.txt ans.txt`，Windows (`cmd`) 使用 `fc out.txt ans.txt`。當 `diff` 完全沒有印出任何訊息時，代表兩檔案內容完全一致（通過測資）。若印出 `2c2` 與 `< 85`、`> 80`，代表第 2 行需修改（change），`<` 為左邊檔案（`out.txt`），`>` 為右邊檔案（`ans.txt`）。",
+    "PEP 8 切片冒號不空格例外與 Python 之禪（Slides 27–30）：逗號 `,` 與一般冒號 `:` 是「前不空格、後空一格」，但用於切片（Slicing）時冒號前後皆不加空格（如 `s[1:4]`、`nums[1:8:2]`，寫成 `s[1: 4]` 違反 PEP 8）。變數命名應具語意（避免縮寫成 `ccc`），且執行 `import this` 會印出 Tim Peters 的《The Zen of Python》。"
    ],
-   "code": "# ✅ 終端機 I/O 重導向與測資比對流程 (Week 2 Slides 19-23)\n# 1. 在 macOS/Linux 終端機（或 Windows 先輸入 cmd 切換後）：\n#    $ python3 taxi.py < testcase.txt > out.txt\n#    (input() 自動讀取 testcase.txt；print() 直接覆寫入 out.txt，螢幕不顯示)\n#\n# 2. 比對程式輸出 out.txt 與標準答案 ans.txt：\n#    $ diff out.txt ans.txt       # (Windows cmd 使用: fc out.txt ans.txt)\n#    -> 若終端機「完全無任何輸出」，代表兩檔案 100% 相同！\n#    -> 若輸出：\n#       2c2\n#       < 85                      # '<' 代表左邊檔案 (out.txt) 第 2 行內容\n#       ---\n#       > 80                      # '>' 代表右邊檔案 (ans.txt) 第 2 行內容\n\n# ✅ PEP 8 切片冒號例外 vs 一般冒號/逗號 (Slide 30) & Python 之禪 (Slide 28)\nimport this                       # 印出 Tim Peters《The Zen of Python》設計哲學\nstudent_scores = [70, 80, 90, 100]  # ✅ 具清楚語意的 snake_case，逗號後空一格\ntop_slice = student_scores[1:3]   # ✅ 切片冒號「前後都不加空格」！\n\n# ⚠️ 高頻地雷：把切片冒號當成字典冒號加空格、或過度縮寫變數名\n# ❌ bad_slice = student_scores[1: 3]  (違反 Slide 30 PEP 8 切片例外！)\n# ❌ ccc = [70,80,90]                  (違反 Slide 27：過度縮寫 ccc 且逗號後未空格)",
-   "tip": "考前 10 秒錦囊：`<` 餵給 input、`>` 覆寫存檔螢幕不印、PowerShell 要先打 `cmd`；`diff` 沒訊息就是全對，`<` 左檔 `>` 右檔；PEP 8 切片冒號 `s[1:4]` 前後都不准加空格！"
+   "code": "# ✅ 終端機 I/O 重導向與測資比對流程 (Week 2 Slides 19-23)\n# 1. 在 macOS/Linux 終端機（或 Windows 先輸入 cmd 切換後）：\n#    $ python3 taxi.py < testcase.txt > out.txt\n#    (input() 自動讀取 testcase.txt；print() 直接覆寫入 out.txt，螢幕不顯示)\n#\n# 2. 比對程式輸出 out.txt 與標準答案 ans.txt：\n#    $ diff out.txt ans.txt       # (Windows cmd 使用: fc out.txt ans.txt)\n#    -> 若終端機「完全無任何輸出」，代表兩檔案 100% 相同\n#    -> 若輸出：\n#       2c2\n#       < 85                      # '<' 代表左邊檔案 (out.txt) 第 2 行內容\n#       ---\n#       > 80                      # '>' 代表右邊檔案 (ans.txt) 第 2 行內容\n\n# ✅ PEP 8 切片冒號例外 vs 一般冒號/逗號 (Slide 30) & Python 之禪 (Slide 28)\nimport this                       # 印出 Tim Peters《The Zen of Python》設計哲學\nstudent_scores = [70, 80, 90, 100]  # ✅ 具清楚語意的 snake_case，逗號後空一格\ntop_slice = student_scores[1:3]   # ✅ 切片冒號「前後都不加空格」\n\n# ⚠️ 高頻地雷：把切片冒號當成字典冒號加空格、或過度縮寫變數名\n# ❌ bad_slice = student_scores[1: 3]  (違反 Slide 30 PEP 8 切片例外)\n# ❌ ccc = [70,80,90]                  (違反 Slide 27：過度縮寫 ccc 且逗號後未空格)",
+   "tip": "考前 10 秒錦囊：`<` 餵給 input、`>` 覆寫存檔螢幕不印、PowerShell 要先打 `cmd`；`diff` 沒訊息就是全對，`<` 左檔 `>` 右檔；PEP 8 切片冒號 `s[1:4]` 前後都不准加空格"
   },
   {
    "id": "ch2_c1",
    "topic": "str",
    "title": "字串切片語法 [start:stop:step] 與負索引/負步長逆序",
    "points": [
-    "切片基本語法為 s[start:stop:step]，嚴格遵循「左閉右開」原則 [start, stop)：包含 start，但「絕不包含 stop」！",
+    "切片基本語法為 s[start:stop:step]，嚴格遵循「左閉右開」原則 [start, stop)：包含 start，但「絕不包含 stop」",
     "正索引從 0 開始（由左向右）；負索引從 -1 開始（-1 代表最後一個字元，由右向左）。",
     "步長 step 決定方向與間距：step > 0 向右前進；step < 0 向左倒退（逆向行走）。",
     "全字串反轉神技：s[::-1]。省略 start 與 stop 時，負步長會自動從字串最末端一路反轉走回最開頭。",
-    "方向衝突為空字串：若起點與步長方向衝突（如 s[1:5:-1] 或 s[5:1] 預設 step=+1），走不到目標，回傳空字串 \"\"，絕不報錯！"
+    "方向衝突為空字串：若起點與步長方向衝突（如 s[1:5:-1] 或 s[5:1] 預設 step=+1），走不到目標，回傳空字串 \"\"，絕不報錯"
    ],
-   "code": "s = \"PYTHON\"  # 索引:  0:P,  1:Y,  2:T,  3:H,  4:O,  5:N\n              # 負索: -6:P, -5:Y, -4:T, -3:H, -2:O, -1:N\n\n# ✅ 正確寫法：標準切片、負步長逆序與指定跨步\nprint(s[1:4])                     # \"YTH\" (含索引 1, 2, 3；不含 4)\nprint(s[::-1])                    # \"NOHTYP\" (經典全字串逆序反轉)\nprint(s[4:1:-1])                  # \"OHT\" (從索引 4 倒退走到 2；不含 1)\n\n# ⚠️ 高頻地雷 1：方向與步長背道而馳，回傳空字串 \"\"\nprint(s[1:4:-1])                  # 輸出 \"\"！start=1 在左，stop=4 在右，但 step=-1 要求往左走！\nprint(s[4:1])                     # 輸出 \"\"！預設 step=+1 往右走，但 stop=1 在 start=4 左邊！\n\n# ⚠️ 高頻地雷 2：負索引 stop 未算準導致少拿最後一個字元\nprint(s[-4:-1])                   # \"THO\" (只到 -2 的 'O'，不含 -1 的 'N'！)\n# 若想一路取到最後一個字元，stop 請務必「留空」：\nprint(s[-4:])                     # \"THON\"",
-   "tip": "考前 10 秒錦囊：切片先看 step！step 是負的從右往左倒著走，全反轉必背 s[::-1]；起點往步長方向走不到終點直接回傳空字串 \"\"。"
+   "code": "s = \"PYTHON\"  # 索引:  0:P,  1:Y,  2:T,  3:H,  4:O,  5:N\n              # 負索: -6:P, -5:Y, -4:T, -3:H, -2:O, -1:N\n\n# ✅ 正確寫法：標準切片、負步長逆序與指定跨步\nprint(s[1:4])                     # \"YTH\" (含索引 1, 2, 3；不含 4)\nprint(s[::-1])                    # \"NOHTYP\" (經典全字串逆序反轉)\nprint(s[4:1:-1])                  # \"OHT\" (從索引 4 倒退走到 2；不含 1)\n\n# ⚠️ 高頻地雷 1：方向與步長背道而馳，回傳空字串 \"\"\nprint(s[1:4:-1])                  # 輸出 \"\"，start=1 在左，stop=4 在右，但 step=-1 要求往左走\nprint(s[4:1])                     # 輸出 \"\"，預設 step=+1 往右走，但 stop=1 在 start=4 左邊\n\n# ⚠️ 高頻地雷 2：負索引 stop 未算準導致少拿最後一個字元\nprint(s[-4:-1])                   # \"THO\" (只到 -2 的 'O'，不含 -1 的 'N')\n# 若想一路取到最後一個字元，stop 請務必「留空」：\nprint(s[-4:])                     # \"THON\"",
+   "tip": "考前 10 秒錦囊：切片先看 step。step 是負的從右往左倒著走，全反轉必背 s[::-1]；起點往步長方向走不到終點直接回傳空字串 \"\"。"
   },
   {
    "id": "ch2_c2",
    "topic": "str",
    "title": "切片越界寬容性 (IndexError 防禦) 與邊界省略規則",
    "points": [
-    "單點索引與切片的致命差異：單點取值 s[i] 若索引超出合法範圍（i >= len(s) 或 i < -len(s)），立即拋出 IndexError: string index out of range！",
-    "切片對越界極致包容：切片 s[start:stop] 無論數字寫得多麼誇張（如 s[2:999] 或 s[-999:2]），永遠「絕不拋出 IndexError」，只會自動截取邊界內實際存在的字元！",
+    "單點索引與切片的致命差異：單點取值 s[i] 若索引超出合法範圍（i >= len(s) 或 i < -len(s)），立即拋出 IndexError: string index out of range",
+    "切片對越界極致包容：切片 s[start:stop] 無論數字寫得多麼誇張（如 s[2:999] 或 s[-999:2]），永遠「絕不拋出 IndexError」，只會自動截取邊界內實際存在的字元",
     "省略邊界之預設值：當 step 為正時，start 預設為 0，stop 預設為 len(s)；當 step 為負時，start 預設為 -1，stop 預設為最前端前面（包含第 0 個字元）。",
     "靈活邊界截取：在提取不確定長度的字串片段時，切片是絕不崩潰的最佳防禦工具。"
    ],
    "code": "s = \"AGENT\"                       # 長度為 5，合法索引為 0 ~ 4\n\n# ⚠️ 高頻地雷 1：單一索引越界（當場崩潰引發 IndexError）\n# char = s[10]                    # 💥 IndexError: string index out of range\n# char = s[-10]                   # 💥 IndexError: string index out of range\n\n# ✅ 正確寫法：利用切片的安全寬容性（絕不拋出 IndexError）\nprint(s[1:999])                   # \"GENT\" (超出長度的部分自動忽略)\nprint(s[-999:3])                  # \"AGE\"  (負邊界過大自動對齊至最開頭)\nprint(s[10:20])                   # \"\"     (完全在範圍外，安全回傳空字串)\n\n# ✅ 邊界留空的預設行為\nprint(s[:3])                      # \"AGE\"  (等同 s[0:3])\nprint(s[2:])                      # \"ENT\"  (等同 s[2:len(s)])",
-   "tip": "考前 10 秒錦囊：單點 s[99] 必爆 IndexError！切片 s[1:99] 安全下莊絕不報錯，有多少拿多少！"
+   "tip": "考前 10 秒錦囊：單點 s[99] 必爆 IndexError。切片 s[1:99] 安全下莊絕不報錯，有多少拿多少"
   },
   {
    "id": "ch2_c3",
@@ -5226,22 +5226,22 @@
     "大小寫差值規律：ord('a') - ord('A') == 32。小寫比大寫大 32（大寫轉小寫 +32，小寫轉大寫 -32）。",
     "數字字元求數值：字元 '7' 的 ord 是 55，要獲得數值 7 需寫 ord('7') - ord('0')（55 - 48 = 7）或 int('7')。"
    ],
-   "code": "# ✅ 正確寫法：凱薩密碼位移與大小寫 ASCII 位移運算\nchar = 'B'\nshifted = chr(ord(char) + 3)      # 'B'(66) + 3 = 69 -> 'E'\nprint(shifted)                    # \"E\"\n\n# 大寫轉小寫位移公式（+32）\nlower_c = chr(ord('G') + 32)      # 71 + 32 = 103 -> 'g'\nprint(lower_c)                    # \"g\"\n\n# ⚠️ 高頻地雷 1：ord() 只能接收單一字元，傳入字串直接崩潰\n# ord(\"SECRET\")                   # 💥 TypeError: ord() expected a character, but string of length 6 found\n\n# ⚠️ 高頻地雷 2：數字字元的 ord 不是該數值本身\ndigit_char = \"7\"\nprint(int(digit_char))            # 7 (真正數值 7)\nprint(ord(digit_char))            # 55 (ASCII 編碼 55，不是 7！)\nprint(ord(digit_char) - ord('0')) # 55 - 48 = 7 (利用位移差計算純數值)",
-   "tip": "考前 10 秒錦囊：背住三組數字：'0'->48、'A'->65、'a'->97！小寫比較胖比較重 (+32)；'A'+32='a'；數字字元 ord 減 48 才是真實數字。"
+   "code": "# ✅ 正確寫法：凱薩密碼位移與大小寫 ASCII 位移運算\nchar = 'B'\nshifted = chr(ord(char) + 3)      # 'B'(66) + 3 = 69 -> 'E'\nprint(shifted)                    # \"E\"\n\n# 大寫轉小寫位移公式（+32）\nlower_c = chr(ord('G') + 32)      # 71 + 32 = 103 -> 'g'\nprint(lower_c)                    # \"g\"\n\n# ⚠️ 高頻地雷 1：ord() 只能接收單一字元，傳入字串直接崩潰\n# ord(\"SECRET\")                   # 💥 TypeError: ord() expected a character, but string of length 6 found\n\n# ⚠️ 高頻地雷 2：數字字元的 ord 不是該數值本身\ndigit_char = \"7\"\nprint(int(digit_char))            # 7 (真正數值 7)\nprint(ord(digit_char))            # 55 (ASCII 編碼 55，不是 7)\nprint(ord(digit_char) - ord('0')) # 55 - 48 = 7 (利用位移差計算純數值)",
+   "tip": "考前 10 秒錦囊：背住三組數字：'0'->48、'A'->65、'a'->97。小寫比較胖比較重 (+32)；'A'+32='a'；數字字元 ord 減 48 才是真實數字。"
   },
   {
    "id": "ch2_c4",
    "topic": "str",
    "title": "字串不可變性 (Immutable) 與拼接改寫技巧",
    "points": [
-    "字串具有「不可變性（Immutable）」：字串一旦在記憶體中建立，其內部任何字元內容均無法被修改！",
-    "原地賦值報錯：嘗試寫 s[0] = 'X' 會當場引發 TypeError: 'str' object does not support item assignment！",
+    "字串具有「不可變性（Immutable）」：字串一旦在記憶體中建立，其內部任何字元內容均無法被修改",
+    "原地賦值報錯：嘗試寫 s[0] = 'X' 會當場引發 TypeError: 'str' object does not support item assignment",
     "字串方法不改原值：所有字串方法（如 replace(), strip(), upper()）都不會改變原字串，而是產生並回傳一個「全新字串」。",
     "重新賦值接收：若要改變字串，必須以新變數或原變數重新接收回傳值（s = s.replace(...)），否則改動會直接消失在虛空中。",
     "改寫字串字元的安全手段：使用切片拼接（new_s = s[:i] + 'X' + s[i+1:]）或轉為串列修改後 join。"
    ],
-   "code": "# ✅ 正確寫法：重新指派接收方法回傳的新字串\ntext = \"broken_code\"\ntext = text.replace(\"broken\", \"fixed\")\nprint(text)                       # \"fixed_code\"\n\n# 透過切片與拼接替換第 0 個字元\nword = \"Cat\"\nword = \"B\" + word[1:]             # 產生全新字串 \"Bat\"\nprint(word)                       # \"Bat\"\n\n# ⚠️ 高頻地雷 1：嘗試原地索引賦值修改字串（拋出 TypeError）\ntarget = \"Python\"\n# target[0] = \"J\"                 # 💥 TypeError: 'str' object does not support item assignment\n\n# ⚠️ 高頻地雷 2：呼叫方法卻未接收回傳值（原變數毫無改變）\nsecret = \"mission_failed\"\nsecret.replace(\"failed\", \"success\")  # 孤立呼叫，回傳值被遺棄\nprint(secret)                     # 陷阱！依然是 \"mission_failed\"！原字串毫髮無傷",
-   "tip": "考前 10 秒錦囊：字串是金剛不壞之身！s[0] = 'a' 絕對報錯 TypeError；看到 s.upper() 後面沒寫 s = 接住，s 就根本沒變！"
+   "code": "# ✅ 正確寫法：重新指派接收方法回傳的新字串\ntext = \"broken_code\"\ntext = text.replace(\"broken\", \"fixed\")\nprint(text)                       # \"fixed_code\"\n\n# 透過切片與拼接替換第 0 個字元\nword = \"Cat\"\nword = \"B\" + word[1:]             # 產生全新字串 \"Bat\"\nprint(word)                       # \"Bat\"\n\n# ⚠️ 高頻地雷 1：嘗試原地索引賦值修改字串（拋出 TypeError）\ntarget = \"Python\"\n# target[0] = \"J\"                 # 💥 TypeError: 'str' object does not support item assignment\n\n# ⚠️ 高頻地雷 2：呼叫方法卻未接收回傳值（原變數毫無改變）\nsecret = \"mission_failed\"\nsecret.replace(\"failed\", \"success\")  # 孤立呼叫，回傳值被遺棄\nprint(secret)                     # 陷阱，依然是 \"mission_failed\"，原字串毫髮無傷",
+   "tip": "考前 10 秒錦囊：字串是金剛不壞之身。s[0] = 'a' 絕對報錯 TypeError；看到 s.upper() 後面沒寫 s = 接住，s 就根本沒變"
   },
   {
    "id": "ch2_c5",
@@ -5249,13 +5249,13 @@
    "title": "核心字串方法全面剖析：strip, split, join, replace, count, find vs index",
    "points": [
     "strip(chars)：移除頭尾空白字元（或指定字元集），中間的空格不受影響；lstrip() 只除左側，rstrip() 只除右側。",
-    "split(sep) vs split()：不傳參數時，連續多個空白（空格、\\t、\\n）會被自動壓縮合併為單一分隔符，且自動移除頭尾空白！傳入 sep=' ' 則嚴格按單一空格切，可能產出空字串 \"\"。",
+    "split(sep) vs split()：不傳參數時，連續多個空白（空格、\\t、\\n）會被自動壓縮合併為單一分隔符，且自動移除頭尾空白。傳入 sep=' ' 則嚴格按單一空格切，可能產出空字串 \"\"。",
     "sep.join(list_of_strs)：由「連接字串」呼叫，且串列內元素「必須全部是字串」，若含有整數會直接拋出 TypeError。",
     "count(sub)：計算子字串出現次數（非重疊計算）。",
-    "查找大對決 find() vs index()：find() 找不到時「回傳 -1」（安全不報錯）；index() 找不到時「當場拋出 ValueError 崩潰」！"
+    "查找大對決 find() vs index()：find() 找不到時「回傳 -1」（安全不報錯）；index() 找不到時「當場拋出 ValueError 崩潰」"
    ],
-   "code": "# ✅ 正確寫法：字串方法清洗、安全查詢與拼接\nraw_csv = \"  alpha, bravo, charlie \n\"\ncleaned = [item.strip() for item in raw_csv.split(\",\")]\nprint(cleaned)                    # ['alpha', 'bravo', 'charlie']\njoined = \" - \".join(cleaned)\nprint(joined)                     # \"alpha - bravo - charlie\"\n\n# ✅ find vs index 找不到目標時的反應對比\nmsg = \"TopSecret\"\nprint(msg.find(\"Public\"))         # -1 (安全回傳 -1，不報錯)\n# print(msg.index(\"Public\"))      # 💥 ValueError: substring not found\n\n# ⚠️ 高頻地雷 1：join 呼叫主客顛倒\ntokens = [\"a\", \"b\", \"c\"]\n# tokens.join(\"-\")                # 💥 AttributeError: 'list' object has no attribute 'join'\n# 記住：是 \"連接符\".join(串列)！\n\n# ⚠️ 高頻地雷 2：join 串列中含有整數\nnums = [1, 2, 3]\n# \"-\".join(nums)                  # 💥 TypeError: sequence item 0: expected str instance, int found\nsafe_str = \"-\".join(str(n) for n in nums)  # ✅ 正確：先轉字串",
-   "tip": "考前 10 秒錦囊：找不到子字串時：find() 佛心回傳 -1，index() 暴怒噴 ValueError！join 記住「膠水.join(字串串列)」，裡面有數字必爆 TypeError！"
+   "code": "# ✅ 正確寫法：字串方法清洗、安全查詢與拼接\nraw_csv = \"  alpha, bravo, charlie \n\"\ncleaned = [item.strip() for item in raw_csv.split(\",\")]\nprint(cleaned)                    # ['alpha', 'bravo', 'charlie']\njoined = \" - \".join(cleaned)\nprint(joined)                     # \"alpha - bravo - charlie\"\n\n# ✅ find vs index 找不到目標時的反應對比\nmsg = \"TopSecret\"\nprint(msg.find(\"Public\"))         # -1 (安全回傳 -1，不報錯)\n# print(msg.index(\"Public\"))      # 💥 ValueError: substring not found\n\n# ⚠️ 高頻地雷 1：join 呼叫主客顛倒\ntokens = [\"a\", \"b\", \"c\"]\n# tokens.join(\"-\")                # 💥 AttributeError: 'list' object has no attribute 'join'\n# 記住：是 \"連接符\".join(串列)\n\n# ⚠️ 高頻地雷 2：join 串列中含有整數\nnums = [1, 2, 3]\n# \"-\".join(nums)                  # 💥 TypeError: sequence item 0: expected str instance, int found\nsafe_str = \"-\".join(str(n) for n in nums)  # ✅ 正確：先轉字串",
+   "tip": "考前 10 秒錦囊：找不到子字串時：find() 佛心回傳 -1，index() 暴怒噴 ValueError。join 記住「膠水.join(字串串列)」，裡面有數字必爆 TypeError"
   },
   {
    "id": "ch2_c6",
@@ -5269,7 +5269,7 @@
     "格式千分位逗號：{1000000:,} 會輸出 \"1,000,000\"。"
    ],
    "code": "name = \"Agent 007\"\nscore = 98.456\ncode_id = 9\n\n# ✅ 正確寫法：小數點、前導補零與靠右對齊\nprint(f\"Agent: {name.upper()}\")               # 運算表達式：\"Agent: AGENT 007\"\nprint(f\"Score: {score:.2f}\")                  # 取小數後兩位：\"Score: 98.46\"\nprint(f\"ID: {code_id:04d}\")                   # 四位數補零：\"ID: 0009\"\nprint(f\"Align: [{code_id:>5}]\")               # 靠右對齊五格：\"Align: [    9]\"\nprint(f\"Amount: ${1234567:,}\")                # 千分位逗號：\"Amount: $1,234,567\"\n\n# ⚠️ 高頻地雷 1：忘記在引號前加上前綴 f\nprint(\"Score: {score:.2f}\")                   # 輸出原文：\"Score: {score:.2f}\"\n\n# ⚠️ 高頻地雷 2：對浮點數誤用整數格式代碼 d\n# print(f\"{3.14:02d}\")                        # 💥 ValueError: Unknown format code 'd' for object of type 'float'\n# 正確：浮點數應使用 f，如 {3.14:05.2f}",
-   "tip": "考前 10 秒錦囊：:.2f 取兩位小數，:02d 補零成兩位數；> 箭頭朝右就是靠右對齊，< 箭頭朝左就是靠左對齊！字串前一定要記得寫 f。"
+   "tip": "考前 10 秒錦囊：:.2f 取兩位小數，:02d 補零成兩位數；> 箭頭朝右就是靠右對齊，< 箭頭朝左就是靠左對齊。字串前一定要記得寫 f。"
   },
   {
    "id": "ch3_c1",
@@ -5277,12 +5277,12 @@
    "title": "變數別名參照 (b = a) 的記憶體連體嬰陷阱",
    "points": [
     "Python 的變數不是資料儲存盒子，而是貼在記憶體物件上的「便利貼標籤（Reference）」。",
-    "別名賦值 b = a：並沒有建立任何新串列，而是讓標籤 b 指向與 a 完全相同的同一個記憶體位址！",
-    "同生共死連體嬰：透過 b.append() 或 b[0] = 99 修改串列內容時，a 也會同步被修改！",
+    "別名賦值 b = a：並沒有建立任何新串列，而是讓標籤 b 指向與 a 完全相同的同一個記憶體位址",
+    "同生共死連體嬰：透過 b.append() 或 b[0] = 99 修改串列內容時，a 也會同步被修改",
     "id() 與 is 檢驗：id(a) == id(b) 為 True，a is b 亦為 True，證明兩者本質上就是同一個物件實體。"
    ],
-   "code": "# ✅ 正確理解：別名參照的記憶體共享機制\na = [10, 20, 30]\nb = a                             # 僅複製參照標籤，指向同一個串列！\nb.append(40)\nprint(a)                          # 陷阱輸出：[10, 20, 30, 40]（a 同步被修改！）\nprint(a is b)                     # True (記憶體位址完全同一處)\n\n# ⚠️ 高頻地雷 1：以為 b = a 是獨立複製（考古題失分之冠！）\norig = [\"Alpha\", \"Bravo\"]\nalias = orig\nalias[0] = \"ZULU\"\nprint(orig[0])                    # 輸出：\"ZULU\"！（不是原本的 \"Alpha\"！）\n\n# ⚠️ 高頻地雷 2：函式傳入串列參數時的原地修改副作用\ndef modify_list(lst):\n    lst.append(999)               # 原地修改外部串列！\n\ndata = [1, 2]\nmodify_list(data)\nprint(data)                       # [1, 2, 999]（外部串列被污染改變！）",
-   "tip": "考前 10 秒錦囊：看見 b = a，那就是「同一支手機辦了兩個門號」！改 b 等於改 a，a is b 一定是 True！"
+   "code": "# ✅ 正確理解：別名參照的記憶體共享機制\na = [10, 20, 30]\nb = a                             # 僅複製參照標籤，指向同一個串列\nb.append(40)\nprint(a)                          # 陷阱輸出：[10, 20, 30, 40]（a 同步被修改）\nprint(a is b)                     # True (記憶體位址完全同一處)\n\n# ⚠️ 高頻地雷 1：以為 b = a 是獨立複製（考古題失分之冠）\norig = [\"Alpha\", \"Bravo\"]\nalias = orig\nalias[0] = \"ZULU\"\nprint(orig[0])                    # 輸出：\"ZULU\"（不是原本的 \"Alpha\"）\n\n# ⚠️ 高頻地雷 2：函式傳入串列參數時的原地修改副作用\ndef modify_list(lst):\n    lst.append(999)               # 原地修改外部串列\n\ndata = [1, 2]\nmodify_list(data)\nprint(data)                       # [1, 2, 999]（外部串列被污染改變）",
+   "tip": "考前 10 秒錦囊：看見 b = a，那就是「同一支手機辦了兩個門號」。改 b 等於改 a，a is b 一定是 True"
   },
   {
    "id": "ch3_c2",
@@ -5291,37 +5291,37 @@
    "points": [
     "淺拷貝（Shallow Copy）建立方法：b = a[:]、b = a.copy()、b = list(a)。",
     "外層獨立新容器：淺拷貝會在記憶體中開闢一個全新的串列物件，並將原串列中的元素參照複製過來。",
-    "獨立性表現：修改 b 的外層元素（如 b[0] = 99）或增刪 b 的元素（如 b.append(100)），原串列 a 毫髮無傷！",
+    "獨立性表現：修改 b 的外層元素（如 b[0] = 99）或增刪 b 的元素（如 b.append(100)），原串列 a 毫髮無傷",
     "位址驗證：a == b 為 True（內容相同），但 a is b 為 False（位址不同，id(a) != id(b)）。"
    ],
-   "code": "# ✅ 正確寫法：使用 a[:] 或 a.copy() 獲得外層獨立副本\noriginal = [1, 2, 3]\nclone = original[:]               # 淺拷貝：開闢全新記憶體位址\nclone[0] = 99\nclone.append(100)\n\nprint(original)                   # [1, 2, 3] (原串列安然無恙！)\nprint(clone)                      # [99, 2, 3, 100]\nprint(original == clone)          # False (內容已不同)\nprint(original is clone)          # False (位址本來就不同)\n\n# ⚠️ 高頻地雷：拷貝語法誤寫為等號\n# safe_copy = original            # ❌ 依然是別名！\nsafe_copy = list(original)        # ✅ 正確淺拷貝方法之一",
-   "tip": "考前 10 秒錦囊：一維串列想獨立複製，立刻寫 b = a[:] 或 b = a.copy()！此時 a is b 是 False，改動 b 的外層絕不傷及 a。"
+   "code": "# ✅ 正確寫法：使用 a[:] 或 a.copy() 獲得外層獨立副本\noriginal = [1, 2, 3]\nclone = original[:]               # 淺拷貝：開闢全新記憶體位址\nclone[0] = 99\nclone.append(100)\n\nprint(original)                   # [1, 2, 3] (原串列安然無恙)\nprint(clone)                      # [99, 2, 3, 100]\nprint(original == clone)          # False (內容已不同)\nprint(original is clone)          # False (位址本來就不同)\n\n# ⚠️ 高頻地雷：拷貝語法誤寫為等號\n# safe_copy = original            # ❌ 依然是別名\nsafe_copy = list(original)        # ✅ 正確淺拷貝方法之一",
+   "tip": "考前 10 秒錦囊：一維串列想獨立複製，立刻寫 b = a[:] 或 b = a.copy()。此時 a is b 是 False，改動 b 的外層絕不傷及 a。"
   },
   {
    "id": "ch3_c3",
    "topic": "list",
    "title": "二維巢狀串列淺拷貝盲區與 deepcopy() 深度拷貝救援",
    "points": [
-    "淺拷貝的極限：b = a[:] 只複製了「最外層的容器」，容器裡面裝的子串列位址「依然被複製過來繼續共用」！",
-    "巢狀子串列連動地雷：若 a = [[1, 2], [3, 4]]，執行 b = a[:] 後修改 b[0][0] = 99，a[0][0] 也會變成 99！",
+    "淺拷貝的極限：b = a[:] 只複製了「最外層的容器」，容器裡面裝的子串列位址「依然被複製過來繼續共用」",
+    "巢狀子串列連動地雷：若 a = [[1, 2], [3, 4]]，執行 b = a[:] 後修改 b[0][0] = 99，a[0][0] 也會變成 99",
     "深度拷貝 copy.deepcopy()：遞迴向下複製每一層所有巢狀容器，完全切斷所有層級的記憶體關聯，真正實現 100% 絕對隔離。",
-    "乘法複製二維串列大浩劫：matrix = [[0] * 3] * 3 是將「同一個內層串列複製 3 次別名」！改一列會三列全改；正確初始化必須用推導式 [[0] * 3 for _ in range(3)]。"
+    "乘法複製二維串列大浩劫：matrix = [[0] * 3] * 3 是將「同一個內層串列複製 3 次別名」。改一列會三列全改；正確初始化必須用推導式 [[0] * 3 for _ in range(3)]。"
    ],
-   "code": "import copy\n\n# ⚠️ 高頻地雷 1：二維巢狀串列的淺拷貝盲區\nnested = [[1, 2], [3, 4]]\nshallow = nested[:]               # 僅拷貝外層！內層 [1, 2] 仍共用位址\nshallow[0][0] = 888\nprint(nested[0][0])               # 💥 輸出 888！（原串列內層跟著被修改！）\n\n# ✅ 正確解法：使用 copy.deepcopy() 實現徹底隔離\ndeep = copy.deepcopy(nested)\ndeep[0][0] = 777\nprint(nested[0][0])               # 888 (不受 deep 影響)\nprint(deep[0][0])                 # 777 (完全獨立)\n\n# ⚠️ 高頻地雷 2：乘法複製二維矩陣的大浩劫\nbroken_mat = [[0] * 3] * 3        # 致命！三列全部是同一個內層串列的別名\nbroken_mat[0][0] = 99\nprint(broken_mat)                 # 💥 [[99, 0, 0], [99, 0, 0], [99, 0, 0]]（三列全變 99！）\n\n# ✅ 正確矩陣初始化寫法：使用列表推導式\nsafe_mat = [[0] * 3 for _ in range(3)]\nsafe_mat[0][0] = 99\nprint(safe_mat)                   # [[99, 0, 0], [0, 0, 0], [0, 0, 0]]（僅首列改變）",
-   "tip": "考前 10 秒錦囊：看見二維串列 a = [[...]] 配 a[:]，內層還是會連通！改 a[0][0] 還是會害慘別人！看見 [[0]*3]*3 一律視為「改一格、三列全變」的超級陷阱！"
+   "code": "import copy\n\n# ⚠️ 高頻地雷 1：二維巢狀串列的淺拷貝盲區\nnested = [[1, 2], [3, 4]]\nshallow = nested[:]               # 僅拷貝外層，內層 [1, 2] 仍共用位址\nshallow[0][0] = 888\nprint(nested[0][0])               # 💥 輸出 888（原串列內層跟著被修改）\n\n# ✅ 正確解法：使用 copy.deepcopy() 實現徹底隔離\ndeep = copy.deepcopy(nested)\ndeep[0][0] = 777\nprint(nested[0][0])               # 888 (不受 deep 影響)\nprint(deep[0][0])                 # 777 (完全獨立)\n\n# ⚠️ 高頻地雷 2：乘法複製二維矩陣的大浩劫\nbroken_mat = [[0] * 3] * 3        # 致命，三列全部是同一個內層串列的別名\nbroken_mat[0][0] = 99\nprint(broken_mat)                 # 💥 [[99, 0, 0], [99, 0, 0], [99, 0, 0]]（三列全變 99）\n\n# ✅ 正確矩陣初始化寫法：使用列表推導式\nsafe_mat = [[0] * 3 for _ in range(3)]\nsafe_mat[0][0] = 99\nprint(safe_mat)                   # [[99, 0, 0], [0, 0, 0], [0, 0, 0]]（僅首列改變）",
+   "tip": "考前 10 秒錦囊：看見二維串列 a = [[...]] 配 a[:]，內層還是會連通。改 a[0][0] 還是會害慘別人。看見 [[0]*3]*3 一律視為「改一格、三列全變」的超級陷阱"
   },
   {
    "id": "ch3_c4",
    "topic": "list",
-   "title": "原地排序 list.sort() (回傳 None!) vs 內建 sorted() (傳回新串列)",
+   "title": "原地排序 list.sort() (回傳 None) vs 內建 sorted() (傳回新串列)",
    "points": [
-    "list.sort() 是「原地排序（In-place）」：直接在原串列的記憶體上重新排列，其回傳值「永遠是 None」！",
-    "致命摧毀大錯：若寫 a = a.sort()，變數 a 會瞬間被賦值為 None，原本的所有資料當場被清空蒸發！",
+    "list.sort() 是「原地排序（In-place）」：直接在原串列的記憶體上重新排列，其回傳值「永遠是 None」",
+    "致命摧毀大錯：若寫 a = a.sort()，變數 a 會瞬間被賦值為 None，原本的所有資料當場被清空蒸發",
     "sorted(iterable) 是全域內建函式：原串列完全不變，而是產生並回傳一個全新的已排序串列。",
     "常用參數：reverse=True 進行由大到小降序排列；key=abs 或 key=lambda x: ... 自訂排序基準。"
    ],
-   "code": "# ✅ 正確寫法 1：使用 list.sort() 原地修改（絕不接收回傳值！）\nnums = [5, 2, 8, 1]\nnums.sort()                       # 原地排序，不能寫 a = a.sort()\nprint(nums)                       # [1, 2, 5, 8]\n\n# ✅ 正確寫法 2：使用 sorted() 保留原始資料並傳回新串列\nraw_data = [5, 2, 8, 1]\nnew_data = sorted(raw_data, reverse=True)\nprint(raw_data)                   # [5, 2, 8, 1] (原串列毫髮無損)\nprint(new_data)                   # [8, 5, 2, 1] (全新排序串列)\n\n# ⚠️ 考古最高頻致命地雷：將 a.sort() 的回傳值重新指派\ntarget = [3, 1, 2]\ntarget = target.sort()            # 💥 致命失分！\nprint(target)                     # 陷阱輸出：None！（原本的串列消失，變數變成 None！）",
-   "tip": "考前 10 秒錦囊：list.sort() 回傳 None！看到 x = a.sort()，x 100% 是 None！想要排序後的新串列，一定要找 sorted(a)。"
+   "code": "# ✅ 正確寫法 1：使用 list.sort() 原地修改（絕不接收回傳值）\nnums = [5, 2, 8, 1]\nnums.sort()                       # 原地排序，不能寫 a = a.sort()\nprint(nums)                       # [1, 2, 5, 8]\n\n# ✅ 正確寫法 2：使用 sorted() 保留原始資料並傳回新串列\nraw_data = [5, 2, 8, 1]\nnew_data = sorted(raw_data, reverse=True)\nprint(raw_data)                   # [5, 2, 8, 1] (原串列毫髮無損)\nprint(new_data)                   # [8, 5, 2, 1] (全新排序串列)\n\n# ⚠️ 考古最高頻致命地雷：將 a.sort() 的回傳值重新指派\ntarget = [3, 1, 2]\ntarget = target.sort()            # 💥 致命失分\nprint(target)                     # 陷阱輸出：None（原本的串列消失，變數變成 None）",
+   "tip": "考前 10 秒錦囊：list.sort() 回傳 None。看到 x = a.sort()，x 100% 是 None。想要排序後的新串列，一定要找 sorted(a)。"
   },
   {
    "id": "ch3_c5",
@@ -5331,37 +5331,37 @@
     "append(x)：把 x 整包「當作單一元素」塞到串列最末尾。若 x 是串列，長度只會 +1（形成巢狀結構）。",
     "extend(iterable)：把 iterable 中的元素逐一「拆開倒進去」串列末尾，長度會增加 len(iterable)。",
     "insert(idx, x)：在指定索引前插入元素；若 idx 超過串列長度，直接塞在最末尾（不報錯）。",
-    "pop(idx)：取出指定索引的元素，並「回傳該元素」！預設 idx=-1（取出最後一個）。",
-    "remove(val)：從左到右尋找並刪除「第一個匹配的值」，回傳值為 None；若該值不存在會「當場拋出 ValueError 崩潰」！"
+    "pop(idx)：取出指定索引的元素，並「回傳該元素」。預設 idx=-1（取出最後一個）。",
+    "remove(val)：從左到右尋找並刪除「第一個匹配的值」，回傳值為 None；若該值不存在會「當場拋出 ValueError 崩潰」"
    ],
-   "code": "# ✅ append vs extend 差異對照\na = [1, 2]\na.append([3, 4])\nprint(a)                          # [1, 2, [3, 4]] (長度為 3，包成一個子串列)\n\nb = [1, 2]\nb.extend([3, 4])\nprint(b)                          # [1, 2, 3, 4] (長度為 4，逐一展開加入)\n\n# ✅ pop vs remove 差異對照\nstack = [\"Alpha\", \"Bravo\", \"Charlie\"]\npopped = stack.pop(1)             # 移出索引 1 的 \"Bravo\"，並將其回傳\nprint(popped)                     # \"Bravo\" (有回傳值！)\nprint(stack)                      # ['Alpha', 'Charlie']\n\n# ⚠️ 高頻地雷 1：誤以為 remove() 會回傳被刪除的值\nnames = [\"Alice\", \"Bob\"]\nres = names.remove(\"Alice\")\nprint(res)                        # 陷阱！輸出 None，不是 \"Alice\"！\n\n# ⚠️ 高頻地雷 2：remove 不存在的值導致程式崩潰\n# names.remove(\"Zack\")            # 💥 ValueError: list.remove(x): x not in list",
-   "tip": "考前 10 秒錦囊：pop() 會吐出被拿掉的東西；remove() 默默做工回傳 None，且找不到值就噴 ValueError！append 是整包塞，extend 是拆箱倒。"
+   "code": "# ✅ append vs extend 差異對照\na = [1, 2]\na.append([3, 4])\nprint(a)                          # [1, 2, [3, 4]] (長度為 3，包成一個子串列)\n\nb = [1, 2]\nb.extend([3, 4])\nprint(b)                          # [1, 2, 3, 4] (長度為 4，逐一展開加入)\n\n# ✅ pop vs remove 差異對照\nstack = [\"Alpha\", \"Bravo\", \"Charlie\"]\npopped = stack.pop(1)             # 移出索引 1 的 \"Bravo\"，並將其回傳\nprint(popped)                     # \"Bravo\" (有回傳值)\nprint(stack)                      # ['Alpha', 'Charlie']\n\n# ⚠️ 高頻地雷 1：誤以為 remove() 會回傳被刪除的值\nnames = [\"Alice\", \"Bob\"]\nres = names.remove(\"Alice\")\nprint(res)                        # 陷阱，輸出 None，不是 \"Alice\"\n\n# ⚠️ 高頻地雷 2：remove 不存在的值導致程式崩潰\n# names.remove(\"Zack\")            # 💥 ValueError: list.remove(x): x not in list",
+   "tip": "考前 10 秒錦囊：pop() 會吐出被拿掉的東西；remove() 默默做工回傳 None，且找不到值就噴 ValueError。append 是整包塞，extend 是拆箱倒。"
   },
   {
    "id": "ch3_c6",
    "topic": "list",
    "title": "迴圈邊遍歷邊 remove 的索引跳號大陷阱與 lst += [...] vs lst = lst + [...]",
    "points": [
-    "迴圈迭代中刪除元素陷阱（Index Shift）：在 for x in lst: 迴圈中直接執行 lst.remove(x) 或 del lst[i]，串列長度會變短，後方元素集體向前補位，導致指標跳過緊鄰的下一個元素！",
+    "迴圈迭代中刪除元素陷阱（Index Shift）：在 for x in lst: 迴圈中直接執行 lst.remove(x) 或 del lst[i]，串列長度會變短，後方元素集體向前補位，導致指標跳過緊鄰的下一個元素",
     "安全過濾寫法：使用串列表達式 [x for x in lst if ...] 或建立副本遍歷 for x in lst[:]:。",
-    "lst += [x]（原地擴充）：等價於 lst.extend([x])，在原記憶體修改，別名會同步看到變更！",
+    "lst += [x]（原地擴充）：等價於 lst.extend([x])，在原記憶體修改，別名會同步看到變更",
     "lst = lst + [x]（新建指派）：加法運算子產生全新串列後重新綁定，原別名留在舊物件上，互不干擾。"
    ],
-   "code": "# ⚠️ 考古題超高頻地雷 1：邊遍歷邊刪除導致「跳號漏刪」\nnums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)            # 刪除第 1 個 2 後，後面的 2 往前補位，指針卻前進到 3！\nprint(nums)                       # 💥 陷阱輸出：[1, 2, 3]！（第 2 個 2 被漏掉了！）\n\n# ✅ 安全寫法 1：以淺拷貝切片副本作為遍歷目標\nnums = [1, 2, 2, 3]\nfor n in nums[:]:                 # 遍歷複製品，修改原陣列\n    if n == 2:\n        nums.remove(n)\nprint(nums)                       # [1, 3] (成功刪除所有 2)\n\n# ✅ +=（原地擴充）vs = lst + []（新建指派）對別名的影響\nlist1 = [1, 2]\nref1 = list1\nlist1 += [3]                      # 原地修改！\nprint(ref1)                       # [1, 2, 3] (ref1 同步被修改)\n\nlist2 = [1, 2]\nref2 = list2\nlist2 = list2 + [3]               # 產生新串列重新綁定！\nprint(ref2)                       # [1, 2] (ref2 依然停在舊串列)",
-   "tip": "考前 10 秒錦囊：千萬不能「一邊 for x in lst 一邊 remove」！後面的元素往前滑，下一個直接被漏掉！別名遇到 += 連體嬰一同長大，遇到 = a + [] 各奔東西！"
+   "code": "# ⚠️ 考古題超高頻地雷 1：邊遍歷邊刪除導致「跳號漏刪」\nnums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)            # 刪除第 1 個 2 後，後面的 2 往前補位，指針卻前進到 3\nprint(nums)                       # 💥 陷阱輸出：[1, 2, 3]（第 2 個 2 被漏掉了）\n\n# ✅ 安全寫法 1：以淺拷貝切片副本作為遍歷目標\nnums = [1, 2, 2, 3]\nfor n in nums[:]:                 # 遍歷複製品，修改原陣列\n    if n == 2:\n        nums.remove(n)\nprint(nums)                       # [1, 3] (成功刪除所有 2)\n\n# ✅ +=（原地擴充）vs = lst + []（新建指派）對別名的影響\nlist1 = [1, 2]\nref1 = list1\nlist1 += [3]                      # 原地修改\nprint(ref1)                       # [1, 2, 3] (ref1 同步被修改)\n\nlist2 = [1, 2]\nref2 = list2\nlist2 = list2 + [3]               # 產生新串列重新綁定\nprint(ref2)                       # [1, 2] (ref2 依然停在舊串列)",
+   "tip": "考前 10 秒錦囊：千萬不能「一邊 for x in lst 一邊 remove」。後面的元素往前滑，下一個直接被漏掉。別名遇到 += 連體嬰一同長大，遇到 = a + [] 各奔東西"
   },
   {
    "id": "ch4_c1",
    "topic": "loop",
    "title": "range(start, stop, step) 邊界判定、負步長倒數與方向矛盾",
    "points": [
-    "range(start, stop[, step]) 嚴格遵守「左閉右開」原則：包含 start，但「絕對拿不到 stop」！",
+    "range(start, stop[, step]) 嚴格遵守「左閉右開」原則：包含 start，但「絕對拿不到 stop」",
     "單引數 range(n)：預設 start=0, step=1，產生 0 至 n-1，元素個數剛好是 n 個。",
-    "負步長倒數陷阱：range(5, 0, -1) 產出 5, 4, 3, 2, 1（停在 1，絕對不會有 0！總共 5 個數）。若要倒數到 0，stop 必須設為 -1！",
-    "方向矛盾長度為 0：當起點與方向衝突時（例如 range(5, 1) step 預設為 +1，或 range(1, 5, -1)），無法前進，產出空序列，迴圈執行 0 次！"
+    "負步長倒數陷阱：range(5, 0, -1) 產出 5, 4, 3, 2, 1（停在 1，絕對不會有 0。總共 5 個數）。若要倒數到 0，stop 必須設為 -1",
+    "方向矛盾長度為 0：當起點與方向衝突時（例如 range(5, 1) step 預設為 +1，或 range(1, 5, -1)），無法前進，產出空序列，迴圈執行 0 次"
    ],
-   "code": "# ✅ 正確寫法：標準計數與包含 0 的負步長倒數\nprint(list(range(2, 9, 3)))       # [2, 5, 8] (8+3=11 超過 9 故停止)\nprint(list(range(5, 0, -1)))      # [5, 4, 3, 2, 1] (不含 stop=0)\n\n# 想一路倒數計時到 0 的標準寫法：\nprint(list(range(3, -1, -1)))     # [3, 2, 1, 0] (包含 0)\n\n# ⚠️ 高頻地雷 1：方向相反導致空迴圈（執行 0 次）\ncount = 0\nfor i in range(5, 1):             # 預設 step=+1 向右，但 5 往右不可能碰到 1\n    count += 1\nprint(count)                      # 陷阱輸出：0！（迴圈一次都沒有執行！）\n\n# ⚠️ 高頻地雷 2：誤以為 range(len(s)) 包含 len(s)\ns = \"CODE\"\n# for i in range(len(s)): 取出的 i 最大是 3，s[3] 安全！若誤寫到 4 會噴 IndexError。",
-   "tip": "考前 10 秒錦囊：range(A, B, C) 永遠拿不到 B！倒數 range(5, 0, -1) 只會數到 1，絕不會有 0！想數到 0 stop 要寫 -1；起點終點方向相反迴圈直接跑 0 次。"
+   "code": "# ✅ 正確寫法：標準計數與包含 0 的負步長倒數\nprint(list(range(2, 9, 3)))       # [2, 5, 8] (8+3=11 超過 9 故停止)\nprint(list(range(5, 0, -1)))      # [5, 4, 3, 2, 1] (不含 stop=0)\n\n# 想一路倒數計時到 0 的標準寫法：\nprint(list(range(3, -1, -1)))     # [3, 2, 1, 0] (包含 0)\n\n# ⚠️ 高頻地雷 1：方向相反導致空迴圈（執行 0 次）\ncount = 0\nfor i in range(5, 1):             # 預設 step=+1 向右，但 5 往右不可能碰到 1\n    count += 1\nprint(count)                      # 陷阱輸出：0（迴圈一次都沒有執行）\n\n# ⚠️ 高頻地雷 2：誤以為 range(len(s)) 包含 len(s)\ns = \"CODE\"\n# for i in range(len(s)): 取出的 i 最大是 3，s[3] 安全，若誤寫到 4 會噴 IndexError。",
+   "tip": "考前 10 秒錦囊：range(A, B, C) 永遠拿不到 B。倒數 range(5, 0, -1) 只會數到 1，絕不會有 0。想數到 0 stop 要寫 -1；起點終點方向相反迴圈直接跑 0 次。"
   },
   {
    "id": "ch4_c2",
@@ -5369,24 +5369,24 @@
    "title": "while 迴圈條件控制、無窮迴圈陷阱與邊界差一錯誤 (Off-by-one)",
    "points": [
     "while 迴圈在每一次迭代開始前先「評估條件」：條件為 True 則執行迴圈體，條件為 False 立即終止退出。",
-    "忘記推進計數器死循環：在 while 迴圈體內若忘記寫遞增陳述（如 i += 1），條件永遠保持 True，導致陷入永久卡死的無窮死循環！",
+    "忘記推進計數器死循環：在 while 迴圈體內若忘記寫遞增陳述（如 i += 1），條件永遠保持 True，導致陷入永久卡死的無窮死循環",
     "邊界差一錯誤（Off-by-one）：while i < n: 執行 n 次（0 到 n-1）；while i <= n: 執行 n+1 次（0 到 n）。",
-    "遞增順序的影響：計數器遞增寫在 print 之前還是之後，輸出的首末數值截然不同！"
+    "遞增順序的影響：計數器遞增寫在 print 之前還是之後，輸出的首末數值截然不同"
    ],
-   "code": "# ✅ 正確寫法：標準計數 while 迴圈\ni = 0\nwhile i < 3:\n    print(i, end=\" \")             # 輸出：0 1 2\n    i += 1                        # 務必確保迴圈狀態推進！\nprint()\n\n# ⚠️ 高頻地雷 1：遞增位置對輸出數值的影響\nx = 0\nwhile x < 3:\n    x += 1\n    print(x, end=\" \")             # 輸出：1 2 3（不是 0 1 2！）\nprint()\n\n# ⚠️ 高頻地雷 2：忘記遞增造成無窮迴圈（伺服器卡死 TLE）\n# count = 0\n# while count < 5:\n#     print(\"Looping\")            # count 永遠是 0，永遠停不下來！",
-   "tip": "考前 10 秒錦囊：while 迴圈先盯計數器寫在 print 前面還是後面！先加印出 1 2 3，後加印出 0 1 2；忘記寫 i += 1 直接卡死變無窮迴圈！"
+   "code": "# ✅ 正確寫法：標準計數 while 迴圈\ni = 0\nwhile i < 3:\n    print(i, end=\" \")             # 輸出：0 1 2\n    i += 1                        # 務必確保迴圈狀態推進\nprint()\n\n# ⚠️ 高頻地雷 1：遞增位置對輸出數值的影響\nx = 0\nwhile x < 3:\n    x += 1\n    print(x, end=\" \")             # 輸出：1 2 3（不是 0 1 2）\nprint()\n\n# ⚠️ 高頻地雷 2：忘記遞增造成無窮迴圈（伺服器卡死 TLE）\n# count = 0\n# while count < 5:\n#     print(\"Looping\")            # count 永遠是 0，永遠停不下來",
+   "tip": "考前 10 秒錦囊：while 迴圈先盯計數器寫在 print 前面還是後面。先加印出 1 2 3，後加印出 0 1 2；忘記寫 i += 1 直接卡死變無窮迴圈"
   },
   {
    "id": "ch4_c3",
    "topic": "loop",
    "title": "雙層巢狀迴圈：執行次數乘積規律與階梯依賴累加",
    "points": [
-    "矩形巢狀迴圈：外層執行 M 次，內層執行 N 次，內層迴圈體總共執行 M × N 次！外層每推進一步，內層都必須從頭到尾完整跑完一整輪。",
+    "矩形巢狀迴圈：外層執行 M 次，內層執行 N 次，內層迴圈體總共執行 M × N 次。外層每推進一步，內層都必須從頭到尾完整跑完一整輪。",
     "階梯依賴巢狀迴圈：若內層範圍依賴外層變數（如 for i in range(1, 4): for j in range(i):），內層執行次數為等差級數累加：1 + 2 + 3 = 6 次。",
-    "變數名稱污染陷阱：內層與外層絕不可使用同一個變數名稱（如都是 for i in ...），內層的賦值會強行覆寫外層變數，導致外層控制變數被污染破壞！"
+    "變數名稱污染陷阱：內層與外層絕不可使用同一個變數名稱（如都是 for i in ...），內層的賦值會強行覆寫外層變數，導致外層控制變數被污染破壞"
    ],
-   "code": "# ✅ 正確追蹤：雙層迴圈總次數與階梯式依賴\ntotal = 0\nfor i in range(3):                # 外層 i = 0, 1, 2 (3次)\n    for j in range(2):            # 內層 j = 0, 1 (2次)\n        total += 1\nprint(total)                      # 3 * 2 = 6 次\n\n# ✅ 內層依賴外層變數（三角形階梯累加）\nsteps = 0\nfor i in range(1, 4):             # i = 1, 2, 3\n    for j in range(i):            # 分別跑 1, 2, 3 次\n        steps += 1\nprint(steps)                      # 1 + 2 + 3 = 6 次\n\n# ⚠️ 高頻地雷：內外層使用相同變數名導致變數污染\n# for i in range(3):\n#     for i in range(2):          # 💥 覆寫了外層的變數 i！\n#         pass\n# 此時 i 已經被內層最後一次賦值變成 1，破壞了原本外層迴圈預期的狀態變數",
-   "tip": "考前 10 秒錦囊：雙層迴圈「外層動一步，內層跑一整圈」！獨立矩形直接 M×N，階梯依賴寫出外層每一步對應的內層次數手動加總；千萬別在內外層用同一個變數名！"
+   "code": "# ✅ 正確追蹤：雙層迴圈總次數與階梯式依賴\ntotal = 0\nfor i in range(3):                # 外層 i = 0, 1, 2 (3次)\n    for j in range(2):            # 內層 j = 0, 1 (2次)\n        total += 1\nprint(total)                      # 3 * 2 = 6 次\n\n# ✅ 內層依賴外層變數（三角形階梯累加）\nsteps = 0\nfor i in range(1, 4):             # i = 1, 2, 3\n    for j in range(i):            # 分別跑 1, 2, 3 次\n        steps += 1\nprint(steps)                      # 1 + 2 + 3 = 6 次\n\n# ⚠️ 高頻地雷：內外層使用相同變數名導致變數污染\n# for i in range(3):\n#     for i in range(2):          # 💥 覆寫了外層的變數 i\n#         pass\n# 此時 i 已經被內層最後一次賦值變成 1，破壞了原本外層迴圈預期的狀態變數",
+   "tip": "考前 10 秒錦囊：雙層迴圈「外層動一步，內層跑一整圈」。獨立矩形直接 M×N，階梯依賴寫出外層每一步對應的內層次數手動加總；千萬別在內外層用同一個變數名"
   },
   {
    "id": "ch4_c4",
@@ -5394,12 +5394,12 @@
    "title": "流程中斷：break (僅擊碎當層) vs continue (跳過當次迭代)",
    "points": [
     "break：立即無條件終止並跳出「當前所在的那一層迴圈」，前往該層迴圈之外接續執行。",
-    "核心考點（高頻失分）：在雙層或多層巢狀迴圈中，內層的 break「只會終止最內層迴圈」，外層迴圈絲毫不受影響，仍會繼續推進下一輪！",
+    "核心考點（高頻失分）：在雙層或多層巢狀迴圈中，內層的 break「只會終止最內層迴圈」，外層迴圈絲毫不受影響，仍會繼續推進下一輪",
     "continue：立即放棄當前這一次迭代後方未執行的代碼，不跳出迴圈，而是立即進入「下一次迭代」。",
-    "while 搭配 continue 死循環陷阱：在 while 迴圈中，若計數器遞增陳述（如 i += 1）寫在 continue 之後，一旦觸發 continue，計數器永遠無法增加，導致陷入無窮死循環！"
+    "while 搭配 continue 死循環陷阱：在 while 迴圈中，若計數器遞增陳述（如 i += 1）寫在 continue 之後，一旦觸發 continue，計數器永遠無法增加，導致陷入無窮死循環"
    ],
-   "code": "# ✅ 正確理解：break 僅跳出「當層」內層迴圈\nfor i in range(3):                # 外層: i = 0, 1, 2\n    for j in range(3):            # 內層: j = 0, 1, 2\n        if j == 1:\n            break                 # ⚠️ 僅擊碎當層的內層 j 迴圈！\n        print(f\"({i},{j})\", end=\" \")\n# 輸出：(0,0) (1,0) (2,0) （外層 i 依然老老實實跑滿 3 次！）\n\n# ⚠️ 高頻地雷：continue 導致 while 陷入死循環\ncount = 0\nwhile count < 3:\n    count += 1\n    if count == 2:\n        continue                  # 跳過本次印出，直接進入下一輪 while\n    print(count, end=\" \")         # 輸出：1 3\n# ❌ 若把 count += 1 寫在 continue 之後，當 count==2 時將永久卡死！",
-   "tip": "考前 10 秒錦囊：巢狀迴圈裡的 break 是「只打碎自己這層玻璃，外層繼續轉」！while 迴圈裡的 continue 前面一定要先 i += 1，否則原地卡死變成無窮迴圈！"
+   "code": "# ✅ 正確理解：break 僅跳出「當層」內層迴圈\nfor i in range(3):                # 外層: i = 0, 1, 2\n    for j in range(3):            # 內層: j = 0, 1, 2\n        if j == 1:\n            break                 # ⚠️ 僅擊碎當層的內層 j 迴圈\n        print(f\"({i},{j})\", end=\" \")\n# 輸出：(0,0) (1,0) (2,0) （外層 i 依然老老實實跑滿 3 次）\n\n# ⚠️ 高頻地雷：continue 導致 while 陷入死循環\ncount = 0\nwhile count < 3:\n    count += 1\n    if count == 2:\n        continue                  # 跳過本次印出，直接進入下一輪 while\n    print(count, end=\" \")         # 輸出：1 3\n# ❌ 若把 count += 1 寫在 continue 之後，當 count==2 時將永久卡死",
+   "tip": "考前 10 秒錦囊：巢狀迴圈裡的 break 是「只打碎自己這層玻璃，外層繼續轉」。while 迴圈裡的 continue 前面一定要先 i += 1，否則原地卡死變成無窮迴圈"
   },
   {
    "id": "ch4_c5",
@@ -5407,38 +5407,38 @@
    "title": "迴圈專屬 else 結構：未遭 break 觸發法則與零次執行考點",
    "points": [
     "Python 允許在 for 與 while 迴圈末尾直接加上 else 區塊（稱為 loop-else）。",
-    "觸發條件：只有當迴圈「自然結束」（for 遍歷完所有元素、while 條件自然變為 False），才會執行 else！",
-    "略過條件：如果迴圈中途遭遇 break 被強制打斷跳出，else 區塊會被徹底略過，絕對不執行！",
-    "零次執行陷阱：若 while 條件一開始就是 False，或 for 迭代一個空串列 []，迴圈體執行 0 次，但這依然屬於「未遭遇 break 自然結束」，因此 else 依然「會被執行」！"
+    "觸發條件：只有當迴圈「自然結束」（for 遍歷完所有元素、while 條件自然變為 False），才會執行 else",
+    "略過條件：如果迴圈中途遭遇 break 被強制打斷跳出，else 區塊會被徹底略過，絕對不執行",
+    "零次執行陷阱：若 while 條件一開始就是 False，或 for 迭代一個空串列 []，迴圈體執行 0 次，但這依然屬於「未遭遇 break 自然結束」，因此 else 依然「會被執行」"
    ],
-   "code": "# ✅ 正常走完：順利觸發 else 區塊\nfor n in [2, 4, 6]:\n    if n % 2 != 0:\n        break\nelse:\n    print(\"檢查完畢：全數皆為偶數\")     # 輸出：檢查完畢：全數皆為偶數\n\n# ⚠️ 高頻地雷 1：中途被 break，else 徹底失效\nfor n in [2, 3, 6]:\n    if n % 2 != 0:\n        print(\"發現奇數:\", n)\n        break                     # 強制中斷！\nelse:\n    print(\"全數皆為偶數\")         # ❌ 被 break 略過，絕對不會印出！\n# 輸出：發現奇數: 3\n\n# ⚠️ 高頻地雷 2：一開始條件就為假，else 依然執行\nk = 10\nwhile k < 5:                      # 一次都沒有進入迴圈體\n    print(\"執行迴圈\")\nelse:\n    print(\"依然觸發 else！\")      # ✅ 輸出：依然觸發 else！（因為未遭遇 break）",
-   "tip": "考前 10 秒錦囊：口訣「有 break 沒 else，沒 break 才 else」！只要沒被 break 砍斷（即使迴圈 0 次結束），else 都會昂首挺胸執行！"
+   "code": "# ✅ 正常走完：順利觸發 else 區塊\nfor n in [2, 4, 6]:\n    if n % 2 != 0:\n        break\nelse:\n    print(\"檢查完畢：全數皆為偶數\")     # 輸出：檢查完畢：全數皆為偶數\n\n# ⚠️ 高頻地雷 1：中途被 break，else 徹底失效\nfor n in [2, 3, 6]:\n    if n % 2 != 0:\n        print(\"發現奇數:\", n)\n        break                     # 強制中斷\nelse:\n    print(\"全數皆為偶數\")         # ❌ 被 break 略過，絕對不會印出\n# 輸出：發現奇數: 3\n\n# ⚠️ 高頻地雷 2：一開始條件就為假，else 依然執行\nk = 10\nwhile k < 5:                      # 一次都沒有進入迴圈體\n    print(\"執行迴圈\")\nelse:\n    print(\"依然觸發 else\")      # ✅ 輸出：依然觸發 else（因為未遭遇 break）",
+   "tip": "考前 10 秒錦囊：口訣「有 break 沒 else，沒 break 才 else」。只要沒被 break 砍斷（即使迴圈 0 次結束），else 都會昂首挺胸執行"
   },
   {
    "id": "ch4_c6",
    "topic": "loop",
    "title": "累加器模式、哨兵值 (Sentinel Value) 與旗標變數 (Flag) 控制",
    "points": [
-    "累加器模式（Accumulator）：在迴圈外部先宣告累加變數（如 total = 0 或 prod = 1），在迴圈內逐步累計。絕對不能在迴圈內部初始化，否則每次轉圈都會被清零！",
-    "累乘器初始值盲區：累加初始值設為 0，但「累乘」初始值必須設為 1！若設為 0，任何數乘以 0 結果永遠是 0。",
+    "累加器模式（Accumulator）：在迴圈外部先宣告累加變數（如 total = 0 或 prod = 1），在迴圈內逐步累計。絕對不能在迴圈內部初始化，否則每次轉圈都會被清零",
+    "累乘器初始值盲區：累加初始值設為 0，但「累乘」初始值必須設為 1。若設為 0，任何數乘以 0 結果永遠是 0。",
     "旗標變數（Flag）：使用布林變數（如 is_valid = True）監控狀態，一旦違規立即設為 False 並搭配 break 退出。",
     "哨兵值終止（Sentinel Loop）：以特定輸入值（如 -1 或 \"EXIT\"）作為退出信號，控制 while 迴圈優雅停止。"
    ],
-   "code": "# ✅ 正確寫法：累加器與累乘器的外部初始化\ntotal_sum = 0\ntotal_product = 1\nfor x in [2, 3, 4]:\n    total_sum += x                # 2 + 3 + 4 = 9\n    total_product *= x            # 1 * 2 * 3 * 4 = 24\nprint(f\"Sum={total_sum}, Prod={total_product}\")\n\n# ✅ 旗標變數控制搜尋\ntarget = 7\nfound = False\nfor num in [1, 3, 5, 7, 9]:\n    if num == target:\n        found = True\n        break\nprint(\"Found target:\", found)     # True\n\n# ⚠️ 高頻地雷：累加變數放在迴圈內部（每次迭代被強制洗白歸零）\nfor n in [10, 20, 30]:\n    temp_sum = 0                  # 💥 致命錯誤！每次迴圈都重設為 0\n    temp_sum += n\nprint(\"最終總和:\", temp_sum)      # 陷阱輸出：30！（不是 60！）",
-   "tip": "考前 10 秒錦囊：累加初始設 0，累乘初始設 1！累加變數一定要放在迴圈外面宣告，放進迴圈裡面每次轉圈都會被洗白重來！"
+   "code": "# ✅ 正確寫法：累加器與累乘器的外部初始化\ntotal_sum = 0\ntotal_product = 1\nfor x in [2, 3, 4]:\n    total_sum += x                # 2 + 3 + 4 = 9\n    total_product *= x            # 1 * 2 * 3 * 4 = 24\nprint(f\"Sum={total_sum}, Prod={total_product}\")\n\n# ✅ 旗標變數控制搜尋\ntarget = 7\nfound = False\nfor num in [1, 3, 5, 7, 9]:\n    if num == target:\n        found = True\n        break\nprint(\"Found target:\", found)     # True\n\n# ⚠️ 高頻地雷：累加變數放在迴圈內部（每次迭代被強制洗白歸零）\nfor n in [10, 20, 30]:\n    temp_sum = 0                  # 💥 致命錯誤，每次迴圈都重設為 0\n    temp_sum += n\nprint(\"最終總和:\", temp_sum)      # 陷阱輸出：30（不是 60）",
+   "tip": "考前 10 秒錦囊：累加初始設 0，累乘初始設 1。累加變數一定要放在迴圈外面宣告，放進迴圈裡面每次轉圈都會被洗白重來"
   },
   {
    "id": "ch5_c1",
    "topic": "func",
    "title": "函式定義 def、位置參數與關鍵字參數順序排布規範",
    "points": [
-    "參數定義規範：無預設值的「位置參數」必須嚴格排在有預設值的參數之前！例如 def f(a, b=2) 合法，但 def f(a=1, b) 會當場拋出 SyntaxError！",
-    "呼叫引數規範：呼叫函式時，位置引數絕不能排在關鍵字引數（keyword argument）之後！例如 f(10, b=20) 合法，但 f(a=10, 20) 會直接拋出 SyntaxError。",
+    "參數定義規範：無預設值的「位置參數」必須嚴格排在有預設值的參數之前。例如 def f(a, b=2) 合法，但 def f(a=1, b) 會當場拋出 SyntaxError",
+    "呼叫引數規範：呼叫函式時，位置引數絕不能排在關鍵字引數（keyword argument）之後。例如 f(10, b=20) 合法，但 f(a=10, 20) 會直接拋出 SyntaxError。",
     "關鍵字引數傳遞彈性：一旦以關鍵字形式指定參數名稱（如 f(b=2, a=1)），參數傳入順序可以自由調換。",
     "參數重覆傳值錯誤：不能對同一個參數同時以位置引數和關鍵字引數重複賦值（例如 f(10, a=20) 會噴 TypeError: got multiple values for argument）。"
    ],
    "code": "# ✅ 正確寫法：合法的參數順序與明確回傳\ndef create_agent(codename, clearance=1, active=True):\n    return f\"[{clearance}] Agent {codename} (Active={active})\"\n\nprint(create_agent(\"Shadow\"))                     # [1] Agent Shadow (Active=True)\nprint(create_agent(\"Falcon\", clearance=3))        # [3] Agent Falcon (Active=True)\nprint(create_agent(active=False, codename=\"Ghost\")) # 關鍵字引數可自由調換順序\n\n# ⚠️ 高頻地雷 1：定義時預設參數排在非預設參數前方\n# def bad_def(level=1, codename):                 # 💥 SyntaxError: non-default argument follows default argument\n#     pass\n\n# ⚠️ 高頻地雷 2：呼叫時位置引數排在關鍵字引數後面\n# create_agent(codename=\"Ghost\", 2)               # 💥 SyntaxError: positional argument follows keyword argument\n\n# ⚠️ 高頻地雷 3：對同一個參數重複賦值\n# create_agent(\"Ghost\", codename=\"Spectre\")       # 💥 TypeError: got multiple values for argument 'codename'",
-   "tip": "考前 10 秒錦囊：宣告函式「沒預設的站前面，有預設的站後面」；呼叫函式「純數值站前面，key=value 站後面」；位置引數千萬不能跟在關鍵字引數屁股後面！"
+   "tip": "考前 10 秒錦囊：宣告函式「沒預設的站前面，有預設的站後面」；呼叫函式「純數值站前面，key=value 站後面」；位置引數千萬不能跟在關鍵字引數屁股後面"
   },
   {
    "id": "ch5_c2",
@@ -5447,24 +5447,24 @@
    "points": [
     "預設回傳 None：函式內部若沒有寫 return，或者只寫了單獨的 return 而沒有接任何運算式，其回傳值一律為 None（不是 0，不是 False，也不是空字串）。",
     "回傳值接取：呼叫未帶 return 的函式並將其指派給變數時，變數得到的值即為 None。",
-    "多值回傳的真相：當寫 return x, y, z 時，Python 實際上是將多個值自動打包成一個「元組（Tuple）」回傳！",
+    "多值回傳的真相：當寫 return x, y, z 時，Python 實際上是將多個值自動打包成一個「元組（Tuple）」回傳",
     "多變數解包：接收多值回傳時，可直接用相同數量的變數解包（如 a, b = get_coords()），變數數量若與回傳元組長度不一致會拋出 ValueError。"
    ],
-   "code": "# ✅ 正確寫法：多值元組打包與解包接收\ndef get_mission_data():\n    return \"Operation Omega\", 95, True            # 自動打包為元組 (\"Operation Omega\", 95, True)\n\nmission, score, success = get_mission_data()      # 多變數解包\nprint(f\"Mission: {mission}, Score: {score}\")\n\n# ⚠️ 高頻地雷 1：忘記寫 return 導致接收到 None\ndef calculate_power(base):\n    result = base ** 2                            # 運算完成但沒有 return！\n\np = calculate_power(5)\nprint(p)                                          # 陷阱輸出：None！（不是 25！）\n\n# ⚠️ 高頻地雷 2：解包變數個數與 return 數量不符\n# a, b = get_mission_data()                       # 💥 ValueError: too many values to unpack (expected 2, got 3)",
-   "tip": "考前 10 秒錦囊：函式沒寫 return 就是吐出 None！return a, b 吐出來的是 tuple (a, b)；接的時候 a, b = f() 變數數量必須剛剛好，多一個少一個都爆 ValueError。"
+   "code": "# ✅ 正確寫法：多值元組打包與解包接收\ndef get_mission_data():\n    return \"Operation Omega\", 95, True            # 自動打包為元組 (\"Operation Omega\", 95, True)\n\nmission, score, success = get_mission_data()      # 多變數解包\nprint(f\"Mission: {mission}, Score: {score}\")\n\n# ⚠️ 高頻地雷 1：忘記寫 return 導致接收到 None\ndef calculate_power(base):\n    result = base ** 2                            # 運算完成但沒有 return\n\np = calculate_power(5)\nprint(p)                                          # 陷阱輸出：None（不是 25）\n\n# ⚠️ 高頻地雷 2：解包變數個數與 return 數量不符\n# a, b = get_mission_data()                       # 💥 ValueError: too many values to unpack (expected 2, got 3)",
+   "tip": "考前 10 秒錦囊：函式沒寫 return 就是吐出 None。return a, b 吐出來的是 tuple (a, b)；接的時候 a, b = f() 變數數量必須剛剛好，多一個少一個都爆 ValueError。"
   },
   {
    "id": "ch5_c3",
    "topic": "func",
    "title": "可變預設參數陷阱：def f(x=[]) 跨呼叫共用記憶體大坑",
    "points": [
-    "預設參數評估時機：Python 函式的預設引數只在函式被定義載入（def 執行）的那一瞬間評估一次，而不是每次呼叫時重新生成！",
-    "共享可變物件陷阱：若將可變物件（如串列 []、字典 {}）作為預設參數，所有未傳入該引數的呼叫都會「永久共用同一個記憶體實體」！",
-    "跨呼叫滾雪球效應：前一次呼叫在該串列中的 append 修改，會永久殘留並累積到下一次呼叫中！",
+    "預設參數評估時機：Python 函式的預設引數只在函式被定義載入（def 執行）的那一瞬間評估一次，而不是每次呼叫時重新生成",
+    "共享可變物件陷阱：若將可變物件（如串列 []、字典 {}）作為預設參數，所有未傳入該引數的呼叫都會「永久共用同一個記憶體實體」",
+    "跨呼叫滾雪球效應：前一次呼叫在該串列中的 append 修改，會永久殘留並累積到下一次呼叫中",
     "業界標準防禦寫法：預設引數必須設為不可變的 None（def f(x=None):），在函式內部再以 if x is None: x = [] 動態建立全新獨立容器。"
    ],
-   "code": "# ⚠️ 考古題必考第 1 名大陷阱：可變預設參數跨呼叫累積\ndef enroll_student(name, roster=[]):              # roster 只在載入時建構一次！\n    roster.append(name)\n    return roster\n\nprint(enroll_student(\"Alice\"))                    # ['Alice']\nprint(enroll_student(\"Bob\"))                      # 💥 陷阱！輸出 ['Alice', 'Bob']！不是 ['Bob']！\nprint(enroll_student(\"Charlie\", []))              # ['Charlie'] (傳入自訂新串列，不使用預設)\nprint(enroll_student(\"David\"))                    # 💥 輸出 ['Alice', 'Bob', 'David']！（沿用舊預設串列）\n\n# ✅ 正確標準防禦寫法：以 None 作為預設值\ndef safe_enroll(name, roster=None):\n    if roster is None:\n        roster = []                               # 每次呼叫都是獨立的新串列！\n    roster.append(name)\n    return roster\n\nprint(safe_enroll(\"Alice\"))                       # ['Alice']\nprint(safe_enroll(\"Bob\"))                         # ['Bob']（乾淨獨立，互不干擾！）",
-   "tip": "考前 10 秒錦囊：看到 def f(x=[])，連續呼叫沒傳 x，裡面的串列就會像滾雪球一樣越來越長！想要每一次呼叫都乾淨獨立，預設值必須寫 x=None。"
+   "code": "# ⚠️ 考古題必考第 1 名大陷阱：可變預設參數跨呼叫累積\ndef enroll_student(name, roster=[]):              # roster 只在載入時建構一次\n    roster.append(name)\n    return roster\n\nprint(enroll_student(\"Alice\"))                    # ['Alice']\nprint(enroll_student(\"Bob\"))                      # 💥 陷阱，輸出 ['Alice', 'Bob']，不是 ['Bob']\nprint(enroll_student(\"Charlie\", []))              # ['Charlie'] (傳入自訂新串列，不使用預設)\nprint(enroll_student(\"David\"))                    # 💥 輸出 ['Alice', 'Bob', 'David']（沿用舊預設串列）\n\n# ✅ 正確標準防禦寫法：以 None 作為預設值\ndef safe_enroll(name, roster=None):\n    if roster is None:\n        roster = []                               # 每次呼叫都是獨立的新串列\n    roster.append(name)\n    return roster\n\nprint(safe_enroll(\"Alice\"))                       # ['Alice']\nprint(safe_enroll(\"Bob\"))                         # ['Bob']（乾淨獨立，互不干擾）",
+   "tip": "考前 10 秒錦囊：看到 def f(x=[])，連續呼叫沒傳 x，裡面的串列就會像滾雪球一樣越來越長。想要每一次呼叫都乾淨獨立，預設值必須寫 x=None。"
   },
   {
    "id": "ch5_c4",
@@ -5475,8 +5475,8 @@
     "只讀全域變數無須宣告：函式內部可以直接讀取全域變數的值，只要「沒有對該變數賦值」，Python 就會順利沿著 LEGB 找到全域變數。",
     "區域遮蔽現象（Shadowing）：若函式內有同名區域變數，會遮蔽外層全域變數；在函式內部存取時只會看到區域變數的值，但外層全域變數絲毫未受影響。"
    ],
-   "code": "# ✅ 情境 1：純讀取全域變數（完全合法，無須 global）\nbase_url = \"https://ntu.edu.tw\"\ndef get_api():\n    return base_url + \"/api\"                      # 直接沿著 LEGB 讀取全域變數\n\nprint(get_api())                                  # \"https://ntu.edu.tw/api\"\n\n# ⚠️ 高頻地雷：同名區域變數遮蔽全域變數\nshield = 100\ndef damage():\n    shield = 50                                   # 這是區域變數 shield，遮蔽了全域變數！\n    print(\"函式內部 shield:\", shield)             # 50\n\ndamage()\nprint(\"外部全域 shield:\", shield)                 # 陷阱！依然是 100！外層變數完全沒變",
-   "tip": "考前 10 秒錦囊：LEGB 由內向外找：Local -> Enclosing -> Global -> Built-in。在函式裡單純「讀取」全域變數完全沒問題，不用寫 global！"
+   "code": "# ✅ 情境 1：純讀取全域變數（完全合法，無須 global）\nbase_url = \"https://ntu.edu.tw\"\ndef get_api():\n    return base_url + \"/api\"                      # 直接沿著 LEGB 讀取全域變數\n\nprint(get_api())                                  # \"https://ntu.edu.tw/api\"\n\n# ⚠️ 高頻地雷：同名區域變數遮蔽全域變數\nshield = 100\ndef damage():\n    shield = 50                                   # 這是區域變數 shield，遮蔽了全域變數\n    print(\"函式內部 shield:\", shield)             # 50\n\ndamage()\nprint(\"外部全域 shield:\", shield)                 # 陷阱，依然是 100，外層變數完全沒變",
+   "tip": "考前 10 秒錦囊：LEGB 由內向外找：Local -> Enclosing -> Global -> Built-in。在函式裡單純「讀取」全域變數完全沒問題，不用寫 global"
   },
   {
    "id": "ch5_c5",
@@ -5484,24 +5484,24 @@
    "title": "global 關鍵字宣告與修改全域變數 vs 修改可變物件 (lst.append)",
    "points": [
     "重新綁定需要 global：若欲在函式內部對全域變數「重新指派賦值」（如 x = 100 或 x += 1），必須在函式開頭明確宣告 global x。",
-    "修改可變物件不需要 global：若全域變數是可變物件（如串列 lst = []），在函式內呼叫 lst.append(1) 或 lst[0] = 99 是「原地修改內部內容」，並沒有改變 lst 指向的記憶體標籤，因此「完全不需要 global 宣告」！",
+    "修改可變物件不需要 global：若全域變數是可變物件（如串列 lst = []），在函式內呼叫 lst.append(1) 或 lst[0] = 99 是「原地修改內部內容」，並沒有改變 lst 指向的記憶體標籤，因此「完全不需要 global 宣告」",
     "兩者界線總結：改變指標方向（lst = [1, 2]）屬於重新賦值，需 global；原地修改內容（lst.append(1)）屬於內部變更，不需 global。"
    ],
-   "code": "# ✅ 情境 1：正確使用 global 修改不可變全域變數（重新賦值）\nkill_count = 0\ndef register_kill():\n    global kill_count\n    kill_count += 1                               # 成功修改全域變數\n\nregister_kill()\nprint(kill_count)                                 # 輸出 1\n\n# ✅ 情境 2：可變物件在函式內原地修改（無需 global 宣告！）\ntargets = [\"Alpha\"]\ndef add_target():\n    targets.append(\"Bravo\")                       # 原地修改可變物件，完全合法！\n\nadd_target()\nprint(targets)                                    # ['Alpha', 'Bravo']\n\n# ⚠️ 高頻地雷：誤以為可變物件重新賦值也不用 global\ndef reset_targets():\n    # targets = []                                # 💥 若想把外面的 targets 指向全新串列，必須宣告 global！\n    pass",
-   "tip": "考前 10 秒錦囊：換房子（x = 新值）要向房東報備寫 global；掃房間（lst.append, lst[0]=1）原物件沒換，完全不需要寫 global！"
+   "code": "# ✅ 情境 1：正確使用 global 修改不可變全域變數（重新賦值）\nkill_count = 0\ndef register_kill():\n    global kill_count\n    kill_count += 1                               # 成功修改全域變數\n\nregister_kill()\nprint(kill_count)                                 # 輸出 1\n\n# ✅ 情境 2：可變物件在函式內原地修改（無需 global 宣告）\ntargets = [\"Alpha\"]\ndef add_target():\n    targets.append(\"Bravo\")                       # 原地修改可變物件，完全合法\n\nadd_target()\nprint(targets)                                    # ['Alpha', 'Bravo']\n\n# ⚠️ 高頻地雷：誤以為可變物件重新賦值也不用 global\ndef reset_targets():\n    # targets = []                                # 💥 若想把外面的 targets 指向全新串列，必須宣告 global\n    pass",
+   "tip": "考前 10 秒錦囊：換房子（x = 新值）要向房東報備寫 global；掃房間（lst.append, lst[0]=1）原物件沒換，完全不需要寫 global"
   },
   {
    "id": "ch5_c6",
    "topic": "func",
    "title": "考古熱門殺手：UnboundLocalError 發生成因與完整避坑策略",
    "points": [
-    "編譯期靜態判定：Python 在執行函式前會預先編譯掃描。只要函式體內部「任何一行」出現賦值語句（x = ... 或 x += ...），變數 x 在整座函式中就被徹底烙印為「區域變數」！",
-    "殺手觸發情境：在賦值語句之前，如果就提前嘗試讀取或 print(x)，Python 絕不會向外找全域變數，而是判定「區域變數尚未被指派數值即被讀取」，當場拋出 UnboundLocalError: cannot access local variable 'x' where it is not associated with a value！",
+    "編譯期靜態判定：Python 在執行函式前會預先編譯掃描。只要函式體內部「任何一行」出現賦值語句（x = ... 或 x += ...），變數 x 在整座函式中就被徹底烙印為「區域變數」",
+    "殺手觸發情境：在賦值語句之前，如果就提前嘗試讀取或 print(x)，Python 絕不會向外找全域變數，而是判定「區域變數尚未被指派數值即被讀取」，當場拋出 UnboundLocalError: cannot access local variable 'x' where it is not associated with a value",
     "x += 1 陷阱本質：x += 1 本質是 x = x + 1，等號右側需要先讀取 x，但整句又是賦值，故未加 global x 必然引發 UnboundLocalError。",
     "避坑方案：宣告 global x，或者將變數作為參數傳入並 return 傳出（純函式寫法）。"
    ],
-   "code": "counter = 10\n\n# ⚠️ 致命地雷：UnboundLocalError 經典現形\ndef buggy_func():\n    # 下行會直接爆炸！因為後面有 counter = 20，導致 Python 將 counter 標記為區域變數；\n    # 但此時它根本還沒被賦值，就提前被讀取！\n    # print(counter)                              # 💥 UnboundLocalError: cannot access local variable 'counter'\n    # counter = 20\n    pass\n\ndef buggy_increment():\n    # counter += 1                                # 💥 UnboundLocalError！（等價於 counter = counter + 1，先讀取再賦值）\n    pass\n\n# ✅ 正確解法 1：宣告 global\ndef safe_increment():\n    global counter\n    counter += 1                                  # 合法修改全域 counter\n\nsafe_increment()\nprint(counter)                                    # 11\n\n# ✅ 正確解法 2：作為參數傳入並傳回新值（純函式無副作用，更佳風格）\ndef pure_increment(val):\n    return val + 1\ncounter = pure_increment(counter)                 # 12",
-   "tip": "考前 10 秒錦囊：函式裡只要後面有 x = ... 或 x += 1，前面只要想偷看偷印 print(x)，100% 當場暴斃噴 UnboundLocalError！因為看到賦值就認定是區域變數，前面沒給值就讀直接崩潰！"
+   "code": "counter = 10\n\n# ⚠️ 致命地雷：UnboundLocalError 經典現形\ndef buggy_func():\n    # 下行會直接爆炸，因為後面有 counter = 20，導致 Python 將 counter 標記為區域變數；\n    # 但此時它根本還沒被賦值，就提前被讀取\n    # print(counter)                              # 💥 UnboundLocalError: cannot access local variable 'counter'\n    # counter = 20\n    pass\n\ndef buggy_increment():\n    # counter += 1                                # 💥 UnboundLocalError（等價於 counter = counter + 1，先讀取再賦值）\n    pass\n\n# ✅ 正確解法 1：宣告 global\ndef safe_increment():\n    global counter\n    counter += 1                                  # 合法修改全域 counter\n\nsafe_increment()\nprint(counter)                                    # 11\n\n# ✅ 正確解法 2：作為參數傳入並傳回新值（純函式無副作用，更佳風格）\ndef pure_increment(val):\n    return val + 1\ncounter = pure_increment(counter)                 # 12",
+   "tip": "考前 10 秒錦囊：函式裡只要後面有 x = ... 或 x += 1，前面只要想偷看偷印 print(x)，100% 當場暴斃噴 UnboundLocalError。因為看到賦值就認定是區域變數，前面沒給值就讀直接崩潰"
   },
   {
    "id": "ch5_c7",
@@ -5511,10 +5511,10 @@
     "遞迴定義（NTU COOL 遞迴單元）：函式在自身內部呼叫自己，將大問題拆解為結構相同但規模更小的子問題。",
     "兩大必備核心要件：1. 基底條件（Base Case / 終止條件）：不再遞迴、直接回傳明確值的邊界條件（如 `if n <= 1: return 1`）；2. 遞迴步驟（Recursive Step）：每次呼叫必須讓參數朝基底條件收斂（如 `n - 1` 或切片 `lst[1:]`）。",
     "無限遞迴崩潰陷阱：若缺少 Base Case 或參數未收斂，呼叫堆疊（Call Stack）會不斷累積直到拋出 `RecursionError: maximum recursion depth exceeded`。",
-    "呼叫次數計算秘訣：追蹤遞迴總呼叫次數時，務必把「最後觸發 Base Case 的那一次呼叫」也算進去！若為雙分支遞迴（如 `f(n-1) + f(n-2)`），請畫出遞迴樹逐節點加總。"
+    "呼叫次數計算秘訣：追蹤遞迴總呼叫次數時，務必把「最後觸發 Base Case 的那一次呼叫」也算進去。若為雙分支遞迴（如 `f(n-1) + f(n-2)`），請畫出遞迴樹逐節點加總。"
    ],
-   "code": "# ✅ 正確寫法 1：單分支遞迴（階乘與串列切片加總）\ndef factorial(n):\n    if n <= 1:                        # 1. 基底條件 (Base Case)\n        return 1\n    return n * factorial(n - 1)       # 2. 遞迴步驟 (規模向 Base Case 收斂)\n\nprint(factorial(4))                   # 4 * 3 * 2 * 1 = 24 (共呼叫 4 次：n=4, 3, 2, 1)\n\n# ✅ 正確寫法 2：雙分支遞迴樹與呼叫次數追蹤\ncalls = 0\ndef fib(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(3), calls)                  # 輸出: 2 5 (呼叫了 fib(3), fib(2), fib(1), fib(0), fib(1) 共 5 次！)\n\n# ⚠️ 高頻地雷：算呼叫次數時忘記算最後觸發 Base Case 的那一次\n# 例如 rec_sum([10, 20]) -> 呼叫 [10, 20]、[20]、[]，包含空串列 Base Case 共呼叫 3 次！",
-   "tip": "考前 10 秒錦囊：算遞迴先找 Base Case 停在哪！算「總共呼叫幾次」時，千萬記得把最後撞到 Base Case（例如 n=0 或空串列 []）的那一次也加進去！"
+   "code": "# ✅ 正確寫法 1：單分支遞迴（階乘與串列切片加總）\ndef factorial(n):\n    if n <= 1:                        # 1. 基底條件 (Base Case)\n        return 1\n    return n * factorial(n - 1)       # 2. 遞迴步驟 (規模向 Base Case 收斂)\n\nprint(factorial(4))                   # 4 * 3 * 2 * 1 = 24 (共呼叫 4 次：n=4, 3, 2, 1)\n\n# ✅ 正確寫法 2：雙分支遞迴樹與呼叫次數追蹤\ncalls = 0\ndef fib(n):\n    global calls\n    calls += 1\n    if n <= 1:\n        return n\n    return fib(n - 1) + fib(n - 2)\n\nprint(fib(3), calls)                  # 輸出: 2 5 (呼叫了 fib(3), fib(2), fib(1), fib(0), fib(1) 共 5 次)\n\n# ⚠️ 高頻地雷：算呼叫次數時忘記算最後觸發 Base Case 的那一次\n# 例如 rec_sum([10, 20]) -> 呼叫 [10, 20]、[20]、[]，包含空串列 Base Case 共呼叫 3 次",
+   "tip": "考前 10 秒錦囊：算遞迴先找 Base Case 停在哪。算「總共呼叫幾次」時，千萬記得把最後撞到 Base Case（例如 n=0 或空串列 []）的那一次也加進去"
   },
   {
    "id": "ch6_c1",
@@ -5523,11 +5523,11 @@
    "points": [
     "enumerate(iterable, start=0)：同時遍歷「索引計數」與「元素本體」，每次迭代產出 (index, item) 二元元組。",
     "自訂起始序號：透過 start 參數可改變編號起點（例如 start=1，序號由 1 開始累加）。",
-    "解包順序不可顛倒：Python 永遠將第一個變數賦值為索引序號，第二個變數賦值為元素內容，千萬不可寫反！",
-    "start 不影響取值切片：start=1 只是序號貼紙從 1 號開始發，依然是從 iterable 的第 0 個元素開始取出！"
+    "解包順序不可顛倒：Python 永遠將第一個變數賦值為索引序號，第二個變數賦值為元素內容，千萬不可寫反",
+    "start 不影響取值切片：start=1 只是序號貼紙從 1 號開始發，依然是從 iterable 的第 0 個元素開始取出"
    ],
-   "code": "gear = [\"Shield\", \"Drone\", \"EMP\"]\n\n# ✅ 正確寫法：設定 start=1 進行人類友善編號\nfor rank, item in enumerate(gear, start=1):\n    print(f\"等級 {rank}: {item}\")\n# 輸出：\n# 等級 1: Shield\n# 等級 2: Drone\n# 等級 3: EMP\n\n# ⚠️ 高頻地雷 1：解包變數名稱順序顛倒（邏輯大災難）\nfor item, idx in enumerate(gear):                 # 陷阱！Python 永遠把第一個當序號\n    print(f\"{item} -> {idx}\")\n# 輸出：0 -> Shield （變數名稱叫 item 卻拿到了整數 0！）\n\n# ⚠️ 高頻地雷 2：誤以為 start=1 是從 gear[1] 開始讀取\n# 錯誤認知：認為 start=1 會跳過 \"Shield\"\n# 正確事實：gear[0] 的 \"Shield\" 被賦予序號 1；依然從頭完整遍歷！",
-   "tip": "考前 10 秒錦囊：for i, val in enumerate(...) 永遠是「先序號、後內容」！start=1 只是序號標籤從 1 開始貼，陣列元素依然從第 0 個開始取！"
+   "code": "gear = [\"Shield\", \"Drone\", \"EMP\"]\n\n# ✅ 正確寫法：設定 start=1 進行人類友善編號\nfor rank, item in enumerate(gear, start=1):\n    print(f\"等級 {rank}: {item}\")\n# 輸出：\n# 等級 1: Shield\n# 等級 2: Drone\n# 等級 3: EMP\n\n# ⚠️ 高頻地雷 1：解包變數名稱順序顛倒（邏輯大災難）\nfor item, idx in enumerate(gear):                 # 陷阱，Python 永遠把第一個當序號\n    print(f\"{item} -> {idx}\")\n# 輸出：0 -> Shield （變數名稱叫 item 卻拿到了整數 0）\n\n# ⚠️ 高頻地雷 2：誤以為 start=1 是從 gear[1] 開始讀取\n# 錯誤認知：認為 start=1 會跳過 \"Shield\"\n# 正確事實：gear[0] 的 \"Shield\" 被賦予序號 1；依然從頭完整遍歷",
+   "tip": "考前 10 秒錦囊：for i, val in enumerate(...) 永遠是「先序號、後內容」。start=1 只是序號標籤從 1 開始貼，陣列元素依然從第 0 個開始取"
   },
   {
    "id": "ch6_c2",
@@ -5535,37 +5535,37 @@
    "title": "zip(*iterables) 多序列打包、短邊截斷特性與矩陣轉置",
    "points": [
     "zip(*iterables)：將多個可迭代物件按相同索引逐項打包成元組 (a, b, c)。",
-    "最短長度截斷（重要考點）：傳入的多個序列長度不一致時，zip() 以「最短的序列」為準，短的耗盡時立即結束，多餘的元素直接被拋棄，絕不報錯！",
+    "最短長度截斷（重要考點）：傳入的多個序列長度不一致時，zip() 以「最短的序列」為準，短的耗盡時立即結束，多餘的元素直接被拋棄，絕不報錯",
     "迭代器（Iterator）單次消耗特性：zip() 回傳的是迭代器，遍歷過一次後便被抽乾枯竭，再次使用會得到空容器；重複使用需以 list(zip(...)) 轉為實體串列。",
-    "矩陣轉置神技：list(zip(*matrix)) 利用解包運算子 *，能神奇地在一行內實現二維矩陣的行列轉置（Transpose）！"
+    "矩陣轉置神技：list(zip(*matrix)) 利用解包運算子 *，能神奇地在一行內實現二維矩陣的行列轉置（Transpose）"
    ],
-   "code": "agents = [\"Alpha\", \"Bravo\", \"Charlie\"]            # 長度 3\nweapons = [\"Pistol\", \"Rifle\"]                     # 長度 2 (較短)\n\n# ✅ 正確寫法：zip 並行配對遍歷與最短截斷\nfor a, w in zip(agents, weapons):\n    print(f\"{a}: {w}\")\n# 輸出：\n# Alpha: Pistol\n# Bravo: Rifle\n# ('Charlie' 因為 weapons 已經用盡，自動被截斷捨棄，不輸出也不報錯！)\n\n# ✅ 二維矩陣轉置神技\nmatrix = [[1, 2], [3, 4], [5, 6]]\ntransposed = [list(row) for row in zip(*matrix)]\nprint(transposed)                                 # [[1, 3, 5], [2, 4, 6]]\n\n# ⚠️ 高頻地雷 1：忘記 zip 是迭代器，無法以索引取值\nzipped = zip(agents, weapons)\n# print(zipped[0])                                # 💥 TypeError: 'zip' object is not subscriptable\nprint(list(zipped))                               # [('Alpha', 'Pistol'), ('Bravo', 'Rifle')]\n\n# ⚠️ 高頻地雷 2：迭代器消耗一次即枯竭變空\nz = zip([1, 2], [\"A\", \"B\"])\nprint(list(z))                                    # [(1, 'A'), (2, 'B')]\nprint(list(z))                                    # 陷阱！輸出 []（已被抽乾消耗完畢！）",
-   "tip": "考前 10 秒錦囊：zip 是「短板理論」！兩條長短不同以「短的」為準，長出來的尾巴全部當空氣蒸發！轉置矩陣必背 [list(r) for r in zip(*m)]。"
+   "code": "agents = [\"Alpha\", \"Bravo\", \"Charlie\"]            # 長度 3\nweapons = [\"Pistol\", \"Rifle\"]                     # 長度 2 (較短)\n\n# ✅ 正確寫法：zip 並行配對遍歷與最短截斷\nfor a, w in zip(agents, weapons):\n    print(f\"{a}: {w}\")\n# 輸出：\n# Alpha: Pistol\n# Bravo: Rifle\n# ('Charlie' 因為 weapons 已經用盡，自動被截斷捨棄，不輸出也不報錯)\n\n# ✅ 二維矩陣轉置神技\nmatrix = [[1, 2], [3, 4], [5, 6]]\ntransposed = [list(row) for row in zip(*matrix)]\nprint(transposed)                                 # [[1, 3, 5], [2, 4, 6]]\n\n# ⚠️ 高頻地雷 1：忘記 zip 是迭代器，無法以索引取值\nzipped = zip(agents, weapons)\n# print(zipped[0])                                # 💥 TypeError: 'zip' object is not subscriptable\nprint(list(zipped))                               # [('Alpha', 'Pistol'), ('Bravo', 'Rifle')]\n\n# ⚠️ 高頻地雷 2：迭代器消耗一次即枯竭變空\nz = zip([1, 2], [\"A\", \"B\"])\nprint(list(z))                                    # [(1, 'A'), (2, 'B')]\nprint(list(z))                                    # 陷阱，輸出 []（已被抽乾消耗完畢）",
+   "tip": "考前 10 秒錦囊：zip 是「短板理論」。兩條長短不同以「短的」為準，長出來的尾巴全部當空氣蒸發。轉置矩陣必背 [list(r) for r in zip(*m)]。"
   },
   {
    "id": "ch6_c3",
    "topic": "tools",
    "title": "串列表達式 (List Comprehension)：單層過濾與三元運算子 (if-else)",
    "points": [
-    "單層過濾語法：[expr for item in iterable if condition]。只有符合 if 條件的元素才會經過運算加入新串列。此處的 if 放在「最後面」，且「不可加 else」！",
-    "帶有 else 的三元運算語法：[expr_if_true if cond else expr_if_false for item in iterable]。注意：具有 else 替代分支時，整個三元運算式必須移到「for 的前方」！",
-    "語法位置絕對禁忌：[x for x in data if x > 0 else 0] 會直接引發 SyntaxError！",
+    "單層過濾語法：[expr for item in iterable if condition]。只有符合 if 條件的元素才會經過運算加入新串列。此處的 if 放在「最後面」，且「不可加 else」",
+    "帶有 else 的三元運算語法：[expr_if_true if cond else expr_if_false for item in iterable]。注意：具有 else 替代分支時，整個三元運算式必須移到「for 的前方」",
+    "語法位置絕對禁忌：[x for x in data if x > 0 else 0] 會直接引發 SyntaxError",
     "獨立區域作用域：推導式內部的變數（如 x）具備獨立作用域，執行完畢後絕不污染外層同名變數。"
    ],
-   "code": "# ✅ 正確寫法 1：單層純過濾（if 在最後面，篩選偶數並平方）\nsquares = [x**2 for x in range(6) if x % 2 == 0]\nprint(squares)                                    # [0, 4, 16]\n\n# ✅ 正確寫法 2：三元運算子二選一（含 else 放 for 前面）\nstatus = [\"Pass\" if score >= 60 else \"Fail\" for score in [75, 40, 90]]\nprint(status)                                     # ['Pass', 'Fail', 'Pass']\n\n# ⚠️ 高頻地雷 1：含 else 卻放在最後面（語法錯誤）\n# bad_comp = [x for x in range(5) if x > 2 else 0]  # 💥 SyntaxError: invalid syntax\n\n# ⚠️ 高頻地雷 2：誤以為純過濾可以在後方寫 else\n# [x*2 for x in data if x > 0 else ...]           # 💥 只要有 else，必須整組移到 for 前面！",
-   "tip": "考前 10 秒錦囊：純過濾 if 放在最後面（不准加 else）；要二選一 if ... else ... 必須整包移到 for 前面！順序放錯直接語法錯誤。"
+   "code": "# ✅ 正確寫法 1：單層純過濾（if 在最後面，篩選偶數並平方）\nsquares = [x**2 for x in range(6) if x % 2 == 0]\nprint(squares)                                    # [0, 4, 16]\n\n# ✅ 正確寫法 2：三元運算子二選一（含 else 放 for 前面）\nstatus = [\"Pass\" if score >= 60 else \"Fail\" for score in [75, 40, 90]]\nprint(status)                                     # ['Pass', 'Fail', 'Pass']\n\n# ⚠️ 高頻地雷 1：含 else 卻放在最後面（語法錯誤）\n# bad_comp = [x for x in range(5) if x > 2 else 0]  # 💥 SyntaxError: invalid syntax\n\n# ⚠️ 高頻地雷 2：誤以為純過濾可以在後方寫 else\n# [x*2 for x in data if x > 0 else ...]           # 💥 只要有 else，必須整組移到 for 前面",
+   "tip": "考前 10 秒錦囊：純過濾 if 放在最後面（不准加 else）；要二選一 if ... else ... 必須整包移到 for 前面。順序放錯直接語法錯誤。"
   },
   {
    "id": "ch6_c4",
    "topic": "tools",
    "title": "雙層巢狀串列表達式：展開順序與巢狀矩陣生成",
    "points": [
-    "雙層展開順序：[expr for x in list1 for y in list2]，其閱讀與執行順序「完全等同於常規雙層迴圈：左邊是外層 for，右邊是內層 for」！",
-    "產生平坦串列 vs 巢狀串列：一維平坦展開為 [x * y for x in A for y in B]；二維巢狀矩陣為 [[x * y for y in B] for x in A]（注意中括號位置！外層包住內層推導式）。",
+    "雙層展開順序：[expr for x in list1 for y in list2]，其閱讀與執行順序「完全等同於常規雙層迴圈：左邊是外層 for，右邊是內層 for」",
+    "產生平坦串列 vs 巢狀串列：一維平坦展開為 [x * y for x in A for y in B]；二維巢狀矩陣為 [[x * y for y in B] for x in A]（注意中括號位置。外層包住內層推導式）。",
     "矩陣安全初始化：[[0 for _ in range(cols)] for _ in range(rows)] 生成每一列均為獨立物件的安全矩陣。"
    ],
-   "code": "colors = [\"Red\", \"Blue\"]\nsizes = [\"S\", \"M\"]\n\n# ✅ 正確寫法 1：雙層平坦展開（左邊是外層，右邊是內層）\ntshirts = [f\"{c}-{s}\" for c in colors for s in sizes]\nprint(tshirts)                                    # ['Red-S', 'Red-M', 'Blue-S', 'Blue-M']\n# 等價於：\n# res = []\n# for c in colors:\n#     for s in sizes:\n#         res.append(f\"{c}-{s}\")\n\n# ✅ 正確寫法 2：生成獨立二維矩陣（內層推導式被 [] 包覆）\nmatrix_2x3 = [[row * 10 + col for col in range(3)] for row in range(2)]\nprint(matrix_2x3)                                 # [[0, 1, 2], [10, 11, 12]]\n\n# ⚠️ 高頻地雷：雙層推導式的順序顛倒認知\n# [f(x, y) for x in A for y in B] 中，先跑外層 x，x 鎖定後才跑完整個 y！",
-   "tip": "考前 10 秒錦囊：雙層推導式 [x+y for x in A for y in B]，先寫的 for x 是外層，後寫的 for y 是內層！二維獨立矩陣外層還要包一層中括號。"
+   "code": "colors = [\"Red\", \"Blue\"]\nsizes = [\"S\", \"M\"]\n\n# ✅ 正確寫法 1：雙層平坦展開（左邊是外層，右邊是內層）\ntshirts = [f\"{c}-{s}\" for c in colors for s in sizes]\nprint(tshirts)                                    # ['Red-S', 'Red-M', 'Blue-S', 'Blue-M']\n# 等價於：\n# res = []\n# for c in colors:\n#     for s in sizes:\n#         res.append(f\"{c}-{s}\")\n\n# ✅ 正確寫法 2：生成獨立二維矩陣（內層推導式被 [] 包覆）\nmatrix_2x3 = [[row * 10 + col for col in range(3)] for row in range(2)]\nprint(matrix_2x3)                                 # [[0, 1, 2], [10, 11, 12]]\n\n# ⚠️ 高頻地雷：雙層推導式的順序顛倒認知\n# [f(x, y) for x in A for y in B] 中，先跑外層 x，x 鎖定後才跑完整個 y",
+   "tip": "考前 10 秒錦囊：雙層推導式 [x+y for x in A for y in B]，先寫的 for x 是外層，後寫的 for y 是內層。二維獨立矩陣外層還要包一層中括號。"
   },
   {
    "id": "ch6_c5",
@@ -5574,12 +5574,12 @@
    "points": [
     "try 區塊：放置可能發生錯誤的危險程式碼。",
     "except ErrorType 區塊：精準捕捉指定型態的錯誤；可由多個 except 分支捕捉不同例外。",
-    "else 區塊：只有當 try 區塊「完全沒有引發任何例外」時，才會順利執行！",
-    "finally 區塊：無論有沒有例外、有沒有被 except 捕捉、甚至 try/except 內部執行了 return，都保證「必定執行」！通常用於釋放檔案或網路資源。",
-    "finally 霸道覆蓋 return 陷阱：若 finally 區塊內部寫了 return，會強行沒收並覆蓋 try 或 except 裡原本要回傳的值！"
+    "else 區塊：只有當 try 區塊「完全沒有引發任何例外」時，才會順利執行",
+    "finally 區塊：無論有沒有例外、有沒有被 except 捕捉、甚至 try/except 內部執行了 return，都保證「必定執行」。通常用於釋放檔案或網路資源。",
+    "finally 霸道覆蓋 return 陷阱：若 finally 區塊內部寫了 return，會強行沒收並覆蓋 try 或 except 裡原本要回傳的值"
    ],
-   "code": "# ✅ 正確寫法：完整的四段式例外防禦\ndef divide_intel(a, b):\n    try:\n        res = a / b\n    except ZeroDivisionError:\n        print(\"攔截錯誤：除數不可為 0！\")\n        return None\n    except TypeError:\n        print(\"攔截錯誤：參數型態不符！\")\n        return None\n    else:\n        print(\"運算成功：無任何異常！\")\n        return res\n    finally:\n        print(\"清理工作：釋放系統資源。\")\n\nprint(\"結果:\", divide_intel(10, 2))\n# 輸出順序：\n# 運算成功：無任何異常！\n# 清理工作：釋放系統資源。\n# 結果: 5.0\n\n# ⚠️ 高頻地雷：finally 霸道覆蓋 return 值\ndef override_test():\n    try:\n        return \"ORIGINAL_VALUE\"\n    finally:\n        return \"FINALLY_OVERRIDE\"                 # 💥 強行霸道覆蓋前面的 return 值！\n\nprint(override_test())                            # 陷阱輸出：\"FINALLY_OVERRIDE\"！（不是 \"ORIGINAL_VALUE\"）",
-   "tip": "考前 10 秒錦囊：四部曲口訣：try 試探、except 擋災、else 沒事慶祝、finally 善後必跑！小心 finally 裡的 return 會硬生生搶走前面的 return。"
+   "code": "# ✅ 正確寫法：完整的四段式例外防禦\ndef divide_intel(a, b):\n    try:\n        res = a / b\n    except ZeroDivisionError:\n        print(\"攔截錯誤：除數不可為 0\")\n        return None\n    except TypeError:\n        print(\"攔截錯誤：參數型態不符\")\n        return None\n    else:\n        print(\"運算成功：無任何異常\")\n        return res\n    finally:\n        print(\"清理工作：釋放系統資源。\")\n\nprint(\"結果:\", divide_intel(10, 2))\n# 輸出順序：\n# 運算成功：無任何異常\n# 清理工作：釋放系統資源。\n# 結果: 5.0\n\n# ⚠️ 高頻地雷：finally 霸道覆蓋 return 值\ndef override_test():\n    try:\n        return \"ORIGINAL_VALUE\"\n    finally:\n        return \"FINALLY_OVERRIDE\"                 # 💥 強行霸道覆蓋前面的 return 值\n\nprint(override_test())                            # 陷阱輸出：\"FINALLY_OVERRIDE\"（不是 \"ORIGINAL_VALUE\"）",
+   "tip": "考前 10 秒錦囊：四部曲口訣：try 試探、except 擋災、else 沒事慶祝、finally 善後必跑。小心 finally 裡的 return 會硬生生搶走前面的 return。"
   },
   {
    "id": "ch6_c6",
@@ -5594,20 +5594,20 @@
     "AttributeError：嘗試存取物件不存在的屬性或方法（如 lst.join()、num.upper()）。"
    ],
    "code": "# ✅ 常見 6 大例外型態觸發對照\n# 1. TypeError：型態完全不相容\n# \"Score: \" + 100                 # 💥 TypeError: can only concatenate str to str\n# len(12345)                      # 💥 TypeError: object of type 'int' has no len()\n\n# 2. ValueError：型態對但數值內容無法解析\n# int(\"3.14\")                     # 💥 ValueError: invalid literal for int()\n# [1, 2].remove(99)               # 💥 ValueError: list.remove(x): x not in list\n\n# 3. IndexError：超出序列範圍\n# \"ABC\"[5]                        # 💥 IndexError: string index out of range\n\n# 4. KeyError：字典鍵值不存在\nuser = {\"name\": \"Alice\"}\n# role = user[\"role\"]             # 💥 KeyError: 'role'\nrole = user.get(\"role\", \"Guest\")  # ✅ 正確安全做法：使用 .get() 附帶預設值\n\n# 5. ZeroDivisionError：除數為零\n# 10 // 0                         # 💥 ZeroDivisionError: integer division or modulo by zero\n\n# 6. AttributeError：物件無此方法\n# [1, 2].join(\"-\")                # 💥 AttributeError: 'list' object has no attribute 'join'",
-   "tip": "考前 10 秒錦囊：搞懂三大常客：TypeError 是「型態對不上」（如字串加整數）、ValueError 是「型態對但內容不合理」（如 int(\"abc\")）、IndexError 是「編號越界」！"
+   "tip": "考前 10 秒錦囊：搞懂三大常客：TypeError 是「型態對不上」（如字串加整數）、ValueError 是「型態對但內容不合理」（如 int(\"abc\")）、IndexError 是「編號越界」"
   },
   {
    "id": "ch6_c7",
    "topic": "tools",
    "title": "檔案讀寫（File I/O）：with open 上下文管理、read/readlines 與 'r'/'w'/'a' 模式",
    "points": [
-    "開啟模式三大天王（NTU COOL 檔案單元）：`'r'`（預設唯讀，檔案不存在拋 `FileNotFoundError`）、`'w'`（寫入模式，檔案不存在會新建，**若已存在會直接清空覆蓋 Overwrite！**）、`'a'`（附加模式 Append，保留原內容並將新資料寫在檔案末尾）。",
+    "開啟模式三大天王（NTU COOL 檔案單元）：`'r'`（預設唯讀，檔案不存在拋 `FileNotFoundError`）、`'w'`（寫入模式，檔案不存在會新建，**若已存在會直接清空覆蓋 Overwrite。**）、`'a'`（附加模式 Append，保留原內容並將新資料寫在檔案末尾）。",
     "`with open(...) as f:` 上下文管理器：離開 `with` 縮排區塊時，無論是否發生例外，Python 都會**自動呼叫 `f.close()` 關閉檔案**（離開後 `f.closed` 為 `True`）。",
-    "三種讀取方式與游標耗盡陷阱：`f.read()` 一次讀完回傳「單一長字串」；`f.readlines()` 一次讀完回傳「每行字串組成的 `list`」；`for line in f:` 逐行迭代最省記憶體。讀完一次後游標（Cursor）停在檔尾（EOF），若不重開檔案再讀只會拿到空字串或空串列！",
-    "行尾換行符 `\\n` 清理：從檔案讀出的每一行末尾通常帶有 `'\\n'`（例如 `'cat\\n'` 長度為 4），解析欄位前務必先用 `line.strip()` 去除首尾空白與換行符號！"
+    "三種讀取方式與游標耗盡陷阱：`f.read()` 一次讀完回傳「單一長字串」；`f.readlines()` 一次讀完回傳「每行字串組成的 `list`」；`for line in f:` 逐行迭代最省記憶體。讀完一次後游標（Cursor）停在檔尾（EOF），若不重開檔案再讀只會拿到空字串或空串列",
+    "行尾換行符 `\\n` 清理：從檔案讀出的每一行末尾通常帶有 `'\\n'`（例如 `'cat\\n'` 長度為 4），解析欄位前務必先用 `line.strip()` 去除首尾空白與換行符號"
    ],
-   "code": "# ✅ 正確寫法 1：使用 with open 自動管理檔案關閉與逐行清洗\n# with open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n#     for line in f:\n#         name, score = line.strip().split(\",\")   # 先 strip() 除掉 '\\n' 再 split()\n\n# ✅ 正確寫法 2：'w' 覆寫 vs 'a' 附加模式差異\n# with open(\"log.txt\", \"w\") as f:\n#     f.write(\"First\\n\")                         # 清空舊檔並寫入 First\n# with open(\"log.txt\", \"a\") as f:\n#     f.write(\"Second\\n\")                        # 附加在末尾，檔案現有兩行\n\n# ⚠️ 高頻地雷 1：檔案讀取游標 (Cursor) 耗盡陷阱\nimport io\nwith io.StringIO(\"Line1\\nLine2\\n\") as f:\n    all_text = f.read()                           # 讀完 12 個字元，游標已停在檔尾 (EOF)\n    rest_lines = f.readlines()                    # 陷阱！游標已在檔尾，回傳空串列 []！\nprint(len(all_text), rest_lines, f.closed)        # 輸出: 12 [] True",
-   "tip": "考前 10 秒錦囊：`'r'` 沒檔報錯、`'w'` 砍掉重練（覆蓋）、`'a'` 接在屁股後面！讀出來的行尾巴都有隱形 `'\\n'`（記得算進 len 或用 `.strip()` 拔掉），且 `read()` 讀過一次游標就到底了！"
+   "code": "# ✅ 正確寫法 1：使用 with open 自動管理檔案關閉與逐行清洗\n# with open(\"scores.csv\", \"r\", encoding=\"utf-8\") as f:\n#     for line in f:\n#         name, score = line.strip().split(\",\")   # 先 strip() 除掉 '\\n' 再 split()\n\n# ✅ 正確寫法 2：'w' 覆寫 vs 'a' 附加模式差異\n# with open(\"log.txt\", \"w\") as f:\n#     f.write(\"First\\n\")                         # 清空舊檔並寫入 First\n# with open(\"log.txt\", \"a\") as f:\n#     f.write(\"Second\\n\")                        # 附加在末尾，檔案現有兩行\n\n# ⚠️ 高頻地雷 1：檔案讀取游標 (Cursor) 耗盡陷阱\nimport io\nwith io.StringIO(\"Line1\\nLine2\\n\") as f:\n    all_text = f.read()                           # 讀完 12 個字元，游標已停在檔尾 (EOF)\n    rest_lines = f.readlines()                    # 陷阱，游標已在檔尾，回傳空串列 []\nprint(len(all_text), rest_lines, f.closed)        # 輸出: 12 [] True",
+   "tip": "考前 10 秒錦囊：`'r'` 沒檔報錯、`'w'` 砍掉重練（覆蓋）、`'a'` 接在屁股後面。讀出來的行尾巴都有隱形 `'\\n'`（記得算進 len 或用 `.strip()` 拔掉），且 `read()` 讀過一次游標就到底了"
   },
   {
    "id": "ch6_c8",
@@ -5615,11 +5615,11 @@
    "title": "標準函式庫與模組匯入（import math, random, from ... import, as 別名）",
    "points": [
     "三種匯入語法（NTU COOL 模組單元）：1. `import math`（呼叫時須加前綴 `math.sqrt(16)`）；2. `from math import sqrt, ceil`（直接呼叫 `sqrt(16)`，不加 `math.`）；3. `import math as m` 或 `from math import factorial as fact`（使用 `as` 別名呼叫）。",
-    "`math` 模組必考函式：`math.sqrt(x)` 開根號**永遠回傳 `float` 浮點數**（如 `math.sqrt(16)` 為 `4.0`！）；`math.ceil(x)` 無條件進位回傳 `int`；`math.floor(x)` 無條件捨去回傳 `int`；`math.gcd(a, b)` 最大公因數。",
-    "`random` 模組閉區間大陷阱：雖然 `range(a, b)` 與切片 `s[a:b]` 都是「左閉右開 `[a, b)`」（不含 `b`），但 **`random.randint(a, b)` 是「左閉右閉 `[a, b]`」（包含 `b`！）**，所以 `random.randint(5, 5)` 合法且必定回傳 `5`！"
+    "`math` 模組必考函式：`math.sqrt(x)` 開根號**永遠回傳 `float` 浮點數**（如 `math.sqrt(16)` 為 `4.0`）；`math.ceil(x)` 無條件進位回傳 `int`；`math.floor(x)` 無條件捨去回傳 `int`；`math.gcd(a, b)` 最大公因數。",
+    "`random` 模組閉區間大陷阱：雖然 `range(a, b)` 與切片 `s[a:b]` 都是「左閉右開 `[a, b)`」（不含 `b`），但 **`random.randint(a, b)` 是「左閉右閉 `[a, b]`」（包含 `b`）**，所以 `random.randint(5, 5)` 合法且必定回傳 `5`"
    ],
-   "code": "# ✅ 正確寫法 1：import math 常用數值函式與回傳型態\nimport math\nprint(math.ceil(4.1))                             # 5   (無條件進位 -> int)\nprint(math.floor(4.9))                            # 4   (無條件捨去 -> int)\nprint(math.sqrt(16))                              # 4.0 (⚠️ 開根號永遠回傳 float！)\n\n# ✅ 正確寫法 2：from ... import ... as 別名匯入\nfrom math import factorial as fact, gcd\nprint(fact(4), gcd(12, 18))                       # 24 6\n\n# ⚠️ 高頻地雷：random.randint(a, b) 包含右邊界 b（與 range 不同！）\nimport random\nprint(random.randint(5, 5))                       # 5  (包含上界 5！)\nprint(len(range(5, 5)))                           # 0  (range 不含上界 5，為空序列)",
-   "tip": "考前 10 秒錦囊：`math.sqrt(16)` 出來是浮點數 `4.0` 不是 `4`！`range(a, b)` 不含 `b`，但 `random.randint(a, b)` 頭尾都包含（連 `b` 也抽得到）！"
+   "code": "# ✅ 正確寫法 1：import math 常用數值函式與回傳型態\nimport math\nprint(math.ceil(4.1))                             # 5   (無條件進位 -> int)\nprint(math.floor(4.9))                            # 4   (無條件捨去 -> int)\nprint(math.sqrt(16))                              # 4.0 (⚠️ 開根號永遠回傳 float)\n\n# ✅ 正確寫法 2：from ... import ... as 別名匯入\nfrom math import factorial as fact, gcd\nprint(fact(4), gcd(12, 18))                       # 24 6\n\n# ⚠️ 高頻地雷：random.randint(a, b) 包含右邊界 b（與 range 不同）\nimport random\nprint(random.randint(5, 5))                       # 5  (包含上界 5)\nprint(len(range(5, 5)))                           # 0  (range 不含上界 5，為空序列)",
+   "tip": "考前 10 秒錦囊：`math.sqrt(16)` 出來是浮點數 `4.0` 不是 `4``range(a, b)` 不含 `b`，但 `random.randint(a, b)` 頭尾都包含（連 `b` 也抽得到）"
   }
  ]
 }

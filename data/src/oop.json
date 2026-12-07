@@ -164,9 +164,9 @@
    "id": "class_11",
    "topic": "class",
    "q": "執行下列程式碼，會發生什麼事？",
-   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def roar():\n        print(\"吼！\")\n\np = Pokemon(\"卡比獸\")\np.roar()",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def roar():\n        print(\"吼～\")\n\np = Pokemon(\"卡比獸\")\np.roar()",
    "opts": [
-    "印出 吼！",
+    "印出 吼～",
     "TypeError：roar() 定義時收 0 個參數，呼叫時卻被傳入 1 個",
     "NameError: name 'self' is not defined",
     "AttributeError: 'Pokemon' object has no attribute 'roar'"
@@ -301,15 +301,15 @@
    "id": "class_19",
    "topic": "class",
    "q": "執行下列程式碼後，輸出結果為何？",
-   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def __str__(self):\n        return self.name + \"!\"\n\nteam = [Pokemon(\"呆呆獸\", 90), Pokemon(\"呆殼獸\", 95)]\nfor p in team:\n    print(p, p.hp)",
+   "code": "class Pokemon:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def __str__(self):\n        return self.name + \"~\"\n\nteam = [Pokemon(\"呆呆獸\", 90), Pokemon(\"呆殼獸\", 95)]\nfor p in team:\n    print(p, p.hp)",
    "opts": [
     "呆呆獸 90\n呆殼獸 95",
-    "呆呆獸! 90\n呆殼獸! 95",
-    "呆呆獸 90!\n呆殼獸 95!",
-    "呆呆獸!\n呆殼獸!"
+    "呆呆獸~ 90\n呆殼獸~ 95",
+    "呆呆獸 90~\n呆殼獸 95~",
+    "呆呆獸~\n呆殼獸~"
    ],
    "ans": 1,
-   "exp": "print(p, p.hp) 有兩個引數：p 透過 __str__ 變成「名字!」，p.hp 是數字，兩者之間用預設的空格隔開。__str__ 只決定物件本身怎麼印，不會影響後面的 hp。",
+   "exp": "print(p, p.hp) 有兩個引數：p 透過 __str__ 變成「名字~」，p.hp 是數字，兩者之間用預設的空格隔開。__str__ 只決定物件本身怎麼印，不會影響後面的 hp。",
    "verify": "output",
    "diff": 1
   },
@@ -542,12 +542,12 @@
    "topic": "class",
    "diff": 2,
    "q": "執行下列程式碼後，輸出結果為何？",
-   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def cry(self):\n        return self.name + \"!\"\n\np = Pokemon(\"皮皮\")\nprint(p.cry())\np.cry = \"噗噗\"\nprint(p.cry)\nprint(Pokemon(\"寶石海星\").cry())",
+   "code": "class Pokemon:\n    def __init__(self, name):\n        self.name = name\n\n    def cry(self):\n        return self.name + \"~\"\n\np = Pokemon(\"皮皮\")\nprint(p.cry())\np.cry = \"噗噗\"\nprint(p.cry)\nprint(Pokemon(\"寶石海星\").cry())",
    "opts": [
-    "皮皮!\n噗噗\n噗噗",
-    "皮皮!\n皮皮!\n寶石海星!",
-    "皮皮!\n噗噗\n寶石海星!",
-    "皮皮!\n噗噗\n寶石海星"
+    "皮皮~\n噗噗\n噗噗",
+    "皮皮~\n皮皮~\n寶石海星~",
+    "皮皮~\n噗噗\n寶石海星~",
+    "皮皮~\n噗噗\n寶石海星"
    ],
    "ans": 2,
    "exp": "p.cry = \"噗噗\" 在 p 這個實例上建立了同名的實例屬性，查找時實例優先，所以 p.cry 變成字串。方法定義在類別上沒被改動，新建立的寶石海星仍能正常呼叫 cry()。",
